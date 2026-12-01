@@ -1,0 +1,286 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Sidebar from '../../components/Sidebar.astro';
+
+const breadcrumb = [
+  { name: '选购工具', url: '/tools/' },
+  { name: '功能 10：我的品牌收藏夹' },
+];
+
+const pageTitle = "我的品牌收藏夹｜免登录本地比对存储箱";
+const pageDesc = "基于浏览器本地安全存储（LocalStorage），无需注册登录即可随时收藏感兴趣的梯子品牌，方便一键调取横向对比与复核。";
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDesc}
+  breadcrumb={breadcrumb}
+>
+  <div class="almanac-container">
+    <Breadcrumb items={breadcrumb} />
+
+    <div class="almanac-grid">
+      <div class="tool-content-col">
+        <div class="tool-header-card almanac-card">
+          <span class="badge badge-primary">TOOL #10</span>
+          <h1 class="tool-h1">我的品牌收藏夹</h1>
+          <p class="tool-intro">
+            在浏览全站 34 家品牌档案时，点击卡片右上角的星号（★）即可将品牌加入收藏。本系统完全基于你的本地浏览器存储，不要求注册，不收集任何账号、密码或订阅链接等隐私。
+          </p>
+        </div>
+
+        <div class="almanac-card tool-box-card">
+          <div class="fav-toolbar">
+            <span class="fav-count-text">已收藏：<strong id="favCount">0</strong> 家品牌 (上限 8 家)</span>
+            <div class="fav-btn-group">
+              <a href="/tools/brand-comparison/" class="almanac-btn almanac-btn-primary" style="font-size: 0.85rem; padding: 0.4rem 0.8rem;">
+                带入横向比较工具 ↗
+              </a>
+              <button id="clearAllFavsBtn" class="almanac-btn almanac-btn-outline" style="font-size: 0.85rem; padding: 0.4rem 0.8rem;">
+                清空收藏夹
+              </button>
+            </div>
+          </div>
+
+          <div class="fav-list-container" id="favListContainer">
+            <div class="fav-empty-state">
+              <span class="empty-icon">📂</span>
+              <p>你的收藏夹目前还是空的。</p>
+              <p>在 <a href="/brands/">品牌大全</a> 或首页品牌卡片上点击 <strong>★</strong> 即可快速添加！</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="almanac-callout">
+          <h4>🔒 隐私与本地存储承诺</h4>
+          <p>
+            本站坚决贯彻零隐私采集原则。所有收藏记录仅保存在您当前设备的 LocalStorage 中，清理浏览器缓存时记录将被清除。本站绝不向任何云端上传您的浏览偏好或设备信息。
+          </p>
+        </div>
+      </div>
+
+      <div class="almanac-sidebar-col">
+        <Sidebar />
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const countEl = document.getElementById('favCount');
+  const container = document.getElementById('favListContainer');
+  const clearBtn = document.getElementById('clearAllFavsBtn');
+
+  async function loadFavorites() {
+    if (!container) return;
+    let favs: string[] = [];
+    try {
+      favs = JSON.parse(localStorage.getItem('tzt_fav_brands') || '[]');
+    } catch {
+      favs = [];
+    }
+
+    if (countEl) countEl.textContent = String(favs.length);
+
+    if (favs.length === 0) {
+      container.innerHTML = `
+        <div class="fav-empty-state">
+          <span class="empty-icon">📂</span>
+          <p>你的收藏夹目前还是空的。</p>
+          <p>在 <a href="/brands/">品牌大全</a> 或首页品牌卡片上点击 <strong>★</strong> 即可快速添加！</p>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = '<div style="text-align: center; padding: 1.5rem; color: var(--text-muted);">正在读取收藏品牌档案...</div>';
+
+    try {
+      const res = await fetch('/data/brands.json');
+      const allBrands = await res.json();
+      const matched = allBrands.filter((b: any) => favs.includes(b.brandId));
+
+      if (matched.length === 0) {
+        container.innerHTML = '<div class="fav-empty-state"><p>未找到匹配的品牌记录。</p></div>';
+        return;
+      }
+
+      let html = '<div class="fav-cards-grid">';
+      for (const b of matched) {
+        html += `
+          <div class="fav-card-item">
+            <div class="fav-card-header">
+              <h4>${b.brandName} <span class="en-sub">(${b.brandNameEn})</span></h4>
+              <button class="remove-fav-btn" data-remove-id="${b.brandId}" title="移出收藏">×</button>
+            </div>
+            <div class="fav-price-strip">
+              最低月付：<strong>${b.highlights?.minMonthlyPrice ? `¥${b.highlights.minMonthlyPrice}/月` : '年付方案'}</strong>
+              ${b.highlights?.minAnnualAvg ? `· 年付折月: ¥${Number(b.highlights.minAnnualAvg).toFixed(2)}` : ''}
+            </div>
+            <p class="fav-intro">${b.highlights?.shortIntro || '优质网络连接服务'}</p>
+            <div class="fav-actions">
+              <a href="${b.url}" class="fav-detail-link">品牌档案详情 →</a>
+              <a href="${b.affiliateUrl}" target="_blank" rel="sponsored nofollow noopener noreferrer" class="fav-buy-link">前往官网 ↗</a>
+            </div>
+          </div>
+        `;
+      }
+      html += '</div>';
+      container.innerHTML = html;
+
+      // Attach remove handlers
+      container.querySelectorAll('.remove-fav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-remove-id');
+          if (id) {
+            favs = favs.filter(item => item !== id);
+            localStorage.setItem('tzt_fav_brands', JSON.stringify(favs));
+            loadFavorites();
+          }
+        });
+      });
+
+    } catch {
+      container.innerHTML = '<div class="fav-empty-state"><p>加载品牌资料失败，请刷新重试。</p></div>';
+    }
+  }
+
+  clearBtn?.addEventListener('click', () => {
+    if (confirm('确认清空所有已收藏的品牌吗？')) {
+      localStorage.removeItem('tzt_fav_brands');
+      loadFavorites();
+    }
+  });
+
+  loadFavorites();
+</script>
+
+<style>
+  .tool-content-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .tool-header-card {
+    border-top: 4px solid var(--primary);
+  }
+  .tool-h1 {
+    font-size: 2.1rem;
+    color: var(--primary-dark);
+    margin: 0.5rem 0 0.8rem;
+  }
+  .tool-intro {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin: 0;
+  }
+  .fav-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .fav-count-text {
+    font-size: 0.95rem;
+    color: var(--text-main);
+  }
+  .fav-btn-group {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .fav-empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-muted);
+  }
+  .empty-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+  .fav-empty-state p {
+    margin: 0.3rem 0;
+  }
+  .fav-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+  .fav-card-item {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .fav-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .fav-card-header h4 {
+    margin: 0;
+    font-size: 1.15rem;
+    color: var(--primary-dark);
+  }
+  .en-sub {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+  .remove-fav-btn {
+    background: transparent;
+    border: none;
+    font-size: 1.4rem;
+    line-height: 1;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 0 0.3rem;
+  }
+  .remove-fav-btn:hover {
+    color: var(--secondary);
+  }
+  .fav-price-strip {
+    font-size: 0.88rem;
+    color: var(--text-main);
+  }
+  .fav-price-strip strong {
+    color: var(--secondary);
+  }
+  .fav-intro {
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin: 0;
+    flex: 1;
+  }
+  .fav-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.6rem;
+    padding-top: 0.6rem;
+    border-top: 1px dashed var(--border);
+    font-size: 0.85rem;
+  }
+  .fav-detail-link {
+    color: var(--primary);
+    font-weight: 600;
+  }
+  .fav-buy-link {
+    color: var(--secondary);
+    font-weight: 600;
+  }
+  @media (max-width: 680px) {
+    .fav-cards-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

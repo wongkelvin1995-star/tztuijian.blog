@@ -1,0 +1,77 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+import BrandCard from '../../components/BrandCard.astro';
+import brandsData from '../../data/brands.json';
+
+const multiBrands = brandsData.slice(1, 4);
+
+const toc = [
+  { id: 'limits-type', title: '服务商如何限制多设备：IP 限制与连接线程' },
+  { id: 'router-deploy', title: '软路由/路由器全屋代理方案的选购要点' },
+  { id: 'picks', title: '支持多设备并发的代表品牌档案' },
+  { id: 'ban-risks', title: '多人合租拼车常见封号风险与防范' },
+];
+
+const faqs = [
+  {
+    q: '套餐写着“限制 2 台设备”，我如果在路由器上配置，算几台？',
+    a: '大部分服务商是通过“同时向节点发起连接的外网公网 IP 数量”来进行计费判断的。如果配置在家庭软路由器上，所有家庭设备走同一个家庭公网 IP 出口，服务商通常只识别为一个公网 IP 连接，不会判定为超标。但若路由器瞬间并发线程过高，仍可能触发速率限制。'
+  }
+];
+
+const breadcrumb = [
+  { name: '使用指南', url: '/buying-guide/' },
+  { name: '多设备梯子选购' },
+];
+---
+
+<ArticleLayout
+  title="多设备梯子怎么选？家庭、手机电脑多终端并发与公用限制"
+  description="不同服务商对同时在线设备数、IP连接数限制有何不同？分析路由器翻墙部署、家庭多成员共用以及多端并发引发封禁的注意事项。"
+  category="设备场景"
+  primaryKeyword="多设备梯子推荐"
+  toc={toc}
+  faqs={faqs}
+  breadcrumb={breadcrumb}
+>
+  <p>
+    在智能设备普及的今天，现代人普遍拥有一台工作笔记本、一台个人手机、一台平板电脑，甚至还有客厅电视盒子或软路由。如果买的套餐只允许 1–2 台设备同时在线，频繁踢下线或封禁订阅会带来极大的困扰。
+  </p>
+
+  <h2 id="limits-type">一、服务商如何限制多设备：IP 限制与连接线程</h2>
+  <p>
+    服务商对多设备并发的限制通常分为两种机制：
+  </p>
+  <ul>
+    <li><strong>外网独立 IP 限制（最普遍）：</strong>例如套餐规定“限制 3 个公网 IP”。这意味着你可以同时在家庭 Wi-Fi、办公室 Wi-Fi 和手机蜂窝网络 3 个不同网络环境下同时连接；</li>
+    <li><strong>客户端在线心跳限制：</strong>通过专属客户端定时上报设备 ID，严格限制激活终端台数。</li>
+  </ul>
+
+  <h2 id="router-deploy">二、软路由/路由器全屋代理方案的选购要点</h2>
+  <p>
+    如果你打算将订阅部署在 OpenWrt 软路由、华硕 Merlin 或爱快路由器上实现全屋设备无感翻墙：
+  </p>
+  <ol>
+    <li>确认服务商提供<strong>通用的 Clash/Sing-box 订阅转换</strong>，能够直接被 OpenClash 或 PassWall 正常解析；</li>
+    <li>选择月流量充裕（至少 300GB 以上）的方案，因为智能电视和背景同步设备会默默消耗可观的后台数据；</li>
+    <li>关注服务商是否支持 UDP 转发，这对于智能电视上的海外语音搜索和游戏主机联机必不可少。</li>
+  </ol>
+
+  <h2 id="picks">三、支持多设备并发的代表品牌档案</h2>
+  <div class="brands-list-stack">
+    {multiBrands.map((b) => (
+      <BrandCard brand={b} />
+    ))}
+  </div>
+
+  <h2 id="ban-risks">四、多人合租拼车常见封号风险与防范</h2>
+  <div class="almanac-callout almanac-callout-warning">
+    <p>
+      很多网友为了省钱，在社交网络上找陌生人“拼车合租”高档位套餐。这种行为极其危险：
+    </p>
+    <ul>
+      <li>如果拼车人员在短时间内通过全国十几个不同省份的 IP 同时连入，服务商安全系统会判定该订阅链接已公开发布泄露，触发<strong>自动永久封禁且不退款</strong>；</li>
+      <li>合租建议仅限于同寝室室友、直系亲属或深度信任的同事之间，且总连接 IP 数严格控制在套餐上限以内。</li>
+    </ul>
+  </div>
+</ArticleLayout>

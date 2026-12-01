@@ -1,0 +1,246 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import plansData from '../../data/plans.json';
+
+const breadcrumb = [
+  { name: '选购工具', url: '/tools/' },
+  { name: '功能 06：每 GB 成本比较' },
+];
+
+const pageTitle = "每 GB 流量成本比较工具｜三种计费口径深度换算";
+const pageDesc = "区分月度包月额度、全年累计总流量与不限时一次性包三种计费口径，精准测算每 1GB 数据传输的真实成本，避免混淆口径。";
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDesc}
+  breadcrumb={breadcrumb}
+>
+  <div class="almanac-container">
+    <Breadcrumb items={breadcrumb} />
+
+    <div class="almanac-grid">
+      <div class="tool-content-col">
+        <div class="tool-header-card almanac-card">
+          <span class="badge badge-primary">TOOL #06</span>
+          <h1 class="tool-h1">每 GB 流量成本深度比较</h1>
+          <p class="tool-intro">
+            在商业比价中，很多服务商将“年付 1200GB 总量”宣传为“单价仅需 0.1 元/GB”，但如果你每个月只用 20GB，你的真实每 GB 使用成本高达 0.8 元。本工具帮助你以严谨口径区分不同套餐的真实流量单价。
+          </p>
+        </div>
+
+        <div class="almanac-card tool-box-card">
+          <div class="calc-tabs-row">
+            <button class="mode-tab active" data-mode="monthly">1. 单月按月套餐口径</button>
+            <button class="mode-tab" data-mode="annual">2. 年付累计总流量口径</button>
+            <button class="mode-tab" data-mode="onetime">3. 一次性不限时总量口径</button>
+          </div>
+
+          <div class="calc-panel" id="cpgbPanel">
+            <div class="form-grid">
+              <div class="form-group">
+                <label id="lblPrice" for="cpgbPrice">支付总金额 (元)：</label>
+                <input type="number" id="cpgbPrice" value="20" min="0" class="tool-input" />
+              </div>
+              <div class="form-group">
+                <label id="lblQuota" for="cpgbQuota">每月标称额度 (GB/月)：</label>
+                <input type="number" id="cpgbQuota" value="100" min="1" class="tool-input" />
+              </div>
+              <div class="form-group" id="grpActual">
+                <label for="cpgbActualUsed">实际每月能用掉的流量 (GB/月，默认按满额)：</label>
+                <input type="number" id="cpgbActualUsed" value="100" min="1" class="tool-input" />
+              </div>
+            </div>
+
+            <div class="cost-output-card">
+              <div class="cost-stat-main">
+                <span class="cs-label">真实每 GB 实际消耗单价</span>
+                <strong class="cs-val" id="outActualPerGb">¥0.200 /GB</strong>
+              </div>
+              <div class="cost-stat-sub">
+                <span>理论满额单价：<strong id="outTheoreticalPerGb">¥0.200 /GB</strong></span>
+                <span>流量浪费率：<strong id="outWasteRate">0%</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="almanac-callout">
+          <h4>💡 口径解析与避坑提示</h4>
+          <p>
+            <strong>月度额度清零损失：</strong>如果购买了 ¥20/月 包含 100GB 的套餐，而你当月只消耗了 25GB，剩余 75GB 在月底自动清零。那么你实际为这 25GB 支付了 ¥20，<strong>真实使用成本高达 ¥0.800/GB</strong>。因此，购买正好够用的方案远比购买过剩的方案划算得多。
+          </p>
+        </div>
+      </div>
+
+      <div class="almanac-sidebar-col">
+        <Sidebar />
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const tabs = document.querySelectorAll('.mode-tab');
+  const inPrice = document.getElementById('cpgbPrice') as HTMLInputElement | null;
+  const inQuota = document.getElementById('cpgbQuota') as HTMLInputElement | null;
+  const inActual = document.getElementById('cpgbActualUsed') as HTMLInputElement | null;
+  const lblPrice = document.getElementById('lblPrice');
+  const lblQuota = document.getElementById('lblQuota');
+  const grpActual = document.getElementById('grpActual');
+
+  const outActual = document.getElementById('outActualPerGb');
+  const outTheo = document.getElementById('outTheoreticalPerGb');
+  const outWaste = document.getElementById('outWasteRate');
+
+  let currentMode = 'monthly';
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      currentMode = tab.getAttribute('data-mode') || 'monthly';
+      updateModeLabels();
+      calculateCost();
+    });
+  });
+
+  function updateModeLabels() {
+    if (!lblPrice || !lblQuota || !grpActual) return;
+    if (currentMode === 'monthly') {
+      lblPrice.textContent = '单月支付价格 (元/月)：';
+      lblQuota.textContent = '每月套餐额度 (GB/月)：';
+      grpActual.style.display = 'flex';
+      if (inPrice) inPrice.value = '20';
+      if (inQuota) inQuota.value = '100';
+      if (inActual) inActual.value = '100';
+    } else if (currentMode === 'annual') {
+      lblPrice.textContent = '整年年付支付总价 (元)：';
+      lblQuota.textContent = '全年累计可用总流量 (GB/年)：';
+      grpActual.style.display = 'flex';
+      if (inPrice) inPrice.value = '180';
+      if (inQuota) inQuota.value = '1200';
+      if (inActual) inActual.value = '600';
+    } else {
+      lblPrice.textContent = '一次性包总价 (元)：';
+      lblQuota.textContent = '一次性包总流量 (GB)：';
+      grpActual.style.display = 'none'; // No monthly expiry waste
+      if (inPrice) inPrice.value = '30';
+      if (inQuota) inQuota.value = '150';
+    }
+  }
+
+  function calculateCost() {
+    const price = Math.max(0, Number(inPrice?.value) || 0);
+    const quota = Math.max(1, Number(inQuota?.value) || 1);
+    const actual = currentMode === 'onetime' ? quota : Math.min(quota, Math.max(0.1, Number(inActual?.value) || quota));
+
+    const theoPerGb = price / quota;
+    const actualPerGb = price / actual;
+    const wastePercent = ((quota - actual) / quota) * 100;
+
+    if (outTheo) outTheo.textContent = `¥${theoPerGb.toFixed(3)} /GB`;
+    if (outActual) outActual.textContent = `¥${actualPerGb.toFixed(3)} /GB`;
+    if (outWaste) {
+      if (currentMode === 'onetime') {
+        outWaste.textContent = '0% (流量不过期)';
+      } else {
+        outWaste.textContent = `${wastePercent.toFixed(1)}%`;
+      }
+    }
+  }
+
+  [inPrice, inQuota, inActual].forEach((el) => {
+    el?.addEventListener('input', calculateCost);
+  });
+  calculateCost();
+</script>
+
+<style>
+  .tool-content-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .tool-header-card {
+    border-top: 4px solid var(--primary);
+  }
+  .tool-h1 {
+    font-size: 2.1rem;
+    color: var(--primary-dark);
+    margin: 0.5rem 0 0.8rem;
+  }
+  .tool-intro {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin: 0;
+  }
+  .calc-tabs-row {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .mode-tab {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    padding: 0.55rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    cursor: pointer;
+    color: var(--text-main);
+    font-weight: 500;
+  }
+  .mode-tab.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  .cost-output-card {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+  .cs-label {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+  .cs-val {
+    font-size: 2rem;
+    color: var(--secondary);
+    font-family: var(--font-heading);
+  }
+  .cost-stat-sub {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    font-size: 0.92rem;
+    color: var(--text-main);
+    border-top: 1px dashed var(--border);
+    padding-top: 0.75rem;
+  }
+  .cost-stat-sub strong {
+    color: var(--primary);
+  }
+  @media (max-width: 768px) {
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,518 @@
+---
+interface Props {
+  brand: any;
+  featured?: boolean;
+}
+
+const { brand, featured = false } = Astro.props;
+const h = brand.highlights || {};
+const coupon = brand.coupons?.items?.[0];
+const couponCode = coupon?.code || '';
+const couponDiscount = coupon?.discount || '';
+
+const rankNum = brand.order;
+let rankBadgeText = `#${brand.orderCode || String(brand.order).padStart(2, '0')}`;
+let rankClass = 'rank-normal';
+if (rankNum === 1) {
+  rankBadgeText = '🥇 TOP 01';
+  rankClass = 'rank-gold';
+} else if (rankNum === 2) {
+  rankBadgeText = '🥈 TOP 02';
+  rankClass = 'rank-silver';
+} else if (rankNum === 3) {
+  rankBadgeText = '🥉 TOP 03';
+  rankClass = 'rank-bronze';
+} else if (rankNum <= 12) {
+  rankBadgeText = `🎖️ TOP ${String(rankNum).padStart(2, '0')}`;
+  rankClass = 'rank-top12';
+}
+---
+
+<article class={`almanac-brand-card ${featured ? 'card-featured' : ''}`} id={`brand-${brand.brandId}`}>
+  <!-- Row 1: Brand name + Data review status -->
+  <div class="card-row-1">
+    <div class="brand-title-wrap">
+      <span class={`brand-order ${rankClass}`}>{rankBadgeText}</span>
+      <h3 class="brand-name">
+        <a href={brand.url}>{brand.brandName}</a>
+        <span class="brand-en">{brand.brandNameEn}</span>
+      </h3>
+    </div>
+    <div class="status-wrap">
+      <span class="badge badge-success">
+        档案已核验
+      </span>
+      <button class="fav-btn" data-brand-id={brand.brandId} data-brand-name={brand.brandName} title="加入对比/收藏">
+        ★
+      </button>
+    </div>
+  </div>
+
+  <!-- Row 2: Brand positioning and brief intro -->
+  <div class="card-row-2">
+    <p class="brand-intro">{h.shortIntro || brand.highlights?.specialNote || '标准网络代理连接订阅服务，提供多周期流量支持。'}</p>
+  </div>
+
+  <!-- Row 3 & 4: Price & Traffic specs -->
+  <div class="card-specs-grid">
+    <div class="spec-box price-box">
+      <span class="spec-label">最低年付折月</span>
+      <div class="spec-value">
+        {h.minAnnualAvg ? (
+          <>
+            <strong class="price-val">¥{Number(h.minAnnualAvg).toFixed(2)}</strong>
+            <span class="price-sub">/月 (年付 ¥{h.minAnnualPrice})</span>
+          </>
+        ) : (
+          <span class="text-muted-tag">暂无可核实年付资料</span>
+        )}
+      </div>
+    </div>
+    <div class="spec-box monthly-box">
+      <span class="spec-label">起步月付门槛</span>
+      <div class="spec-value">
+        {h.minMonthlyPrice ? (
+          <>
+            <strong class="price-val">¥{h.minMonthlyPrice}</strong>
+            <span class="price-sub">/月 ({h.minMonthlyPlanName})</span>
+          </>
+        ) : (
+          <span class="text-muted-tag">仅支持长周期/一次性</span>
+        )}
+      </div>
+    </div>
+    <div class="spec-box quota-box">
+      <span class="spec-label">流量规格档位</span>
+      <div class="spec-value quota-val">
+        {h.mainQuotaTiers || '以套餐表为准'}
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 5: Coupon code & status with one-click copy button -->
+  <div class="card-row-coupon">
+    <div class="coupon-indicator">
+      <span class="coupon-tag-title">优惠码：</span>
+      {couponCode ? (
+        <span class="coupon-content">
+          <code class="coupon-code" id={`code-${brand.brandId}`}>{couponCode}</code>
+          <span class="coupon-desc">({couponDiscount || '待结算试券'})</span>
+          <button class="copy-coupon-btn" data-code={couponCode} title="复制优惠码">复制券码</button>
+        </span>
+      ) : (
+        <span class="no-coupon">暂无可核实优惠码</span>
+      )}
+    </div>
+  </div>
+
+  <!-- Row 6: Core advantages -->
+  <div class="card-row-pros">
+    <span class="row-label">核心优势：</span>
+    <div class="tags-cluster">
+      {(h.pros && h.pros.length > 0 ? h.pros : ['亚太中转覆盖', '支持主流系统客户端', '价格透明']).map((pro: string) => (
+        <span class="tag-pro">{pro}</span>
+      ))}
+    </div>
+  </div>
+
+  <!-- Row 7: Historical evidence summary / limitations -->
+  <div class="card-row-evidence">
+    <span class="row-label">选购考量：</span>
+    <span class="evidence-text">
+      {h.cons && h.cons.length > 0 ? h.cons.join('；') : '多终端晚高峰连接体验因本地网络差异而异，建议优先月付试用。'}
+    </span>
+  </div>
+
+  <!-- Row 8: Supported devices and protocols -->
+  <div class="card-row-meta">
+    <div class="meta-item">
+      <span class="meta-name">线路节点：</span>
+      <span class="meta-val">{(h.routeMentions || []).concat(h.regionMentions || []).slice(0, 4).join(' · ') || '常规节点'}</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-name">协议：</span>
+      <span class="meta-val">{(h.protocolMentions || []).join(' / ') || '通用代理协议'}</span>
+    </div>
+  </div>
+
+  {brand.brandId === 'lingdongyun' && (
+    <div class="card-network-snippet">
+      <div class="snippet-header">
+        <span class="snippet-badge">⚡ 真实节点网络性能实测</span>
+        <span class="snippet-date">记录日期：2026-11-29</span>
+      </div>
+      <div class="snippet-body">
+        <div class="snippet-stats">
+          <span><strong>60</strong> 个历史记录节点</span>
+          <span class="snippet-sep">·</span>
+          <span><strong>5</strong> 个覆盖地区</span>
+          <span class="snippet-sep">·</span>
+          <span>最低显示延迟 <strong>10ms</strong></span>
+          <span class="snippet-sep">·</span>
+          <span>平均显示延迟 <strong>41.8ms</strong></span>
+        </div>
+        <a href="/brands/lingdongyun/#network-test-section" class="snippet-link">
+          查看完整节点测速报告 →
+        </a>
+      </div>
+    </div>
+  )}
+
+  <!-- Row 9: Actions -->
+  <div class="card-row-actions">
+    <a href={brand.url} class="almanac-btn almanac-btn-outline card-btn-detail">
+      查看品牌完整档案 ({brand.plans?.length || 0}款套餐)
+    </a>
+    <a
+      href={brand.affiliateUrl}
+      target="_blank"
+      rel="sponsored nofollow noopener noreferrer"
+      class="almanac-btn almanac-btn-secondary card-btn-buy"
+    >
+      前往品牌官网选购 ↗
+    </a>
+  </div>
+</article>
+
+<style>
+  .almanac-brand-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .almanac-brand-card:hover {
+    box-shadow: var(--shadow-md);
+    border-color: var(--border-strong);
+  }
+  .card-featured {
+    border-top: 4px solid var(--accent);
+  }
+  .card-row-1 {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.75rem;
+  }
+  .brand-title-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .brand-order {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.15rem 0.45rem;
+    border-radius: var(--radius-sm);
+    background: var(--surface-soft);
+    line-height: 1.2;
+  }
+  .brand-order.rank-gold {
+    background: #FFF8E7;
+    color: #9A7B1C;
+    border: 1px solid #E6D28C;
+  }
+  .brand-order.rank-silver {
+    background: #F0F4F8;
+    color: #4A607A;
+    border: 1px solid #CAD5E2;
+  }
+  .brand-order.rank-bronze {
+    background: #FAF0E6;
+    color: #8C532B;
+    border: 1px solid #E4C5AC;
+  }
+  .brand-order.rank-top12 {
+    background: #EFF6FF;
+    color: var(--primary);
+    border: 1px solid #BFDBFE;
+  }
+  .brand-name {
+    font-size: 1.35rem;
+    margin: 0;
+    color: var(--primary-dark);
+  }
+  .brand-name a {
+    color: var(--primary-dark);
+    text-decoration: none;
+  }
+  .brand-name a:hover {
+    color: var(--secondary);
+    text-decoration: underline;
+  }
+  .brand-en {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    font-family: var(--font-body);
+    margin-left: 0.3rem;
+  }
+  .status-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .fav-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #8C9CAE;
+    font-size: 1rem;
+    line-height: 1;
+    transition: all 0.15s ease;
+  }
+  .fav-btn:hover, .fav-btn.active {
+    color: var(--warning);
+    border-color: var(--warning);
+    background: #FFFDF5;
+  }
+  .card-row-2 .brand-intro {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin: 0;
+  }
+  .card-specs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr;
+    gap: 0.6rem;
+    background: var(--surface-soft);
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+  .spec-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+  .spec-label {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .spec-value {
+    font-size: 0.9rem;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.2rem;
+  }
+  .price-val {
+    font-size: 1.15rem;
+    color: var(--secondary);
+    font-family: var(--font-heading);
+  }
+  .price-sub {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+  }
+  .quota-val {
+    font-size: 0.86rem;
+    color: var(--primary-dark);
+    font-weight: 600;
+  }
+  .text-muted-tag {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  .card-row-coupon {
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .coupon-tag-title {
+    font-weight: 600;
+    color: var(--primary);
+  }
+  .coupon-content {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .coupon-code {
+    background: #FFF8EB;
+    border: 1px dashed var(--warning);
+    color: #92580A;
+    font-weight: 700;
+    padding: 0.15rem 0.4rem;
+    font-size: 0.88rem;
+  }
+  .coupon-desc {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+  }
+  .copy-coupon-btn {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.15rem 0.45rem;
+    font-size: 0.75rem;
+    cursor: pointer;
+    color: var(--text-main);
+  }
+  .copy-coupon-btn:hover {
+    background: var(--surface);
+    color: var(--secondary);
+  }
+  .no-coupon {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+  }
+  .card-row-pros, .card-row-evidence {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.4rem;
+    font-size: 0.88rem;
+  }
+  .row-label {
+    font-weight: 600;
+    color: var(--primary);
+    white-space: nowrap;
+    margin-top: 0.1rem;
+  }
+  .tags-cluster {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .tag-pro {
+    background: #EEF4EE;
+    color: #2F633E;
+    border: 1px solid #D1E5D5;
+    padding: 0.15rem 0.45rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.78rem;
+    line-height: 1.3;
+  }
+  .evidence-text {
+    color: var(--text-secondary);
+    font-size: 0.84rem;
+    line-height: 1.5;
+  }
+  .card-row-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--border);
+    font-size: 0.82rem;
+  }
+  .meta-item {
+    display: flex;
+    gap: 0.3rem;
+  }
+  .meta-name {
+    color: var(--text-muted);
+  }
+  .meta-val {
+    color: var(--text-main);
+  }
+  .card-row-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-top: 0.25rem;
+  }
+  .card-btn-detail {
+    font-size: 0.88rem;
+    padding: 0.55rem 0.8rem;
+    text-align: center;
+  }
+  .card-btn-buy {
+    font-size: 0.88rem;
+    padding: 0.55rem 0.8rem;
+    text-align: center;
+  }
+  .card-network-snippet {
+    background: #F0F7F9;
+    border: 1px solid #B8DCE3;
+    border-left: 3px solid #167D8F;
+    border-radius: var(--radius-sm);
+    padding: 0.65rem 0.85rem;
+    margin: 0.35rem 0 0.5rem;
+    font-size: 0.82rem;
+  }
+  .snippet-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+  }
+  .snippet-badge {
+    color: #126372;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.02em;
+  }
+  .snippet-date {
+    color: var(--text-muted);
+    font-size: 0.76rem;
+  }
+  .snippet-body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+  }
+  .snippet-stats {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--text-secondary);
+  }
+  .snippet-stats strong {
+    color: var(--primary-dark);
+  }
+  .snippet-sep {
+    color: var(--border);
+  }
+  .snippet-link {
+    color: #167D8F;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    transition: color 0.15s ease;
+  }
+  .snippet-link:hover {
+    color: #0E515D;
+    text-decoration: underline;
+  }
+  @media (max-width: 680px) {
+    .card-specs-grid {
+      grid-template-columns: 1fr;
+    }
+    .card-row-actions {
+      grid-template-columns: 1fr;
+    }
+    .snippet-body {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

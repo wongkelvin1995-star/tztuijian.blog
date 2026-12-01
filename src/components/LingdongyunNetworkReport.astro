@@ -1,0 +1,802 @@
+---
+import reportData from '../data/lingdongyun-network-tests.json';
+
+const {
+  archiveCode,
+  recordDate,
+  sourceName,
+  testEnvironment,
+  totalNodes,
+  coveredRegionsCount,
+  minLatency,
+  maxLatency,
+  avgLatency,
+  disclaimer,
+  regionStats,
+  broadbandSpeedRecords,
+  evidenceImages,
+  nodes,
+} = reportData;
+---
+
+<section class="dossier-section almanac-card" id="network-test-section">
+  <div class="test-header-wrap">
+    <div class="test-badge-row">
+      <span class="badge badge-primary">NETWORK PERFORMANCE AUDIT</span>
+      <span class="badge badge-cyan">✓ 原始测试证据已核验</span>
+      <span class="badge badge-soft">档案编号：{archiveCode}</span>
+    </div>
+    <h2 class="section-title test-h2">灵动云全球节点测试与网络性能报告</h2>
+    <p class="section-notice test-intro">
+      本模块收录灵动云（Lingdong Cloud）官方客户端历史节点延迟档案与真实宽带测速长图数据。本站坚持<strong>非虚构测速原则</strong>，测试数据客观来源于特定网络环境下的历史抓取快照，如实呈现各地区延迟分布与上下行速率，不包装为即时全天候监控，为读者提供具参考价值的硬核选购依据。
+    </p>
+  </div>
+
+  <!-- 01. 核心数据指标看板 (Four Metric Cards) -->
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <span class="metric-label">收录节点总量</span>
+      <div class="metric-value-wrap">
+        <strong class="metric-number">{totalNodes}</strong>
+        <span class="metric-unit">个独立节点</span>
+      </div>
+      <span class="metric-sub">覆盖全球 {coveredRegionsCount} 大核心业务地区</span>
+    </div>
+    <div class="metric-card">
+      <span class="metric-label">最低客户端延迟</span>
+      <div class="metric-value-wrap">
+        <strong class="metric-number metric-gold">{minLatency}</strong>
+        <span class="metric-unit">ms</span>
+      </div>
+      <span class="metric-sub">新加坡节点（历史极值 10ms）</span>
+    </div>
+    <div class="metric-card">
+      <span class="metric-label">全网平均显示延迟</span>
+      <div class="metric-value-wrap">
+        <strong class="metric-number">{avgLatency}</strong>
+        <span class="metric-unit">ms</span>
+      </div>
+      <span class="metric-sub">60 个节点综合加权算术平均</span>
+    </div>
+    <div class="metric-card">
+      <span class="metric-label">最高显示延迟</span>
+      <div class="metric-value-wrap">
+        <strong class="metric-number">{maxLatency}</strong>
+        <span class="metric-unit">ms</span>
+      </div>
+      <span class="metric-sub">美国节点（跨太平洋长距离传输）</span>
+    </div>
+  </div>
+
+  <!-- 客观测试环境说明 callout -->
+  <div class="almanac-callout test-env-callout">
+    <div class="env-title"><strong>📋 测试环境与数据来源声明：</strong></div>
+    <ul class="env-list">
+      <li><strong>测试日期：</strong>{recordDate}（官方客户端归档）及 2026-10-28 至 2026-10-31（宽带测速样本）</li>
+      <li><strong>物理接入环境：</strong>{testEnvironment}</li>
+      <li><strong>数据性质说明：</strong>{disclaimer}</li>
+    </ul>
+  </div>
+
+  <!-- 02. 五大地区节点延迟统计与柱状对比 -->
+  <div class="test-sub-block">
+    <h3 class="test-sub-title">1. 五大地区节点延迟横向统计与分布</h3>
+    <p class="test-sub-desc">
+      对 60 个节点的地理位置进行分类统计。新加坡与香港节点展现出显著的近场亚太低延迟优势；日本与台湾节点居中；美国节点受物理光缆距离限制处于 96–103ms 正常区间。
+    </p>
+
+    <div class="almanac-table-wrap">
+      <table class="almanac-table">
+        <thead>
+          <tr>
+            <th>业务地区</th>
+            <th>节点配比</th>
+            <th>最低延迟</th>
+            <th>最高延迟</th>
+            <th>平均显示延迟</th>
+            <th>网络性能与适用场景评估</th>
+          </tr>
+        </thead>
+        <tbody>
+          {regionStats.map((r) => (
+            <tr>
+              <td><strong>{r.region}节点</strong></td>
+              <td>{r.count} 个 ({((r.count / totalNodes) * 100).toFixed(0)}%)</td>
+              <td><span class="badge badge-success">{r.minLatency}ms</span></td>
+              <td>{r.maxLatency}ms</td>
+              <td><strong class="price-val">{r.avgLatency}ms</strong></td>
+              <td style="font-size: 0.88rem; color: var(--text-secondary);">{r.features}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Visual CSS Bar Chart for Region Latencies -->
+    <div class="latency-bars-box">
+      <div class="bars-header">地区平均延迟阶梯直观对比 (ms 越低越优)：</div>
+      <div class="bars-container">
+        {regionStats.map((r) => {
+          const widthPct = Math.max(12, Math.min(100, (r.avgLatency / 110) * 100));
+          return (
+            <div class="bar-row">
+              <span class="bar-region">{r.region}</span>
+              <div class="bar-track">
+                <div class="bar-fill" style={`width: ${widthPct}%; background: ${r.avgLatency < 30 ? 'var(--success)' : r.avgLatency < 60 ? 'var(--accent)' : 'var(--primary)'};`}>
+                  <span class="bar-num">{r.avgLatency}ms</span>
+                </div>
+              </div>
+              <span class="bar-tag">({r.minLatency}–{r.maxLatency}ms)</span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+
+  <!-- 03. 历史宽带速度测试 (Cloudflare 测速样本) -->
+  <div class="test-sub-block">
+    <h3 class="test-sub-title">2. 历史宽带上下行速率与抖动实测 (Cloudflare 测速引擎)</h3>
+    <p class="test-sub-desc">
+      独立于客户端即时延迟，以下为使用中国联通宽带环境对灵动云香港、新加坡、美国节点的 Cloudflare 网页测速实测抽样。测试数据表明其香港与新加坡节点在 100M 联通家用网络下可跑满常规 4K 流媒体高码率缓冲需求。
+    </p>
+
+    <div class="speed-cards-grid">
+      {broadbandSpeedRecords.map((s) => (
+        <div class="speed-sample-card">
+          <div class="speed-card-top">
+            <span class="speed-region-pill">{s.region} 节点</span>
+            <span class="speed-date-tag">{s.date} 实测</span>
+          </div>
+          <div class="speed-metrics-row">
+            <div class="sm-item sm-down">
+              <span class="sm-label">下载速率</span>
+              <strong class="sm-val">{s.downloadMbps} <small>Mbps</small></strong>
+            </div>
+            <div class="sm-item sm-up">
+              <span class="sm-label">上传速率</span>
+              <strong class="sm-val">{s.uploadMbps} <small>Mbps</small></strong>
+            </div>
+          </div>
+          <div class="speed-footer-row">
+            <span>往返延迟：<strong>{s.latencyMs}ms</strong></span>
+            <span>线路抖动：<strong>{s.jitterMs}ms</strong></span>
+          </div>
+          <div class="speed-env-note">{s.environment}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- 04. 全部 60 个节点历史记录交互式大表 -->
+  <div class="test-sub-block">
+    <div class="nodes-filter-header">
+      <div>
+        <h3 class="test-sub-title">3. 全部 60 个节点详情与延迟查询大表</h3>
+        <span class="nodes-count-tag">已收录 60 条官方客户端逐点抓取记录，支持按地区筛选与延迟升降序排查</span>
+      </div>
+      <div class="filter-controls">
+        <div class="filter-buttons-row" id="regionFilterGroup">
+          <button class="filter-btn active" data-filter="all">全部 (60)</button>
+          <button class="filter-btn" data-filter="新加坡">新加坡 (10)</button>
+          <button class="filter-btn" data-filter="香港">香港 (20)</button>
+          <button class="filter-btn" data-filter="台湾">台湾 (10)</button>
+          <button class="filter-btn" data-filter="日本">日本 (10)</button>
+          <button class="filter-btn" data-filter="美国">美国 (10)</button>
+        </div>
+        <div class="sort-controls">
+          <label for="sortOrderSelect" style="font-size: 0.85rem; color: var(--text-secondary); margin-right: 0.3rem;">排序：</label>
+          <select id="sortOrderSelect" class="tool-select" style="padding: 0.25rem 0.6rem; font-size: 0.85rem;">
+            <option value="default">默认序号</option>
+            <option value="asc">延迟从低到高 ↑</option>
+            <option value="desc">延迟从高到低 ↓</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="almanac-table-wrap nodes-table-wrap">
+      <table class="almanac-table" id="allNodesTable">
+        <thead>
+          <tr>
+            <th style="width: 70px;">序号</th>
+            <th>节点名称</th>
+            <th>归属地区</th>
+            <th>客户端显示延迟</th>
+            <th>测试日期</th>
+            <th>数据凭据来源</th>
+          </tr>
+        </thead>
+        <tbody id="nodesTableBody">
+          {nodes.map((n, idx) => (
+            <tr class="node-row" data-region={n.region} data-latency={n.latency} data-idx={idx + 1}>
+              <td><strong>#{String(idx + 1).padStart(2, '0')}</strong></td>
+              <td><strong>{n.name}</strong></td>
+              <td><span class="badge badge-soft">{n.region}</span></td>
+              <td>
+                <span class={`badge ${n.latency < 25 ? 'badge-success' : n.latency < 50 ? 'badge-cyan' : n.latency < 80 ? 'badge-warning' : 'badge-soft'}`}>
+                  {n.latency}ms
+                </span>
+              </td>
+              <td>{n.date}</td>
+              <td style="font-size: 0.85rem; color: var(--text-muted);">{n.source}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 05. 原始测速截图与图片档案展示区 -->
+  <div class="test-sub-block">
+    <h3 class="test-sub-title">4. 灵动云原始测速截图与证据档案库</h3>
+    <p class="test-sub-desc">
+      本站坚决执行<strong>零虚构证据规范</strong>。以下 5 张图片为灵动云官方客户端与网络测速的原始高清截图归档，已对个人敏感信息（如完整 IP、订阅 token）进行脱敏遮盖，点击可直接查看高清原图。
+    </p>
+
+    <div class="evidence-gallery-grid">
+      {evidenceImages.map((img) => (
+        <figure class="evidence-card" data-img-src={img.src} data-img-title={img.title}>
+          <div class="evidence-thumb-wrap">
+            <img
+              src={img.src}
+              alt={img.alt}
+              width={img.width}
+              height={img.height}
+              loading="lazy"
+              class="evidence-thumb"
+            />
+            <div class="thumb-zoom-overlay">
+              <span class="zoom-icon">🔍 点击查看高清大图</span>
+            </div>
+          </div>
+          <figcaption class="evidence-caption">
+            <h4 class="evidence-title">{img.title}</h4>
+            <div class="evidence-meta">
+              <span>时间：{img.date}</span> · <span>区域：{img.region}</span>
+            </div>
+            <p class="evidence-desc">{img.description}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+
+  <!-- 06. 官网连通性与长效监测说明 -->
+  <div class="almanac-callout" style="margin-top: 2rem;">
+    <h4>🌐 网站在线检测与后续测试更新机制</h4>
+    <p>
+      <strong>1. 关于在线状态检测：</strong>本博客作为静态年鉴（Hosted on Cloudflare Pages），不设中心探针服务器，因此不捏造虚假的秒级在线率百分比。灵动云官网可正常访问代表其官方网站与注册入口在线，不能直接等同于所有代理节点处于可用状态。<br />
+      <strong>2. 后续更新机制：</strong>本站已为灵动云建立独立的测速数据库档案（<code>LDY-LAT-20261129-01</code>）。后续若有新批次第三方或官方网络测试，将以追加方式录入数据库，保留历史对照轨迹，不覆盖原有历史记录。
+    </p>
+  </div>
+</section>
+
+<!-- Image Lightbox Modal -->
+<div id="imageLightboxModal" class="lightbox-modal" aria-hidden="true">
+  <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+  <div class="lightbox-content">
+    <button class="lightbox-close-btn" id="lightboxCloseBtn" aria-label="关闭预览">×</button>
+    <img id="lightboxImg" src="" alt="测速大图预览" class="lightbox-img" />
+    <div id="lightboxCaption" class="lightbox-caption"></div>
+  </div>
+</div>
+
+<script>
+  // Filter & Sort for 60 nodes
+  const filterBtns = document.querySelectorAll('#regionFilterGroup .filter-btn');
+  const sortSelect = document.getElementById('sortOrderSelect') as HTMLSelectElement | null;
+  const tbody = document.getElementById('nodesTableBody');
+  const rows = Array.from(document.querySelectorAll('.node-row')) as HTMLTableRowElement[];
+
+  function applyFilterAndSort() {
+    if (!tbody) return;
+    const activeBtn = document.querySelector('#regionFilterGroup .filter-btn.active');
+    const region = activeBtn?.getAttribute('data-filter') || 'all';
+    const sortVal = sortSelect?.value || 'default';
+
+    // 1. Filter
+    let visibleRows = rows.filter((r) => {
+      const rowRegion = r.getAttribute('data-region');
+      if (region === 'all' || rowRegion === region) {
+        r.style.display = '';
+        return true;
+      } else {
+        r.style.display = 'none';
+        return false;
+      }
+    });
+
+    // 2. Sort
+    if (sortVal === 'asc') {
+      visibleRows.sort((a, b) => Number(a.getAttribute('data-latency')) - Number(b.getAttribute('data-latency')));
+    } else if (sortVal === 'desc') {
+      visibleRows.sort((a, b) => Number(b.getAttribute('data-latency')) - Number(a.getAttribute('data-latency')));
+    } else {
+      visibleRows.sort((a, b) => Number(a.getAttribute('data-idx')) - Number(b.getAttribute('data-idx')));
+    }
+
+    // Re-append sorted rows
+    visibleRows.forEach((r) => tbody.appendChild(r));
+  }
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyFilterAndSort();
+    });
+  });
+
+  sortSelect?.addEventListener('change', applyFilterAndSort);
+
+  // Lightbox Modal for evidence images
+  const cards = document.querySelectorAll('.evidence-card');
+  const modal = document.getElementById('imageLightboxModal');
+  const modalImg = document.getElementById('lightboxImg') as HTMLImageElement | null;
+  const modalCaption = document.getElementById('lightboxCaption');
+  const closeBtn = document.getElementById('lightboxCloseBtn');
+  const backdrop = document.getElementById('lightboxBackdrop');
+
+  function openLightbox(src: string, title: string) {
+    if (!modal || !modalImg || !modalCaption) return;
+    modalImg.src = src;
+    modalCaption.textContent = title;
+    modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    if (!modal) return;
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  cards.forEach((card) => {
+    card.addEventListener('click', () => {
+      const src = card.getAttribute('data-img-src') || '';
+      const title = card.getAttribute('data-img-title') || '';
+      if (src) openLightbox(src, title);
+    });
+  });
+
+  closeBtn?.addEventListener('click', closeLightbox);
+  backdrop?.addEventListener('click', closeLightbox);
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+</script>
+
+<style>
+  .test-header-wrap {
+    margin-bottom: 2rem;
+    border-bottom: 2px solid var(--surface-soft);
+    padding-bottom: 1.5rem;
+  }
+  .test-badge-row {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 0.8rem;
+  }
+  .test-h2 {
+    font-size: 1.85rem;
+    color: var(--primary-dark);
+    margin: 0.5rem 0 0.85rem;
+  }
+  .test-intro {
+    font-size: 0.98rem;
+    line-height: 1.75;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  /* Metric Grid */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+  }
+  .metric-card {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.35rem;
+  }
+  .metric-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .metric-value-wrap {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.25rem;
+  }
+  .metric-number {
+    font-size: 2.1rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    font-family: var(--font-mono);
+    line-height: 1;
+  }
+  .metric-gold {
+    color: #B8860B;
+  }
+  .metric-unit {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+  .metric-sub {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  /* Env Callout */
+  .test-env-callout {
+    margin-bottom: 2.25rem;
+  }
+  .env-title {
+    margin-bottom: 0.5rem;
+    color: var(--primary);
+  }
+  .env-list {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  /* Sub blocks */
+  .test-sub-block {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .test-sub-title {
+    font-size: 1.35rem;
+    color: var(--primary-dark);
+    margin: 0 0 0.5rem;
+  }
+  .test-sub-desc {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin-bottom: 1.25rem;
+  }
+
+  /* Visual Bar Chart */
+  .latency-bars-box {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    margin-top: 1.25rem;
+  }
+  .bars-header {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin-bottom: 0.85rem;
+  }
+  .bars-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 100px;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+  }
+  .bar-region {
+    font-weight: 600;
+    color: var(--primary);
+  }
+  .bar-track {
+    background: rgba(0,0,0,0.06);
+    height: 22px;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 0.5rem;
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.78rem;
+    font-family: var(--font-mono);
+    border-radius: 4px;
+    transition: width 0.3s ease;
+  }
+  .bar-tag {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+  }
+
+  /* Speed Cards */
+  .speed-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .speed-sample-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .speed-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .speed-region-pill {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 1rem;
+  }
+  .speed-date-tag {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+  }
+  .speed-metrics-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    background: var(--surface-soft);
+    padding: 0.75rem;
+    border-radius: var(--radius-sm);
+  }
+  .sm-item {
+    display: flex;
+    flex-direction: column;
+  }
+  .sm-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  .sm-val {
+    font-size: 1.35rem;
+    font-family: var(--font-mono);
+  }
+  .sm-down .sm-val { color: var(--success); }
+  .sm-up .sm-val { color: var(--primary); }
+  .speed-footer-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    border-top: 1px solid var(--border);
+    padding-top: 0.5rem;
+  }
+  .speed-env-note {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  /* Node Table Filter Header */
+  .nodes-filter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+  .nodes-count-tag {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+  .filter-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .filter-buttons-row {
+    display: flex;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0.25rem 0.6rem;
+    font-size: 0.8rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: all 0.2s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .nodes-table-wrap {
+    max-height: 480px;
+    overflow-y: auto;
+  }
+
+  /* Evidence Gallery */
+  .evidence-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+    margin-top: 1rem;
+  }
+  .evidence-card {
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+  }
+  .evidence-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  .evidence-thumb-wrap {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    background: #000;
+    overflow: hidden;
+  }
+  .evidence-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    opacity: 0.92;
+    transition: opacity 0.2s;
+  }
+  .evidence-card:hover .evidence-thumb {
+    opacity: 1;
+  }
+  .thumb-zoom-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .evidence-card:hover .thumb-zoom-overlay {
+    opacity: 1;
+  }
+  .zoom-icon {
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--primary-dark);
+    padding: 0.35rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .evidence-caption {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .evidence-title {
+    font-size: 0.98rem;
+    color: var(--primary-dark);
+    margin: 0;
+    line-height: 1.4;
+  }
+  .evidence-meta {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  .evidence-desc {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* Lightbox Modal */
+  .lightbox-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+  }
+  .lightbox-modal.active {
+    display: flex;
+  }
+  .lightbox-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(4px);
+  }
+  .lightbox-content {
+    position: relative;
+    max-width: 90vw;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 10000;
+  }
+  .lightbox-close-btn {
+    position: absolute;
+    top: -45px;
+    right: 0;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 2.2rem;
+    cursor: pointer;
+    padding: 0.2rem 0.6rem;
+    line-height: 1;
+  }
+  .lightbox-img {
+    max-width: 100%;
+    max-height: 78vh;
+    object-fit: contain;
+    border-radius: var(--radius-md);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    background: #000;
+  }
+  .lightbox-caption {
+    margin-top: 0.75rem;
+    color: #fff;
+    font-size: 0.95rem;
+    text-align: center;
+    max-width: 800px;
+  }
+
+  @media (max-width: 768px) {
+    .metrics-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .speed-cards-grid {
+      grid-template-columns: 1fr;
+    }
+    .evidence-gallery-grid {
+      grid-template-columns: 1fr;
+    }
+    .bar-row {
+      grid-template-columns: 65px 1fr 85px;
+    }
+  }
+</style>

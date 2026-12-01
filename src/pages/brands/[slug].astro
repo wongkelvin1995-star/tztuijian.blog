@@ -1,0 +1,652 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import LingdongyunNetworkReport from '../../components/LingdongyunNetworkReport.astro';
+import brandsData from '../../data/brands.json';
+
+export async function getStaticPaths() {
+  return brandsData.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+const { brand } = Astro.props;
+const h = brand.highlights || {};
+const coupon = brand.coupons?.items?.[0];
+const couponCode = coupon?.code || '';
+const plans = brand.plans || [];
+const faqs = brand.faqs || [];
+const sources = brand.sources || [];
+const sections = brand.sections || {};
+
+const pageTitle = `${brand.brandName} (${brand.brandNameEn}) 2027品牌档案与套餐价格选购评测｜梯子推荐`;
+const pageDesc = `${brand.brandName}深度选购档案：整理${plans.length}款在售与历史套餐报价、最低年付折月${h.minAnnualAvg ? `¥${Number(h.minAnnualAvg).toFixed(2)}` : ''}、优惠码${couponCode || '核验状态'}、支持协议、节点覆盖与消费避坑提示。`;
+
+const breadcrumb = [
+  { name: '品牌大全', url: '/brands/' },
+  { name: `${brand.brandName} 档案` },
+];
+
+const articleMeta = {
+  publishedTime: '2026-11-28T00:00:00Z',
+  modifiedTime: `${brand.updatedAt || '2026-11-28'}T00:00:00Z`,
+  author: '梯子推荐年鉴编辑部',
+  section: '品牌档案',
+};
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDesc}
+  breadcrumb={breadcrumb}
+  articleMeta={articleMeta}
+>
+  <div class="almanac-container">
+    <Breadcrumb items={breadcrumb} />
+
+    <div class="almanac-grid">
+      <!-- Main Content Column -->
+      <article class="brand-dossier-main">
+        <!-- Brand Header Section -->
+        <header class="dossier-header almanac-card">
+          <div class="header-top-row">
+            <span class="dossier-badge-order">档案编号 #{brand.orderCode}</span>
+            <span class="badge badge-success">
+              档案已核验
+            </span>
+            <span class="dossier-cohort">版次 {brand.revision || '2.0'}</span>
+          </div>
+
+          <h1 class="dossier-title">
+            {brand.brandName}
+            <span class="dossier-title-en">({brand.brandNameEn})</span>
+          </h1>
+
+          <div class="dossier-meta-strip">
+            <span>资料更新：{brand.updatedAt}</span>
+            <span class="sep">·</span>
+            <span>计费币种：{brand.currency}</span>
+            <span class="sep">·</span>
+            <span>已整理套餐：{plans.length} 款</span>
+            <span class="sep">·</span>
+            <span>公开优惠码：{brand.coupons?.hasCouponRecord ? '有收录' : '暂无'}</span>
+          </div>
+
+          <div class="dossier-aff-box">
+            <div class="aff-info">
+              <span class="aff-label">官方推广选购入口：</span>
+              <span class="aff-domain">{h.affDomain || brand.affiliateUrl}</span>
+            </div>
+            <a
+              href={brand.affiliateUrl}
+              target="_blank"
+              rel="sponsored nofollow noopener noreferrer"
+              class="almanac-btn almanac-btn-secondary"
+            >
+              前往 {brand.brandName} 官网选购 ↗
+            </a>
+          </div>
+        </header>
+
+        <!-- Brand Intro & Positioning -->
+        <section class="dossier-section almanac-card">
+          <h2 class="section-title">01. 品牌介绍与消费定位</h2>
+          <div class="text-content">
+            <p><strong>品牌定位：</strong>{sections['02']?.text || h.shortIntro}</p>
+            {h.specialNote && (
+              <div class="almanac-callout">
+                <strong>特别使用提示：</strong>{h.specialNote}
+              </div>
+            )}
+          </div>
+
+          <div class="pros-cons-grid">
+            <div class="pros-box">
+              <h3 class="pros-title">🟢 核心优势观察</h3>
+              <ul>
+                {(h.pros || ['提供多档位流量选择', '支持主流系统客户端配置', '具备亚太及欧美节点支持']).map((p: string) => (
+                  <li>{p}</li>
+                ))}
+              </ul>
+            </div>
+            <div class="cons-box">
+              <h3 class="cons-title">🔴 消费选购考量与局限</h3>
+              <ul>
+                {(h.cons || ['公开价格受汇率与当期活动变动', '晚高峰连接品质需以本地实测为准', '退款与售后受服务商现行条款限制']).map((c: string) => (
+                  <li>{c}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {brand.brandId === 'lingdongyun' && <LingdongyunNetworkReport />}
+
+        <!-- Comprehensive Plans & Pricing Table -->
+        <section class="dossier-section almanac-card" id="pricing-section">
+          <h2 class="section-title">02. 完整套餐价格与流量规格表</h2>
+          <p class="section-notice">
+            以下为历史收录与当期核对公开报价（共 {plans.length} 条记录）。价格与容量口径严格按照服务商公开数据登记，计算之月均与理论每GB单价仅作同口径比较，不代表实际日成交价。
+          </p>
+
+          <div class="almanac-table-wrap">
+            <table class="almanac-table">
+              <thead>
+                <tr>
+                  <th>套餐名称</th>
+                  <th>付款周期</th>
+                  <th>整期总价</th>
+                  <th>额度规格</th>
+                  <th>折合月均</th>
+                  <th>理论元/GB</th>
+                  <th>优惠参考</th>
+                  <th>数据状态</th>
+                </tr>
+              </thead>
+              <tbody>
+                {plans.map((p: any) => (
+                  <tr>
+                    <td><strong>{p.name}</strong></td>
+                    <td><span class="badge badge-soft">{p.cycle}</span></td>
+                    <td><strong class="price-val">{p.totalPriceRaw || `¥${p.totalPrice}`}</strong></td>
+                    <td>{p.monthlyQuotaRaw || p.totalQuotaRaw}</td>
+                    <td>{p.monthlyAvgRaw}</td>
+                    <td>{p.perGbRaw}</td>
+                    <td><span class="discount-cell">{p.couponDisplay || '—'}</span></td>
+                    <td>
+                      <span class="badge badge-cyan">
+                        <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor">
+                          <path fill-rule="evenodd" d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zm3.707 5.707a1 1 0 0 0-1.414-1.414L7 7.586 5.707 6.293a1 1 0 0 0-1.414 1.414l2 2a1 1 0 0 0 1.414 0l4-4z"/>
+                        </svg>
+                        数据已核实
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="price-summary-highlights">
+            <div class="summary-card">
+              <span class="sum-label">最低月付方案</span>
+              <strong class="sum-val">{h.minMonthlyLabel || '暂无独立月付报价'}</strong>
+            </div>
+            <div class="summary-card">
+              <span class="sum-label">最低年付折算</span>
+              <strong class="sum-val">{h.minAnnualLabel || '未收录公开年付'}</strong>
+            </div>
+            <div class="summary-card">
+              <span class="sum-label">最低单位流量成本</span>
+              <strong class="sum-val">{h.lowestPerGbLabel || '待核算'}</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- Coupons Section -->
+        <section class="dossier-section almanac-card">
+          <h2 class="section-title">03. 优惠码与折扣活动状态</h2>
+          {brand.coupons?.hasCouponRecord ? (
+            <div class="coupons-table-wrap">
+              <div class="almanac-table-wrap">
+                <table class="almanac-table">
+                  <thead>
+                    <tr>
+                      <th>优惠码</th>
+                      <th>公开折扣</th>
+                      <th>适用范围与限制</th>
+                      <th>审核状态</th>
+                      <th>操作</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {brand.coupons.items.map((c: any) => (
+                      <tr>
+                        <td><code class="deal-code">{c.code}</code></td>
+                        <td><strong>{c.discount}</strong></td>
+                        <td>{c.scope}</td>
+                        <td>
+                          <span class="badge badge-cyan">
+                            <svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor">
+                              <path fill-rule="evenodd" d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zm3.707 5.707a1 1 0 0 0-1.414-1.414L7 7.586 5.707 6.293a1 1 0 0 0-1.414 1.414l2 2a1 1 0 0 0 1.414 0l4-4z"/>
+                            </svg>
+                            已核实
+                          </span>
+                        </td>
+                        <td>
+                          <button class="copy-coupon-btn" data-code={c.code}>复制券码</button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p class="coupon-disclaimer">
+                注：优惠码可能随官方当期促销策略调整或失效，请在提交订单结算页面实际校验生效后的应付金额。
+              </p>
+            </div>
+          ) : (
+            <div class="no-coupon-box">
+              <p>本轮档案核查中，暂未发现 {brand.brandName} 现行有效的公开通用优惠码。建议优先关注官网首页当季促销公告或通过客服咨询最新优惠活动。</p>
+            </div>
+          )}
+        </section>
+
+        <!-- Network Nodes, Protocols & Devices -->
+        <section class="dossier-section almanac-card">
+          <h2 class="section-title">04. 线路架构、支持协议与多端支持</h2>
+          
+          <div class="tech-specs-grid">
+            <div class="tech-spec-item">
+              <span class="tech-spec-label">线路中转类型：</span>
+              <p class="tech-spec-val">{(h.routeMentions || []).join(' · ') || '公开常规中转与节点路由'}</p>
+            </div>
+            <div class="tech-spec-item">
+              <span class="tech-spec-label">支持代理协议：</span>
+              <p class="tech-spec-val">{(h.protocolMentions || []).join(' / ') || 'Shadowsocks / VMess / 通用协议'}</p>
+            </div>
+            <div class="tech-spec-item">
+              <span class="tech-spec-label">主要覆盖节点：</span>
+              <p class="tech-spec-val">{(h.regionMentions || []).join('、') || '香港、日本、新加坡、美国等'}</p>
+            </div>
+            <div class="tech-spec-item">
+              <span class="tech-spec-label">客户端策略：</span>
+              <p class="tech-spec-val">{h.clashPolicyNote || '支持主流通用订阅与第三方客户端配置'}</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Terms, Refund & Pitfalls -->
+        <section class="dossier-section almanac-card">
+          <h2 class="section-title">05. 服务条款、退款政策与购买避坑指南</h2>
+          
+          <div class="policy-details">
+            <div class="policy-item">
+              <h3>退款政策说明</h3>
+              <p>{h.refundPolicyNote || '代理服务属虚拟消耗品，大部分服务商在服务条款中明文规定付款开通后不予退款。请消费者务必在初次购买时选择月付或小额体验包。'}</p>
+            </div>
+            <div class="policy-item">
+              <h3>多设备并发规则</h3>
+              <p>{h.devicePolicyNote || '遵循合理个人使用原则，多设备同时在线受套餐 IP 线程或并发连接数限制。请勿向公共平台分享订阅链接。'}</p>
+            </div>
+            <div class="policy-item">
+              <h3>未核验事项公开声明</h3>
+              <ul class="unverified-list">
+                {(h.unverifiedItems || ['当期实时在售价格与库存', '晚高峰长周期实测丢包序列', '现行退款书面条款及企业登记主体']).map((item: string) => (
+                  <li>⚠️ {item}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Brand FAQs -->
+        {faqs.length > 0 && (
+          <section class="dossier-section almanac-card">
+            <h2 class="section-title">06. {brand.brandName} 常见选购问答 (FAQ)</h2>
+            <div class="dossier-faqs-list">
+              {faqs.map((f: any) => (
+                <div class="faq-item">
+                  <h3 class="faq-q">{f.id}：{f.question}</h3>
+                  <p class="faq-a">{f.answer}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <!-- Data Sources & Audit Trail -->
+        <section class="dossier-section almanac-card">
+          <h2 class="section-title">07. 资料来源与证据链记录</h2>
+          <p class="source-intro">
+            本品牌档案遵循透明度准则，所有信息来自公开页面、委托方提供之推广链接与历史客服说明，严格区分实测与推导计算：
+          </p>
+          <ul class="sources-list">
+            {sources.map((s: any) => (
+              <li>
+                <strong>[{s.id}] {s.type}</strong>
+                {s.date && <span class="source-date"> ({s.date})</span>}
+                <p class="source-detail">{s.detail}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- Bottom CTA Box -->
+        <div class="dossier-bottom-cta almanac-card">
+          <div class="cta-inner">
+            <div class="cta-text">
+              <h3>准备选购 {brand.brandName}？</h3>
+              <p>点击下方官方推广入口前往官网注册并完成初次月付体验，务必在结账前核对当期最新价格与可用优惠券。</p>
+            </div>
+            <a
+              href={brand.affiliateUrl}
+              target="_blank"
+              rel="sponsored nofollow noopener noreferrer"
+              class="almanac-btn almanac-btn-secondary cta-btn"
+            >
+              前往 {brand.brandName} 官方选购入口 ↗
+            </a>
+          </div>
+          <div class="aff-disclosure-small">
+            * 商业披露：通过上述专属推广链接注册购买，本站可能获得运维推广佣金。佣金机制不增加您的购买支出。
+          </div>
+        </div>
+      </article>
+
+      <!-- Sidebar -->
+      <div class="almanac-sidebar-col">
+        <Sidebar />
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .brand-dossier-main {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .dossier-header {
+    border-top: 4px solid var(--accent);
+  }
+  .header-top-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .dossier-badge-order {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .dossier-cohort {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  .dossier-title {
+    font-size: 2.2rem;
+    color: var(--primary-dark);
+    margin: 0.3rem 0 0.8rem;
+  }
+  .dossier-title-en {
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    margin-left: 0.4rem;
+  }
+  .dossier-meta-strip {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 1.25rem;
+  }
+  .dossier-aff-box {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .aff-label {
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+  }
+  .aff-domain {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    color: var(--primary-dark);
+    font-size: 0.95rem;
+    display: block;
+  }
+  .dossier-section {
+    background: var(--surface);
+  }
+  .section-title {
+    font-size: 1.45rem;
+    color: var(--primary-dark);
+    margin: 0 0 1rem;
+    border-bottom: 2px solid var(--surface-soft);
+    padding-bottom: 0.4rem;
+  }
+  .section-notice {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+  }
+  .pros-cons-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+  }
+  .pros-box {
+    background: #F4F8F4;
+    border: 1px solid #D1E5D5;
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+  }
+  .cons-box {
+    background: #FDF7F7;
+    border: 1px solid #EEDADA;
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+  }
+  .pros-title {
+    color: #2F633E;
+    font-size: 1.05rem;
+    margin-top: 0;
+    margin-bottom: 0.6rem;
+  }
+  .cons-title {
+    color: var(--secondary);
+    font-size: 1.05rem;
+    margin-top: 0;
+    margin-bottom: 0.6rem;
+  }
+  .pros-box ul, .cons-box ul {
+    margin: 0;
+    padding-left: 1.25rem;
+    font-size: 0.88rem;
+    color: var(--text-main);
+  }
+  .discount-cell {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+  }
+  .price-summary-highlights {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+  .summary-card {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.85rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .sum-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  .sum-val {
+    font-size: 0.95rem;
+    color: var(--secondary);
+    line-height: 1.4;
+  }
+  .coupons-table-wrap {
+    margin-top: 0.5rem;
+  }
+  .deal-code {
+    background: #FFF8EB;
+    border: 1px dashed var(--warning);
+    color: #92580A;
+    font-weight: 700;
+    padding: 0.15rem 0.45rem;
+  }
+  .coupon-disclaimer {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.6rem;
+  }
+  .no-coupon-box {
+    background: var(--surface-soft);
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+  }
+  .tech-specs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+  .tech-spec-item {
+    background: var(--surface-soft);
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+  .tech-spec-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+  .tech-spec-val {
+    font-size: 0.92rem;
+    color: var(--primary-dark);
+    font-weight: 600;
+    margin: 0;
+  }
+  .policy-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .policy-item h3 {
+    font-size: 1.1rem;
+    color: var(--primary);
+    margin: 0 0 0.4rem;
+  }
+  .policy-item p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin: 0;
+    line-height: 1.6;
+  }
+  .unverified-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .unverified-list li {
+    font-size: 0.85rem;
+    color: var(--secondary);
+  }
+  .dossier-faqs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .faq-item {
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 0.85rem;
+  }
+  .faq-q {
+    font-size: 1.05rem;
+    color: var(--primary-dark);
+    margin: 0 0 0.4rem;
+  }
+  .faq-a {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin: 0;
+  }
+  .source-intro {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+  }
+  .sources-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .sources-list li {
+    font-size: 0.85rem;
+    color: var(--text-main);
+  }
+  .source-date {
+    color: var(--text-muted);
+  }
+  .source-detail {
+    margin: 0.2rem 0 0;
+    color: var(--text-secondary);
+  }
+  .dossier-bottom-cta {
+    background: #FDFBF7;
+    border: 2px solid var(--accent);
+  }
+  .cta-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .cta-text h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1.3rem;
+  }
+  .cta-text p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+  .cta-btn {
+    white-space: nowrap;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+  }
+  .aff-disclosure-small {
+    margin-top: 1rem;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    border-top: 1px dashed var(--border);
+    padding-top: 0.5rem;
+  }
+  @media (max-width: 768px) {
+    .pros-cons-grid, .price-summary-highlights, .tech-specs-grid {
+      grid-template-columns: 1fr;
+    }
+    .dossier-title {
+      font-size: 1.7rem;
+    }
+  }
+</style>

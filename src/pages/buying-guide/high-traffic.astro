@@ -1,0 +1,92 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+import BrandCard from '../../components/BrandCard.astro';
+import brandsData from '../../data/brands.json';
+
+const highTrafficBrands = brandsData.slice(3, 7);
+
+const toc = [
+  { id: 'high-traffic-math', title: '大流量消耗的典型场景与真实数据测算' },
+  { id: 'rate-limiting', title: '大容量套餐的隐性限速与公平使用原则 (FUP)' },
+  { id: 'picks', title: '大流量高性价比品牌方案精选' },
+  { id: 'optimization', title: '重度用户如何优化本地流量消耗' },
+];
+
+const faqs = [
+  {
+    q: '宣称“无限流量”的梯子套餐靠谱吗？',
+    a: '绝对不可轻信。商业带宽成本极其昂贵，所谓的“无限流量”通常附带严格的隐性条款（如当月超过 300GB 后被 QoS 强制限制在 2Mbps 低速），或者是在公网廉价直连线路上运行。购买标明具体 GB 额度的方案远比虚构的“无限”更靠谱。'
+  }
+];
+
+const breadcrumb = [
+  { name: '使用指南', url: '/buying-guide/' },
+  { name: '大流量梯子选购' },
+];
+---
+
+<ArticleLayout
+  title="大流量梯子推荐：4K超高清视频、远程办公与大文件下载需求比较"
+  description="每月需要500GB乃至1TB以上流量的重度用户，应当如何选择不限速、不限连接线程的高规格方案？深入分析大容量套餐的单位价格曲线与冗余度。"
+  category="高配场景"
+  primaryKeyword="大流量梯子推荐"
+  toc={toc}
+  faqs={faqs}
+  breadcrumb={breadcrumb}
+>
+  <p>
+    随着 4K 乃至 8K 超高清流媒体的普及、海外开源大模型权重文件（数十 GB）的频繁拉取以及跨境跨国大文件协作的增多，传统的 100GB 小水管套餐对于重度用户而言往往在月中就告急。大流量用户应该如何精明挑选？
+  </p>
+
+  <h2 id="high-traffic-math">一、大流量消耗的典型场景与真实数据测算</h2>
+  <div class="almanac-table-wrap">
+    <table class="almanac-table">
+      <thead>
+        <tr>
+          <th>重度使用行为</th>
+          <th>单小时流量消耗</th>
+          <th>每月按 2 小时/天估算</th>
+          <th>推荐最低月流量</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>YouTube 1080P 60帧</td>
+          <td>约 1.2 GB – 1.8 GB /小时</td>
+          <td>约 70 GB – 110 GB</td>
+          <td>200 GB /月</td>
+        </tr>
+        <tr>
+          <td>YouTube / Netflix 4K HDR</td>
+          <td>约 6.5 GB – 9.0 GB /小时</td>
+          <td>约 390 GB – 540 GB</td>
+          <td>500 GB – 800 GB /月</td>
+        </tr>
+        <tr>
+          <td>HuggingFace / GitHub 大模型下载</td>
+          <td>单模型 10 GB – 50 GB</td>
+          <td>视下载频次而定</td>
+          <td>1000 GB (1TB) /月</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="rate-limiting">二、大容量套餐的隐性限速与公平使用原则 (FUP)</h2>
+  <p>
+    在购买 500GB 以上的大容量方案时，务必向客服或通过服务条款核实是否存在<strong>公平使用原则（FUP 限速）</strong>。部分低劣服务商虽然提供了 1TB 额度，但只要检测到连续满速下载超过 30 分钟，就会触发单连接限速，导致后半程下载速度极慢。
+  </p>
+
+  <h2 id="picks">三、大流量高性价比品牌方案精选</h2>
+  <div class="brands-list-stack">
+    {highTrafficBrands.map((b) => (
+      <BrandCard brand={b} />
+    ))}
+  </div>
+
+  <h2 id="optimization">四、重度用户如何优化本地流量消耗</h2>
+  <ul>
+    <li><strong>分流规则精准优化：</strong>在客户端严格配置精确分流规则，确保国内所有的视频（B站/爱奇艺/腾讯）和百度网盘下载坚决直连，不消耗代理流量；</li>
+    <li><strong>多选 1.0x 基础倍率节点：</strong>在大文件下载时尽量选择倍率为 1.0x 或 0.5x 的标准中转节点，避免选用 3x 或 5x 的高倍率专线节点造成流量暴增。</li>
+  </ul>
+</ArticleLayout>

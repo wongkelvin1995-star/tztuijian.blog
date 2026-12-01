@@ -1,0 +1,275 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Sidebar from '../../components/Sidebar.astro';
+
+const breadcrumb = [
+  { name: '选购工具', url: '/tools/' },
+  { name: '功能 05：流量估算器' },
+];
+
+const pageTitle = "个人流量需求估算工具｜按使用时长科学测算月流量";
+const pageDesc = "根据网页浏览、高清视频观看、远程办公与大文件下载的每日使用小时数，科学推算月度流量消耗范围并提供针对性套餐选购建议。";
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDesc}
+  breadcrumb={breadcrumb}
+>
+  <div class="almanac-container">
+    <Breadcrumb items={breadcrumb} />
+
+    <div class="almanac-grid">
+      <div class="tool-content-col">
+        <div class="tool-header-card almanac-card">
+          <span class="badge badge-primary">TOOL #05</span>
+          <h1 class="tool-h1">个人流量需求估算器</h1>
+          <p class="tool-intro">
+            购买梯子时最容易犯的错误就是“贪多买大”，结果每个月剩余 80% 流量被白白清零。拖动下方滑动条设置你的真实日常使用习惯，测算你真正需要的月度流量范围。
+          </p>
+        </div>
+
+        <div class="almanac-card tool-box-card">
+          <div class="sliders-list">
+            <div class="slider-box">
+              <div class="slider-header">
+                <span class="sl-title">🌐 网页查阅、社交媒体与学术检索 (Google/Twitter/论文)</span>
+                <span class="sl-val" id="tcValWeb">2 小时/天</span>
+              </div>
+              <input type="range" id="tcSliderWeb" min="0" max="12" value="2" class="tool-range" />
+              <span class="sl-note">基准模型：约 0.15 GB/小时 (纯文本、静态图片浏览)</span>
+            </div>
+
+            <div class="slider-box">
+              <div class="slider-header">
+                <span class="sl-title">📺 视频流媒体播放 1080P/4K (YouTube / Netflix / 追剧)</span>
+                <span class="sl-val" id="tcValVideo">1.5 小时/天</span>
+              </div>
+              <input type="range" id="tcSliderVideo" min="0" max="10" step="0.5" value="1.5" class="tool-range" />
+              <span class="sl-note">基准模型：1080P 约 1.5 GB/小时，4K 约 6–8 GB/小时 (按加权平均 2.0 GB/小时估算)</span>
+            </div>
+
+            <div class="slider-box">
+              <div class="slider-header">
+                <span class="sl-title">💼 远程协同与视频会议 (Zoom / Meet / Slack / Git同步)</span>
+                <span class="sl-val" id="tcValOffice">2 小时/天</span>
+              </div>
+              <input type="range" id="tcSliderOffice" min="0" max="10" value="2" class="tool-range" />
+              <span class="sl-note">基准模型：音视频双向流与代码同步约 0.6 GB/小时</span>
+            </div>
+
+            <div class="slider-box">
+              <div class="slider-header">
+                <span class="sl-title">📥 突发大文件与模型下载 (大模型、安装包、游戏更新)</span>
+                <span class="sl-val" id="tcValDownload">10 GB/月</span>
+              </div>
+              <input type="range" id="tcSliderDownload" min="0" max="200" step="5" value="10" class="tool-range" />
+              <span class="sl-note">每月特定大文件下载的总容量预期</span>
+            </div>
+          </div>
+
+          <div class="traffic-estimate-result-card">
+            <h3 class="res-title">📊 估算测算结果</h3>
+            <div class="res-numbers-strip">
+              <div class="res-stat-box">
+                <span class="res-stat-lbl">每日平均数据消耗</span>
+                <strong class="res-stat-num" id="tcDailyGb">约 4.5 GB /天</strong>
+              </div>
+              <div class="res-stat-box res-stat-main">
+                <span class="res-stat-lbl">建议月度套餐流量档位</span>
+                <strong class="res-stat-num" id="tcMonthlyRange">120 ~ 160 GB /月</strong>
+              </div>
+            </div>
+
+            <div class="res-advice-box" id="tcAdviceBox">
+              <!-- Dynamically updated -->
+            </div>
+          </div>
+        </div>
+
+        <div class="almanac-callout">
+          <h4>💡 测算假设与模型说明</h4>
+          <p>
+            本估算工具基于标准家庭宽带网络在合理分流模式下的消耗模型。国内所有正常网站（如微信、百度、淘宝、哔哩哔哩等）默认直连，不计算在代理流量内；仅计算真正走海外代理节点的外部访问流量。
+          </p>
+        </div>
+      </div>
+
+      <div class="almanac-sidebar-col">
+        <Sidebar />
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const sWeb = document.getElementById('tcSliderWeb') as HTMLInputElement | null;
+  const sVid = document.getElementById('tcSliderVideo') as HTMLInputElement | null;
+  const sOff = document.getElementById('tcSliderOffice') as HTMLInputElement | null;
+  const sDown = document.getElementById('tcSliderDownload') as HTMLInputElement | null;
+
+  const vWeb = document.getElementById('tcValWeb');
+  const vVid = document.getElementById('tcValVideo');
+  const vOff = document.getElementById('tcValOffice');
+  const vDown = document.getElementById('tcValDownload');
+
+  const outDaily = document.getElementById('tcDailyGb');
+  const outMonthly = document.getElementById('tcMonthlyRange');
+  const outAdvice = document.getElementById('tcAdviceBox');
+
+  function calculateTraffic() {
+    const hWeb = Number(sWeb?.value) || 0;
+    const hVid = Number(sVid?.value) || 0;
+    const hOff = Number(sOff?.value) || 0;
+    const mDown = Number(sDown?.value) || 0;
+
+    if (vWeb) vWeb.textContent = `${hWeb} 小时/天`;
+    if (vVid) vVid.textContent = `${hVid} 小时/天`;
+    if (vOff) vOff.textContent = `${hOff} 小时/天`;
+    if (vDown) vDown.textContent = `${mDown} GB/月`;
+
+    const dailyRoutine = (hWeb * 0.15) + (hVid * 2.0) + (hOff * 0.6);
+    const monthlyTotal = (dailyRoutine * 30) + mDown;
+
+    const lowEst = Math.round(monthlyTotal * 0.85);
+    const highEst = Math.round(monthlyTotal * 1.25);
+
+    if (outDaily) outDaily.textContent = `约 ${dailyRoutine.toFixed(1)} GB /天`;
+    if (outMonthly) outMonthly.textContent = `${lowEst} ~ ${highEst} GB /月`;
+
+    if (outAdvice) {
+      if (highEst <= 50) {
+        outAdvice.innerHTML = `
+          <p><strong>🎯 推荐选购策略：</strong>属于<strong>轻度学术/备用用户</strong>。建议选择每月 50GB–60GB 的基础入门套餐（通常月费在 ¥10–12 左右），或者直接购买不限时按量包，完全无需购买高价大容量方案。</p>
+        `;
+      } else if (highEst <= 150) {
+        outAdvice.innerHTML = `
+          <p><strong>🎯 推荐选购策略：</strong>属于<strong>大众主流高频用户</strong>。市面上最普及的 <strong>100GB–150GB /月</strong> 套餐（¥15–20/月 档位）最适合你，不仅拥有极佳的高峰稳定中转支持，且能保留约 20% 的流量富余空间。</p>
+        `;
+      } else if (highEst <= 350) {
+        outAdvice.innerHTML = `
+          <p><strong>🎯 推荐选购策略：</strong>属于<strong>中重度追剧与协同办公用户</strong>。建议选择 <strong>200GB–300GB /月</strong> 进阶套餐（月费约 ¥25–35），优先确保节点具备原生流媒体解锁能力。</p>
+        `;
+      } else {
+        outAdvice.innerHTML = `
+          <p><strong>🎯 推荐选购策略：</strong>属于<strong>重度 4K 影音与大文件开发者</strong>。普通套餐极易在月中超额，建议直接锁定 <strong>500GB 至 1TB /月</strong> 的大容量专线方案（月费通常在 ¥40–60 以上），并注意确认服务商是否存在单连接隐性限速规则。</p>
+        `;
+      }
+    }
+  }
+
+  [sWeb, sVid, sOff, sDown].forEach((el) => {
+    el?.addEventListener('input', calculateTraffic);
+  });
+  calculateTraffic();
+</script>
+
+<style>
+  .tool-content-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .tool-header-card {
+    border-top: 4px solid var(--primary);
+  }
+  .tool-h1 {
+    font-size: 2.1rem;
+    color: var(--primary-dark);
+    margin: 0.5rem 0 0.8rem;
+  }
+  .tool-intro {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin: 0;
+  }
+  .sliders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .slider-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    background: var(--surface-soft);
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+  .slider-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .sl-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--primary-dark);
+  }
+  .sl-val {
+    font-weight: 700;
+    color: var(--secondary);
+    font-size: 1rem;
+  }
+  .sl-note {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  .traffic-estimate-result-card {
+    background: #FFFDF9;
+    border: 2px solid var(--accent);
+    border-radius: var(--radius-sm);
+    padding: 1.5rem;
+  }
+  .res-title {
+    font-size: 1.2rem;
+    color: var(--primary-dark);
+    margin: 0 0 1rem;
+  }
+  .res-numbers-strip {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+  .res-stat-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .res-stat-main {
+    border-color: var(--secondary);
+    background: #FFFBFB;
+  }
+  .res-stat-lbl {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+  .res-stat-num {
+    font-size: 1.5rem;
+    color: var(--secondary);
+    font-family: var(--font-heading);
+  }
+  .res-advice-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-main);
+  }
+  @media (max-width: 600px) {
+    .res-numbers-strip {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,102 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+import BrandCard from '../../components/BrandCard.astro';
+import brandsData from '../../data/brands.json';
+
+const beginnerBrands = brandsData.slice(0, 3);
+
+const toc = [
+  { id: 'concepts', title: '核心术语极简科普：节点、订阅与客户端' },
+  { id: 'first-buy-steps', title: '新手从注册到连通的保姆级四步流程' },
+  { id: 'beginner-picks', title: '适合零基础入门的代表性品牌' },
+  { id: 'common-mistakes', title: '新手最常犯的五大低级错误与规避方案' },
+];
+
+const faqs = [
+  {
+    q: '买了机场服务之后，是不是就可以直接上网了？',
+    a: '不是。机场服务商只提供“节点服务器”和“订阅链接”，你还需要在电脑或手机上下载一个代理客户端软件（如 Clash Verge、Shadowrocket、v2rayNG 等），将订阅链接导入到客户端中，点击连接后才能正常使用。'
+  },
+  {
+    q: '为什么导入订阅链接后一个节点都没有显示？',
+    a: '常见原因有三：1. 复制链接时遗漏了字符或前后包含多余空格；2. 本地网络 DNS 污染导致无法连接到服务商的订阅服务器（可尝试开手机热点重试）；3. 账户处于未付款或流量已耗尽状态。'
+  }
+];
+
+const breadcrumb = [
+  { name: '梯子推荐', url: '/recommend/' },
+  { name: '新手梯子推荐' },
+];
+---
+
+<ArticleLayout
+  title="新手梯子推荐：第一次接触网络代理该如何起步与避坑"
+  description="针对零基础读者的保姆级入门指南。解释节点、订阅链接、客户端的核心概念，指导如何从安装客户端、导入配置到完成第一次成功测速全流程。"
+  category="新手入门"
+  primaryKeyword="新手梯子推荐"
+  toc={toc}
+  faqs={faqs}
+  breadcrumb={breadcrumb}
+>
+  <p>
+    对于第一次接触科学上网和代理工具的新手而言，满屏的“SS、Vmess、Trojan、订阅转换、分流规则、TUN模式”等专业术语往往令人眼花缭乱。很多新人因为缺乏基础认知，花了冤枉钱却连软件都不会配置。本文将以最通俗的大白话，带你零门槛轻松上手。
+  </p>
+
+  <h2 id="concepts">一、核心术语极简科普：节点、订阅与客户端</h2>
+  <p>
+    只需理解以下三个核心概念，你就掌握了代理工具的全部底层逻辑：
+  </p>
+  <ul>
+    <li>
+      <strong>1. 节点（Node / Server）：</strong>分布在海外各机房（如香港、东京、新加坡等）的服务器主机，相当于你的中转数据代收发站点；
+    </li>
+    <li>
+      <strong>2. 客户端（Client / App）：</strong>安装在你的手机或电脑上的控制软件（如 Windows 的 Clash Verge、苹果手机的小火箭 Shadowrocket、安卓的 v2rayNG），负责把你的网络流量按规则打包发送；
+    </li>
+    <li>
+      <strong>3. 订阅链接（Subscription URL）：</strong>服务商分配给你的一串专属网址，客户端通过读取这个网址，自动下载并更新全部节点列表与连接密钥。
+    </li>
+  </ul>
+
+  <h2 id="first-buy-steps">二、新手从注册到连通的保姆级四步流程</h2>
+  <ol>
+    <li>
+      <strong>第一步：在服务商官网注册并选购基础套餐</strong><br />
+      务必选择<strong>单月付费（月付）</strong>，金额在 ¥15–20 左右，确认支持支付宝或微信等合规支付通道；
+    </li>
+    <li>
+      <strong>第二步：下载并安装对应系统的客户端软件</strong><br />
+      Windows 推荐 Clash Verge Rev；Mac 推荐 Clash Verge 或 Mihomo Party；安卓推荐 Clash Meta for Android；iPhone 需使用海外 Apple ID 在 App Store 下载 Shadowrocket；
+    </li>
+    <li>
+      <strong>第三步：一键导入订阅配置</strong><br />
+      登录服务商用户后台，找到“一键导入订阅”按钮，选择你的客户端；或者手动复制“订阅链接”，粘贴到客户端的订阅管理框中，点击“更新/拉取”；
+    </li>
+    <li>
+      <strong>第四步：选择节点并开启系统代理</strong><br />
+      在节点列表中挑选一个延迟较低的近场节点（如香港或日本），将系统代理开关（System Proxy）拨到“开”，在浏览器输入 google.com 验证连通。
+    </li>
+  </ol>
+
+  <h2 id="beginner-picks">三、适合零基础入门的代表性品牌</h2>
+  <p>
+    以下品牌提供清晰的新手文档与便捷的一键导入功能，便于新手起步：
+  </p>
+
+  <div class="brands-list-stack">
+    {beginnerBrands.map((b) => (
+      <BrandCard brand={b} />
+    ))}
+  </div>
+
+  <h2 id="common-mistakes">四、新手最常犯的五大低级错误与规避方案</h2>
+  <div class="almanac-callout almanac-callout-warning">
+    <ul>
+      <li><strong>错误一：把订阅链接发给别人。</strong>订阅链接相当于你的账号密码，一旦泄露，别人就能用你的流量甚至导致账号被封；</li>
+      <li><strong>错误二：开启全局代理（Global）。</strong>全局代理会导致访问国内百度、淘宝也绕道海外，速度极慢。务必使用“规则分流（Rule）”模式；</li>
+      <li><strong>错误三：关机前忘记关闭代理。</strong>有时直接拔电源或休眠，客户端异常退出未复位系统代理，开机后可能导致国内网页打不开。只需重新打开客户端并正常退出即可；</li>
+      <li><strong>错误四：节点超时不更新订阅。</strong>服务商服务器 IP 经常动态更换，遇到节点不通，第一步永远是点击“更新订阅”；</li>
+      <li><strong>错误五：初次购买直接买年付。</strong>再次强调：新手千万不要直接买年付，必须先月付实测！</li>
+    </ul>
+  </div>
+</ArticleLayout>

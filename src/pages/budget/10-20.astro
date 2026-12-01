@@ -1,0 +1,109 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+import BrandCard from '../../components/BrandCard.astro';
+import brandsData from '../../data/brands.json';
+
+const midBrands = brandsData.filter(b => b.highlights?.minMonthlyPrice && b.highlights.minMonthlyPrice >= 12 && b.highlights.minMonthlyPrice <= 22).slice(0, 4);
+
+const toc = [
+  { id: 'golden-tier', title: '为什么 ¥10–20/月 是代理消费的黄金价格带？' },
+  { id: 'standard-specs', title: '该价位标准套餐配置：流量、线路与多端' },
+  { id: 'brand-picks', title: '主流 20 元价格带优选品牌档案' },
+  { id: 'how-to-choose', title: '同在 20 元区间，不同品牌之间该如何对比' },
+];
+
+const faqs = [
+  {
+    q: '20 元一个月的套餐够几台设备同时使用？',
+    a: '主流服务商在 20 元档位通常提供 2 至 3 个同时在线设备连接授权，足够覆盖一台手机、一台笔记本和一台备用设备。如果是大家庭共用，可能需要考虑更高档位或支持多 IP 连接的方案。'
+  },
+  {
+    q: '这个价位一般包含多少流量？',
+    a: '通常在 100GB 至 200GB/月 之间。对于每天刷 1–2 小时视频、适量办公和查阅网页的日常用户，每月 100GB 往往有 30% 以上的富余。'
+  }
+];
+
+const breadcrumb = [
+  { name: '预算选购', url: '/budget/' },
+  { name: '10–20元预算' },
+];
+---
+
+<ArticleLayout
+  title="20元左右预算如何选择梯子套餐？大众主流价格带横向选购"
+  description="¥10–20/月是国内代理消费最集中的黄金价格带。这一档位通常能提供100G–300G月流量及BGP中转节点，系统比对该区间最具代表性的服务方案。"
+  category="预算分级"
+  primaryKeyword="20元梯子推荐"
+  toc={toc}
+  faqs={faqs}
+  breadcrumb={breadcrumb}
+>
+  <p>
+    在整个网络代理行业中，<strong>¥10 至 ¥20/月（特别是 ¥15–20 档）</strong>是用户规模最庞大、竞争最充分的“黄金价格带”。绝大多数成熟运营的服务商，都将自身的核心主力产品部署在这一区间。
+  </p>
+
+  <h2 id="golden-tier">一、为什么 ¥10–20/月 是代理消费的黄金价格带？</h2>
+  <p>
+    从经济学角度看，¥15–20/月 达成了服务商与消费者的最佳平衡：
+  </p>
+  <ul>
+    <li>对于消费者，每月十几元仅相当于一杯平价咖啡的开销，经济负担极轻，且支持单月续费，资金风险可控；</li>
+    <li>对于服务商，这个价格能够支撑起租用正规国内多线 BGP 机房作为入口隧道，具备合理的利润空间来维持长期运营，不容易因为微小波动而关站。</li>
+  </ul>
+
+  <h2 id="standard-specs">二、该价位标准套餐配置：流量、线路与多端</h2>
+  <div class="almanac-table-wrap">
+    <table class="almanac-table">
+      <thead>
+        <tr>
+          <th>技术规格项</th>
+          <th>主流标准配置</th>
+          <th>选购合格指标</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>每月流量额度</strong></td>
+          <td>100GB – 200GB /月</td>
+          <td>不低于 80GB，不设恶意高倍率</td>
+        </tr>
+        <tr>
+          <td><strong>网络线路架构</strong></td>
+          <td>国内多线 BGP 隧道中转</td>
+          <td>晚高峰丢包率控制在 5% 以内</td>
+        </tr>
+        <tr>
+          <td><strong>节点地区覆盖</strong></td>
+          <td>香港、日本、新加坡、美国为主</td>
+          <td>包含主流流媒体解锁节点</td>
+        </tr>
+        <tr>
+          <td><strong>并发连接设备</strong></td>
+          <td>2 – 3 台设备同时在线</td>
+          <td>支持通用订阅，不强制专属客户端</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="brand-picks">三、主流 20 元价格带优选品牌档案</h2>
+  <p>
+    以下品牌在当前数据库中提供了典型的 ¥15–20 档位月付方案：
+  </p>
+
+  <div class="brands-list-stack">
+    {midBrands.map((b) => (
+      <BrandCard brand={b} />
+    ))}
+  </div>
+
+  <h2 id="how-to-choose">四、同在 20 元区间，不同品牌之间该如何对比</h2>
+  <p>
+    当面对价格相近的多个选项时，重点对比以下三项细分指标：
+  </p>
+  <ol>
+    <li><strong>线路入口的运营商适配：</strong>你是电信、联通还是移动宽带？优选针对你本地宽带有针对性 BGP 入口优化的品牌；</li>
+    <li><strong>优惠码支持情况：</strong>检查该品牌是否有当期可用的公开折扣码（如 8折券），折后每月实付可能降至 ¥12–15；</li>
+    <li><strong>工单与社区活跃度：</strong>查看服务商是否有持续更新的公告渠道，确保遇故障时能够迅速获悉最新备用域名。</li>
+  </ol>
+</ArticleLayout>

@@ -1,0 +1,296 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import brandsData from '../../data/brands.json';
+
+const breadcrumb = [
+  { name: '选购工具', url: '/tools/' },
+  { name: '功能 02：需求场景匹配器' },
+];
+
+const pageTitle = "梯子需求匹配工具｜按使用场景精准筛选网络服务";
+const pageDesc = "根据你的核心使用场景（学术查阅、影音娱乐、远程办公、全家多设备、长期备用）匹配具备相关线路特征与客户端协议的套餐。";
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDesc}
+  breadcrumb={breadcrumb}
+>
+  <div class="almanac-container">
+    <Breadcrumb items={breadcrumb} />
+
+    <div class="almanac-grid">
+      <div class="tool-content-col">
+        <div class="tool-header-card almanac-card">
+          <span class="badge badge-accent">TOOL #02</span>
+          <h1 class="tool-h1">梯子需求场景匹配器</h1>
+          <p class="tool-intro">
+            不同的使用场景对网络延迟、带宽峰值、IP 纯净度以及客户端协议有截然不同的要求。选择你的核心使用诉求，系统将推荐符合技术条件的方案。
+          </p>
+        </div>
+
+        <div class="almanac-card tool-box-card">
+          <div class="scenario-selector-grid">
+            <button class="scenario-card active" data-scenario="academic">
+              <span class="sc-icon">🎓</span>
+              <h3 class="sc-title">学术与轻度查资料</h3>
+              <p class="sc-desc">文献查阅、Google Scholar、GitHub、低成本</p>
+            </button>
+            <button class="scenario-card" data-scenario="video">
+              <span class="sc-icon">📺</span>
+              <h3 class="sc-title">4K 影音与追剧</h3>
+              <p class="sc-desc">YouTube 4K、流媒体原生解锁、充裕大流量</p>
+            </button>
+            <button class="scenario-card" data-scenario="work">
+              <span class="sc-icon">💼</span>
+              <h3 class="sc-title">远程办公与涉外商务</h3>
+              <p class="sc-desc">Zoom/Teams 会议、低抖动专线、高稳定性</p>
+            </button>
+            <button class="scenario-card" data-scenario="backup">
+              <span class="sc-icon">🛡️</span>
+              <h3 class="sc-title">低频备用防失联</h3>
+              <p class="sc-desc">不限时一次性流量包、永久有效、应急容灾</p>
+            </button>
+          </div>
+
+          <div class="scenario-result-panel" id="scenarioResultPanel">
+            <!-- Dynamic Content loaded by script -->
+          </div>
+        </div>
+      </div>
+
+      <div class="almanac-sidebar-col">
+        <Sidebar />
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const buttons = document.querySelectorAll('.scenario-card');
+  const panel = document.getElementById('scenarioResultPanel');
+
+  const scenarioData: Record<string, any> = {
+    academic: {
+      title: '学术与轻度查阅推荐方案',
+      specs: '月预算 ¥10–15 | 流量 30G–80GB | 优先近场低延迟节点',
+      advice: '对于学生及科研人员，无需为多余的大流量和高端专线付费。选择支持标准月付的基础方案即可顺畅拉取 IEEE、arXiv 论文和代码仓库。',
+      filter: (b: any) => (b.highlights?.minMonthlyPrice && b.highlights.minMonthlyPrice <= 15) || (b.highlights?.minAnnualAvg && b.highlights.minAnnualAvg <= 10)
+    },
+    video: {
+      title: '4K 影音与重度流媒体推荐方案',
+      specs: '月预算 ¥20–35 | 流量 200GB+ | 具备原生流媒体解锁',
+      advice: '高码率视频对持续下行带宽要求高。建议选择配备优质多线 BGP 中转且明确标注流媒体解锁的套餐，享受秒开 4K/8K 体验。',
+      filter: (b: any) => b.highlights?.minAnnualAvg && b.highlights.minAnnualAvg <= 30
+    },
+    work: {
+      title: '远程办公与涉外商务推荐方案',
+      specs: '月预算 ¥30–60+ | IPLC/IEPL 物理专线 | 极低抖动不过墙',
+      advice: '远程工作网络中断会导致直接经济损失。建议首选具备端到端纯专线架构的服务商，确保 Zoom 会议无杂音、代码提交不超时。',
+      filter: (b: any) => b.highlights?.routeMentions?.some((r: string) => r.includes('专线') || r.includes('BGP'))
+    },
+    backup: {
+      title: '低频备用与一次性按量方案',
+      specs: '单次支出 ¥10–30 | 不限时一次性总量 | 永久有效',
+      advice: '买一个不限时间的一次性流量包导入客户端作为第二备用线路。平时不扣费，主力机场维护时一秒切换，确保永不失联。',
+      filter: (b: any) => b.highlights?.hasOneTimePack
+    }
+  };
+
+  async function renderScenario(key: string) {
+    if (!panel) return;
+    panel.innerHTML = '<div class="loading">正在加载方案...</div>';
+
+    try {
+      const res = await fetch('/data/brands.json');
+      const allBrands = await res.json();
+      const cfg = scenarioData[key];
+      const matched = allBrands.filter(cfg.filter).slice(0, 4);
+
+      let html = `
+        <div class="sc-result-header">
+          <h3>${cfg.title}</h3>
+          <div class="sc-specs-badge">${cfg.specs}</div>
+          <p class="sc-advice-text">${cfg.advice}</p>
+        </div>
+        <div class="sc-brands-grid">
+      `;
+
+      for (const b of matched) {
+        html += `
+          <div class="sc-brand-card">
+            <div class="sc-b-top">
+              <h4>${b.brandName}</h4>
+              <span class="sc-b-price">${b.highlights?.minMonthlyPrice ? `¥${b.highlights.minMonthlyPrice}/月起` : '年付方案'}</span>
+            </div>
+            <p class="sc-b-desc">${b.highlights?.shortIntro || '优质网络连接服务'}</p>
+            <div class="sc-b-actions">
+              <a href="/brands/${b.brandId}/" class="btn-detail">查看品牌档案</a>
+              <a href="${b.affiliateUrl}" target="_blank" rel="sponsored nofollow noopener noreferrer" class="btn-buy">官网选购 ↗</a>
+            </div>
+          </div>
+        `;
+      }
+      html += '</div>';
+      panel.innerHTML = html;
+    } catch {
+      panel.innerHTML = '<div class="error">加载失败，请刷新。</div>';
+    }
+  }
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const sc = btn.getAttribute('data-scenario') || 'academic';
+      renderScenario(sc);
+    });
+  });
+
+  renderScenario('academic');
+</script>
+
+<style>
+  .tool-content-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .tool-header-card {
+    border-top: 4px solid var(--accent);
+  }
+  .tool-h1 {
+    font-size: 2.1rem;
+    color: var(--primary-dark);
+    margin: 0.5rem 0 0.8rem;
+  }
+  .tool-intro {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin: 0;
+  }
+  .scenario-selector-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .scenario-card {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1rem;
+    cursor: pointer;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    transition: all 0.15s ease;
+  }
+  .scenario-card:hover, .scenario-card.active {
+    border-color: var(--secondary);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+  }
+  .scenario-card.active {
+    border-top: 3px solid var(--secondary);
+  }
+  .sc-icon {
+    font-size: 2rem;
+  }
+  .sc-title {
+    font-size: 1.05rem;
+    color: var(--primary-dark);
+    margin: 0;
+  }
+  .sc-desc {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin: 0;
+  }
+  .scenario-result-panel {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1.5rem;
+  }
+  .sc-result-header h3 {
+    font-size: 1.35rem;
+    color: var(--primary-dark);
+    margin: 0 0 0.4rem;
+  }
+  .sc-specs-badge {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.8rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--radius-sm);
+    margin-bottom: 0.6rem;
+  }
+  .sc-advice-text {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+  }
+  .sc-brands-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .sc-brand-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .sc-b-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .sc-b-top h4 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--primary-dark);
+  }
+  .sc-b-price {
+    color: var(--secondary);
+    font-weight: 700;
+  }
+  .sc-b-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin: 0;
+    line-height: 1.5;
+    flex: 1;
+  }
+  .sc-b-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px dashed var(--border);
+    font-size: 0.85rem;
+  }
+  .btn-detail { color: var(--primary); }
+  .btn-buy { color: var(--secondary); font-weight: 600; }
+  @media (max-width: 900px) {
+    .scenario-selector-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 600px) {
+    .scenario-selector-grid, .sc-brands-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,264 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Sidebar from '../../components/Sidebar.astro';
+
+const breadcrumb = [
+  { name: '选购工具', url: '/tools/' },
+  { name: '功能 04：年付折月计算器' },
+];
+
+const pageTitle = "梯子年付折月计算器｜年付总价真实折月与风险评估";
+const pageDesc = "输入年付总价与实际月付价格，一键计算真实月均折扣与预计年节省金额，并提示单次预付款沉淀风险。年付折月不能当作真正的无门槛月付。";
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDesc}
+  breadcrumb={breadcrumb}
+>
+  <div class="almanac-container">
+    <Breadcrumb items={breadcrumb} />
+
+    <div class="almanac-grid">
+      <div class="tool-content-col">
+        <div class="tool-header-card almanac-card">
+          <span class="badge badge-primary">TOOL #04</span>
+          <h1 class="tool-h1">梯子年付折月计算器</h1>
+          <p class="tool-intro">
+            服务商宣传的“折合每月仅需 9 元”，往往建立在需要一次性掏出上百元预付款的前提下。本工具帮助你还原年付折月的数学本质，并理性评估节省差价是否值得承担其长周期运营风险。
+          </p>
+        </div>
+
+        <div class="almanac-card tool-box-card">
+          <div class="calc-inputs-vertical">
+            <div class="form-group">
+              <label for="acAnnualPrice">整年年付支付总价 (元)：</label>
+              <input type="number" id="acAnnualPrice" value="180" min="1" class="tool-input" />
+              <span class="field-hint">即你在官网年付结账页面实际需一次性支付的金额</span>
+            </div>
+            <div class="form-group">
+              <label for="acMonthlyPrice">该套餐如果单月购买的价格 (元/月，若无可填预估)：</label>
+              <input type="number" id="acMonthlyPrice" value="20" min="1" class="tool-input" />
+            </div>
+          </div>
+
+          <div class="calc-breakdown-card">
+            <h3 class="breakdown-title">折算明细与风险分析</h3>
+            <div class="breakdown-stats-grid">
+              <div class="b-stat">
+                <span class="b-label">实际年付总支出</span>
+                <strong class="b-val" id="outAnnualSpend">¥180.00</strong>
+              </div>
+              <div class="b-stat">
+                <span class="b-label">折算月均费用 (总价 ÷ 12)</span>
+                <strong class="b-val b-highlight" id="outMonthlyAvg">¥15.00 /月</strong>
+              </div>
+              <div class="b-stat">
+                <span class="b-label">相比月付整年预计节省</span>
+                <strong class="b-val b-saved" id="outAnnualSavings">¥60.00 (省 25%)</strong>
+              </div>
+              <div class="b-stat">
+                <span class="b-label">盈亏平衡临界点</span>
+                <strong class="b-val" id="outBreakEven">使用满 9 个月回本</strong>
+              </div>
+            </div>
+
+            <div class="risk-verdict-box" id="riskVerdictBox">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+
+        <div class="almanac-callout">
+          <h4>💡 消费年鉴编辑原则提醒</h4>
+          <p>
+            <strong>年付折月不是真正的月付：</strong>即使年付折算为 ¥10/月，也不代表该服务商支持消费者以 10 元单月购买。年付本质是一份长达 365 天的单方履约预付款，消费者丧失了按月更换服务商的灵活性。如遇服务商中途失联或性能劣化，剩余资金通常无法追回。
+          </p>
+        </div>
+      </div>
+
+      <div class="almanac-sidebar-col">
+        <Sidebar />
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const inAnnual = document.getElementById('acAnnualPrice') as HTMLInputElement | null;
+  const inMonthly = document.getElementById('acMonthlyPrice') as HTMLInputElement | null;
+  const outAnnualSpend = document.getElementById('outAnnualSpend');
+  const outMonthlyAvg = document.getElementById('outMonthlyAvg');
+  const outAnnualSavings = document.getElementById('outAnnualSavings');
+  const outBreakEven = document.getElementById('outBreakEven');
+  const riskBox = document.getElementById('riskVerdictBox');
+
+  function updateAnnualCalc() {
+    const annualPrice = Math.max(0, Number(inAnnual?.value) || 0);
+    const monthlyPrice = Math.max(0.1, Number(inMonthly?.value) || 20);
+
+    const monthlyAvg = annualPrice / 12;
+    const fullMonthlyYear = monthlyPrice * 12;
+    const savings = fullMonthlyYear - annualPrice;
+    const savedPercent = fullMonthlyYear > 0 ? (savings / fullMonthlyYear) * 100 : 0;
+    const breakEvenMonths = Math.ceil(annualPrice / monthlyPrice);
+
+    if (outAnnualSpend) outAnnualSpend.textContent = `¥${annualPrice.toFixed(2)}`;
+    if (outMonthlyAvg) outMonthlyAvg.textContent = `¥${monthlyAvg.toFixed(2)} /月`;
+    if (outAnnualSavings) {
+      if (savings > 0) {
+        outAnnualSavings.textContent = `¥${savings.toFixed(2)} (约省 ${savedPercent.toFixed(0)}%)`;
+      } else {
+        outAnnualSavings.textContent = `未节省 (年付价格未体现折扣)`;
+      }
+    }
+    if (outBreakEven) {
+      outBreakEven.textContent = `稳定使用满 ${Math.min(12, breakEvenMonths)} 个月回本`;
+    }
+
+    if (riskBox) {
+      if (annualPrice > 300) {
+        riskBox.innerHTML = `
+          <p class="risk-text-high">
+            ⚠️ <strong>高预付风险：</strong>年付总价超过 ¥300。除非确认该服务商为你已稳定使用数年的知名老牌专线，否则切忌新用户直接购买此高价长约！
+          </p>
+        `;
+      } else if (savings <= 0) {
+        riskBox.innerHTML = `
+          <p class="risk-text-warn">
+            ⚠️ <strong>无折扣警示：</strong>该年付方案相比按月购买没有任何价格优惠，强烈建议直接按月支付，保留随时退出的主动权。
+          </p>
+        `;
+      } else {
+        riskBox.innerHTML = `
+          <p class="risk-text-ok">
+            ✅ <strong>合理折扣区间：</strong>年付相比月付节省了 ¥${savings.toFixed(2)}。建议在该服务商稳定使用满 2 个月且晚高峰体验良好后再行升级。
+          </p>
+        `;
+      }
+    }
+  }
+
+  inAnnual?.addEventListener('input', updateAnnualCalc);
+  inMonthly?.addEventListener('input', updateAnnualCalc);
+  updateAnnualCalc();
+</script>
+
+<style>
+  .tool-content-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .tool-header-card {
+    border-top: 4px solid var(--primary);
+  }
+  .tool-h1 {
+    font-size: 2.1rem;
+    color: var(--primary-dark);
+    margin: 0.5rem 0 0.8rem;
+  }
+  .tool-intro {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin: 0;
+  }
+  .calc-inputs-vertical {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .form-group label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--primary);
+  }
+  .field-hint {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  .calc-breakdown-card {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1.5rem;
+  }
+  .breakdown-title {
+    font-size: 1.2rem;
+    color: var(--primary-dark);
+    margin: 0 0 1rem;
+  }
+  .breakdown-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .b-stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    text-align: center;
+  }
+  .b-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  .b-val {
+    font-size: 1.2rem;
+    color: var(--primary-dark);
+    font-family: var(--font-heading);
+  }
+  .b-highlight {
+    color: var(--secondary);
+  }
+  .b-saved {
+    color: var(--success);
+  }
+  .risk-verdict-box {
+    background: var(--surface);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--border);
+  }
+  .risk-text-high {
+    color: var(--secondary);
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+  .risk-text-warn {
+    color: var(--warning);
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+  .risk-text-ok {
+    color: var(--success);
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+  @media (max-width: 900px) {
+    .breakdown-stats-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 600px) {
+    .calc-inputs-vertical, .breakdown-stats-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,73 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+import BrandCard from '../../components/BrandCard.astro';
+import brandsData from '../../data/brands.json';
+
+const payAsYouGoBrands = brandsData.filter(b => b.highlights?.hasOneTimePack).slice(0, 4);
+
+const toc = [
+  { id: 'what-is-payg', title: '什么是一次性按量流量包？不限时的真正定义' },
+  { id: 'who-fits', title: '按量付费最适合的四大人群与场景' },
+  { id: 'payg-picks', title: '收录库中优质一次性流量包品牌方案' },
+  { id: 'caveats', title: '按量方案的潜在限制：节点等级与有效期' },
+];
+
+const faqs = [
+  {
+    q: '一次性按量流量包真的永远不过期吗？',
+    a: '大多数标称“不限时”的按量包在服务商正常运营期间没有时间限制，但通常附带一个技术限制：例如要求至少每隔 6 个月或 1 年发生一次有效连接，避免无效死账户占用数据库资源。'
+  }
+];
+
+const breadcrumb = [
+  { name: '套餐比较', url: '/compare/' },
+  { name: '按量付费梯子' },
+];
+---
+
+<ArticleLayout
+  title="按量付费梯子：不限时一次性流量套餐适合哪些人群与场景？"
+  description="对于偶发查阅文献、接收海外邮件、轻度备用的低频用户，包月套餐往往造成大量流量浪费。分析不限时按量套餐的单位成本与备用容灾价值。"
+  category="按量付费"
+  primaryKeyword="梯子按量付费"
+  toc={toc}
+  faqs={faqs}
+  breadcrumb={breadcrumb}
+>
+  <p>
+    如果你属于“一个月可能就查一次学术文献”、“只在出差时临时需要接收几封海外邮件”的低频用户，那么每个月固定支付十几二十元的包月套餐，大部分流量都会在月底被无情清零，造成实质上的资金浪费。针对这类需求，“按量付费 / 不限时一次性流量包”是极为理想的解法。
+  </p>
+
+  <h2 id="what-is-payg">一、什么是一次性按量流量包？不限时的真正定义</h2>
+  <p>
+    与每月到期清零的周期订阅截然不同，一次性按量包采用的是<strong>“充值额度、按实际消耗扣费、用完为止”</strong>的消费逻辑。例如花 ¥25 购买一个 100GB 的总量包，你可以用 3 个月、半年乃至一年，只要账户还有剩余 GB，节点就能一直保持连通。
+  </p>
+
+  <h2 id="who-fits">二、按量付费最适合的四大人群与场景</h2>
+  <ol>
+    <li><strong>高校毕业生与低频科研人员：</strong>仅在撰写毕业论文或查阅特定文献时集中使用，平时基本不需要海外连接；</li>
+    <li><strong>将梯子作为主力线路的第二容灾备用：</strong>花十几元常备一个按量包导入客户端，一旦主力包月机场出现机房维护故障，立即无缝切换；</li>
+    <li><strong>长期驻留国内的跨国短期访客：</strong>短期旅行或探亲两周，购买月付不划算，按量包即买即用最灵活；</li>
+    <li><strong>极轻量级 API 开发者：</strong>仅用于调用 OpenAI、Anthropic API 接口，传输的纯文本数据极小，几 GB 流量足可用上数月。</li>
+  </ol>
+
+  <h2 id="payg-picks">三、收录库中优质一次性流量包品牌方案</h2>
+  <p>
+    以下品牌在当前数据库中提供了明确的一次性流量包支持：
+  </p>
+
+  <div class="brands-list-stack">
+    {payAsYouGoBrands.map((b) => (
+      <BrandCard brand={b} />
+    ))}
+  </div>
+
+  <h2 id="caveats">四、按量方案的潜在限制：节点等级与有效期</h2>
+  <p>
+    在购买按量包时，请注意两点细节：
+  </p>
+  <ul>
+    <li>部分服务商的按量包不开放其最顶级的 IPLC 专线，仅限使用普通 BGP 中转节点；</li>
+    <li>关注服务商是否有“超过一年未活动自动注销”的账户休眠规则，建议至少每季度连上刷新一次。</li>
+  </ul>
+</ArticleLayout>

@@ -1,0 +1,104 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+import BrandCard from '../../components/BrandCard.astro';
+import brandsData from '../../data/brands.json';
+
+const sampleBrands = brandsData.slice(0, 3);
+
+const toc = [
+  { id: 'free-cost', title: '“免费”背后的真实代价：谁在为服务器买单？' },
+  { id: 'privacy-risks', title: '免费代理的致命隐患：数据嗅探、中间人与恶意劫持' },
+  { id: 'stability-comparison', title: '连接体验与可用率维度对比' },
+  { id: 'rational-choice', title: '理性消费建议：用极低成本换取真正的安全与稳定' },
+];
+
+const faqs = [
+  {
+    q: '有些 GitHub 上的免费开源节点分享，能长期用吗？',
+    a: '公开抓取的开源免费节点主要是爬虫从全网扫描收集的开放代理，寿命通常极短（几小时到几天不等），且成千上万人同时连接，速度极慢。更严重的是，你完全不知道这些节点的搭建者是谁，存在严重的流量劫持与账号窃取风险。'
+  }
+];
+
+const breadcrumb = [
+  { name: '使用指南', url: '/buying-guide/' },
+  { name: '免费与付费梯子对比' },
+];
+---
+
+<ArticleLayout
+  title="免费梯子与付费梯子有什么区别？真实运行成本、广告与隐私风险分析"
+  description="“天下没有免费的午餐”。分析免费代理服务的服务器带宽成本来源、潜在的数据嗅探与隐私转售风险，指导用户在安全与预算之间做出理智决策。"
+  category="消费认知"
+  primaryKeyword="免费梯子推荐"
+  toc={toc}
+  faqs={faqs}
+  breadcrumb={breadcrumb}
+>
+  <p>
+    “有没有好用又永久免费的梯子？”这是几乎所有新手在刚进入这个领域时最常问的问题。互联网崇尚免费共享精神，但在需要持续向电信运营商支付高昂带宽硬成本的代理服务领域，“完全免费”往往隐藏着普通用户看不见的沉重代价。
+  </p>
+
+  <h2 id="free-cost">一、“免费”背后的真实代价：谁在为服务器买单？</h2>
+  <p>
+    国际光纤出口带宽不是凭空产生的。一台具备 100Mbps 稳定带宽的海外服务器，每月机房租金少则数百元，多则上千元。所谓的“免费梯子”，其背后的运营者必须通过其他商业渠道回笼资金：
+  </p>
+  <ul>
+    <li><strong>铺天盖地的弹窗广告：</strong>客户端内嵌海量低俗、博彩或高风险理财广告；</li>
+    <li><strong>转售用户浏览数据：</strong>将用户的匿名（甚至非匿名）访问数据打包出售给第三方数据分析公司；</li>
+    <li><strong>沦为僵尸网络与肉鸡节点：</strong>某些免费软件在后台静默利用用户的设备带宽作为 P2P 中继甚至参与针对其他网站的 DDoS 攻击。</li>
+  </ul>
+
+  <h2 id="privacy-risks">二、免费代理的致命隐患：数据嗅探、中间人与恶意劫持</h2>
+  <div class="almanac-callout almanac-callout-warning">
+    <p><strong>核心安全风险警告：</strong></p>
+    <p>
+      当你连接到一个不可信的免费节点时，该节点相当于你与整个互联网之间的“中间人”。如果该节点恶意部署了 SSL 嗅探或伪造证书，它完全有能力拦截你的明文传输、植入恶意代码、窃取你的 Cookie 和社交账户密码。用免费梯子登录重要金融或工作账号，无异于裸奔。
+    </p>
+  </div>
+
+  <h2 id="stability-comparison">三、连接体验与可用率维度对比</h2>
+  <div class="almanac-table-wrap">
+    <table class="almanac-table">
+      <thead>
+        <tr>
+          <th>考量维度</th>
+          <th>免费梯子 / 公共节点</th>
+          <th>正规付费网络代理</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>连通率与可用性</strong></td>
+          <td>极差，时常突然掉线，节点几小时失效</td>
+          <td>极高，具备专线中转与自动故障容灾</td>
+        </tr>
+        <tr>
+          <td><strong>晚高峰访问速度</strong></td>
+          <td>严重拥堵，常低于 1Mbps，无法看视频</td>
+          <td>宽裕带宽，保障 1080P/4K 流畅秒开</td>
+        </tr>
+        <tr>
+          <td><strong>隐私与数据安全</strong></td>
+          <td>存在严重嗅探、广告与数据转售风险</td>
+          <td>端到端强加密，用户享有独立鉴权保护</td>
+        </tr>
+        <tr>
+          <td><strong>技术支持与客服</strong></td>
+          <td>完全无售后，失效只能自己网上重新找</td>
+          <td>提供工单系统、教程文档与节点更新公告</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="rational-choice">四、理性消费建议：用极低成本换取真正的安全与稳定</h2>
+  <p>
+    在今天，优质的入门付费梯子每月仅需 ¥10–15，折合每天不到 5 毛钱。与其每天花费 1 小时在各个论坛、群聊中到处寻找容易失效的免费节点，忍受卡顿与巨大的安全隐患，不如选择正规低门槛的月付方案，将宝贵的时间投入到有价值的学习与工作当中。
+  </p>
+
+  <div class="brands-list-stack" style="margin-top: 1.5rem;">
+    {sampleBrands.map((b) => (
+      <BrandCard brand={b} />
+    ))}
+  </div>
+</ArticleLayout>

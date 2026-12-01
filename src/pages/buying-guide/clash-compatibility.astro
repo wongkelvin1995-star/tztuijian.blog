@@ -1,0 +1,111 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+import BrandCard from '../../components/BrandCard.astro';
+import brandsData from '../../data/brands.json';
+
+const clashBrands = brandsData.slice(0, 4);
+
+const toc = [
+  { id: 'clash-eco', title: '2027 年主流客户端生态：Clash Verge、Mihomo 与 Sing-box' },
+  { id: 'sub-types', title: '通用订阅 vs 官方专属客户端：核心权限与利弊' },
+  { id: 'clash-picks', title: '全面兼容开源生态的代表品牌方案' },
+  { id: 'subscription-troubleshooting', title: '订阅拉取失败与排查自救指南' },
+];
+
+const faqs = [
+  {
+    q: '有些机场必须下载他们自己的客户端，能用 Clash 吗？',
+    a: '部分服务商（如灵动云等）主推官方专属定制客户端，将订阅链接隐藏或仅对高级会员开放。购买前务必向官方客服咨询确认：当前套餐是否开放标准的 Clash / V2Ray 通用订阅链接。'
+  }
+];
+
+const breadcrumb = [
+  { name: '使用指南', url: '/buying-guide/' },
+  { name: 'Clash梯子兼容性' },
+];
+---
+
+<ArticleLayout
+  title="Clash梯子怎么选？客户端兼容性、第三方订阅与官方客户端差异"
+  description="Clash Verge、Mihomo Party、Sing-box等现代客户端已成为主流。如何识别各机场是否提供通用订阅或仅限官方专用客户端？购买前咨询要点全面总结。"
+  category="客户端指南"
+  primaryKeyword="Clash梯子推荐"
+  toc={toc}
+  faqs={faqs}
+  breadcrumb={breadcrumb}
+>
+  <p>
+    在代理工具生态中，基于开源内核的第三方客户端（如 Clash Verge Rev、Mihomo Party、Sing-box、Shadowrocket 等）凭借其强大的规则分流、系统级 TUN 虚拟网卡支持以及完全无广告的纯净体验，早已成为资深玩家与技术人员的标配。
+  </p>
+
+  <h2 id="clash-eco">一、2027 年主流客户端生态：Clash Verge、Mihomo 与 Sing-box</h2>
+  <div class="almanac-table-wrap">
+    <table class="almanac-table">
+      <thead>
+        <tr>
+          <th>客户端名称</th>
+          <th>支持系统平台</th>
+          <th>主要优势</th>
+          <th>推荐使用人群</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Clash Verge Rev</strong></td>
+          <td>Windows / macOS / Linux</td>
+          <td>基于 Tauri 框架，内存极低，内置最新 Mihomo 内核与 TUN</td>
+          <td>全平台桌面端主力首选</td>
+        </tr>
+        <tr>
+          <td><strong>Mihomo Party</strong></td>
+          <td>Windows / macOS</td>
+          <td>界面美观现代，集成订阅管理与一键分流覆盖</td>
+          <td>喜欢极简现代化 UI 的用户</td>
+        </tr>
+        <tr>
+          <td><strong>Sing-box</strong></td>
+          <td>全平台（含 iOS / Android）</td>
+          <td>新一代底层全能路由核心，原生支持 Hysteria 2 与 Reality</td>
+          <td>进阶折腾与极客用户</td>
+        </tr>
+        <tr>
+          <td><strong>Shadowrocket (小火箭)</strong></td>
+          <td>iOS / iPadOS</td>
+          <td>苹果生态事实标准，操作简便，扫描二维码即可导入</td>
+          <td>iPhone / iPad 用户首选</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="sub-types">二、通用订阅 vs 官方专属客户端：核心权限与利弊</h2>
+  <p>
+    在选购机场时，一定要搞清楚该服务商提供的是哪种形式的连接入口：
+  </p>
+  <ul>
+    <li>
+      <strong>通用订阅（强烈推荐）：</strong>服务商后台提供一条标准的 Clash / V2Ray / Sing-box 订阅网址。你可以将其自由导入到任何你信任的开源客户端中，不受任何厂商捆绑，安全性最高；
+    </li>
+    <li>
+      <strong>官方定制客户端：</strong>服务商自己打包的专属安装包（通常基于开源项目二次编译套壳）。优势是新手一键登录免除配置；但缺点是闭源未经验证，且一旦服务商跑路，客户端直接变成无法使用的死程序。
+    </li>
+  </ul>
+
+  <h2 id="clash-picks">三、全面兼容开源生态的代表品牌方案</h2>
+  <div class="brands-list-stack">
+    {clashBrands.map((b) => (
+      <BrandCard brand={b} />
+    ))}
+  </div>
+
+  <h2 id="subscription-troubleshooting">四、订阅拉取失败与排查自救指南</h2>
+  <div class="almanac-callout almanac-callout-warning">
+    <p>当客户端提示“Fetch Subscription Failed (获取订阅失败)”时，按以下四步排查：</p>
+    <ol>
+      <li><strong>检查本地 DNS：</strong>有些地方宽带对机场的订阅域名进行了 DNS 污染。可尝试在客户端设置中将外部 DNS 更改为 119.29.29.29 或 223.5.5.5；</li>
+      <li><strong>开启手机热点尝试：</strong>用手机流量热点替代家庭宽带拉取一次，确认是否为本地局域网限制；</li>
+      <li><strong>使用服务商提供的备用订阅转换节点；</strong></li>
+      <li><strong>登录服务商官网后台，确认账户未处于欠费、过期或流量耗尽状态。</strong></li>
+    </ol>
+  </div>
+</ArticleLayout>

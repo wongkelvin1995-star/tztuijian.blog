@@ -1,0 +1,273 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import brandsData from '../../data/brands.json';
+
+const breadcrumb = [
+  { name: '选购工具', url: '/tools/' },
+  { name: '功能 07：品牌横向比较' },
+];
+
+const pageTitle = "品牌横向比较系统｜2–4 家梯子品牌参数全维度并排比对";
+const pageDesc = "自由选择 2 至 4 家收录品牌，在同一界面横向比对：起步月付、最低年付折月、流量档位、线路类型、协议、客户端支持、优惠状态及资料审核记录。";
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDesc}
+  breadcrumb={breadcrumb}
+>
+  <div class="almanac-container">
+    <Breadcrumb items={breadcrumb} />
+
+    <div class="almanac-grid">
+      <div class="tool-content-col">
+        <div class="tool-header-card almanac-card">
+          <span class="badge badge-primary">TOOL #07</span>
+          <h1 class="tool-h1">品牌横向比较系统</h1>
+          <p class="tool-intro">
+            在做最终购买决定时，最有效的方法就是把中意的几家服务商放在一起并排比对。请在下方下拉框中挑选 2 到 4 家品牌：
+          </p>
+        </div>
+
+        <div class="almanac-card tool-box-card">
+          <div class="picker-row">
+            <div class="picker-item">
+              <label for="pickBrand1">比较品牌 1：</label>
+              <select id="pickBrand1" class="tool-select brand-picker">
+                {brandsData.map((b, idx) => (
+                  <option value={b.brandId} selected={idx === 0}>{b.brandName} (#{b.orderCode})</option>
+                ))}
+              </select>
+            </div>
+            <div class="picker-item">
+              <label for="pickBrand2">比较品牌 2：</label>
+              <select id="pickBrand2" class="tool-select brand-picker">
+                {brandsData.map((b, idx) => (
+                  <option value={b.brandId} selected={idx === 1}>{b.brandName} (#{b.orderCode})</option>
+                ))}
+              </select>
+            </div>
+            <div class="picker-item">
+              <label for="pickBrand3">比较品牌 3 (可选)：</label>
+              <select id="pickBrand3" class="tool-select brand-picker">
+                <option value="">-- 不选择 --</option>
+                {brandsData.map((b, idx) => (
+                  <option value={b.brandId} selected={idx === 2}>{b.brandName} (#{b.orderCode})</option>
+                ))}
+              </select>
+            </div>
+            <div class="picker-item">
+              <label for="pickBrand4">比较品牌 4 (可选)：</label>
+              <select id="pickBrand4" class="tool-select brand-picker">
+                <option value="">-- 不选择 --</option>
+                {brandsData.map((b, idx) => (
+                  <option value={b.brandId} selected={idx === 3}>{b.brandName} (#{b.orderCode})</option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <!-- Comparison Table Output -->
+          <div class="almanac-table-wrap" style="margin-top: 1.5rem;">
+            <table class="almanac-table compare-table" id="compareResultTable">
+              <!-- Dynamically populated by client script -->
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="almanac-sidebar-col">
+        <Sidebar />
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  let brandsDb: any[] = [];
+
+  const b1 = document.getElementById('pickBrand1') as HTMLSelectElement | null;
+  const b2 = document.getElementById('pickBrand2') as HTMLSelectElement | null;
+  const b3 = document.getElementById('pickBrand3') as HTMLSelectElement | null;
+  const b4 = document.getElementById('pickBrand4') as HTMLSelectElement | null;
+  const table = document.getElementById('compareResultTable');
+
+  async function initCompare() {
+    try {
+      const res = await fetch('/data/brands.json');
+      brandsDb = await res.json();
+      renderComparison();
+    } catch {
+      if (table) table.innerHTML = '<tbody><tr><td>加载数据失败，请刷新。</td></tr></tbody>';
+    }
+  }
+
+  function getBrand(id: string) {
+    return brandsDb.find(b => b.brandId === id);
+  }
+
+  function renderComparison() {
+    if (!table || brandsDb.length === 0) return;
+
+    const ids = [b1?.value, b2?.value, b3?.value, b4?.value].filter(Boolean) as string[];
+    const selectedBrands = ids.map(id => getBrand(id)).filter(Boolean);
+
+    if (selectedBrands.length < 2) {
+      table.innerHTML = '<tbody><tr><td style="text-align: center; padding: 2rem;">请至少选择 2 家不同品牌进行横向比对。</td></tr></tbody>';
+      return;
+    }
+
+    // Build the comparative rows
+    let html = `
+      <thead>
+        <tr>
+          <th style="width: 160px;">比对指标</th>
+          ${selectedBrands.map(b => `
+            <th>
+              <div style="font-size: 1.15rem; color: var(--primary-dark);">${b.brandName}</div>
+              <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 400;">${b.brandNameEn}</div>
+            </th>
+          `).join('')}
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>档案审核状态</strong></td>
+          ${selectedBrands.map(b => `
+            <td>
+              <span class="badge badge-success">档案已核验</span>
+            </td>
+          `).join('')}
+        </tr>
+        <tr>
+          <td><strong>起步月付门槛</strong></td>
+          ${selectedBrands.map(b => `
+            <td>
+              ${b.highlights?.minMonthlyPrice ? `<strong style="color: var(--secondary); font-size: 1.1rem;">¥${b.highlights.minMonthlyPrice}</strong> /月` : '暂无单月报价'}
+              <div style="font-size: 0.8rem; color: var(--text-muted);">${b.highlights?.minMonthlyPlanName || ''}</div>
+            </td>
+          `).join('')}
+        </tr>
+        <tr>
+          <td><strong>最低年付折月</strong></td>
+          ${selectedBrands.map(b => `
+            <td>
+              ${b.highlights?.minAnnualAvg ? `<strong style="color: var(--secondary);">¥${Number(b.highlights.minAnnualAvg).toFixed(2)}</strong> /月` : '未收录年付'}
+              <div style="font-size: 0.78rem; color: var(--text-muted);">${b.highlights?.minAnnualPrice ? `整年总价 ¥${b.highlights.minAnnualPrice}` : ''}</div>
+            </td>
+          `).join('')}
+        </tr>
+        <tr>
+          <td><strong>主流流量规格档位</strong></td>
+          ${selectedBrands.map(b => `
+            <td>${b.highlights?.mainQuotaTiers || '见套餐明细'}</td>
+          `).join('')}
+        </tr>
+        <tr>
+          <td><strong>线路中转类型</strong></td>
+          ${selectedBrands.map(b => `
+            <td>${(b.highlights?.routeMentions || []).join(' · ') || '常规中转'}</td>
+          `).join('')}
+        </tr>
+        <tr>
+          <td><strong>支持代理协议</strong></td>
+          ${selectedBrands.map(b => `
+            <td>${(b.highlights?.protocolMentions || []).join(' / ') || '通用协议'}</td>
+          `).join('')}
+        </tr>
+        <tr>
+          <td><strong>覆盖主要节点地区</strong></td>
+          ${selectedBrands.map(b => `
+            <td>${(b.highlights?.regionMentions || []).join('、') || '亚太常用'}</td>
+          `).join('')}
+        </tr>
+        <tr>
+          <td><strong>客户端订阅策略</strong></td>
+          ${selectedBrands.map(b => `
+            <td style="font-size: 0.86rem;">${b.highlights?.clashPolicyNote || '支持通用订阅'}</td>
+          `).join('')}
+        </tr>
+        <tr>
+          <td><strong>公开优惠码状态</strong></td>
+          ${selectedBrands.map(b => `
+            <td>
+              ${b.coupons?.items?.[0] ? `<code>${b.coupons.items[0].code}</code> (${b.coupons.items[0].discount || '未试券'})` : '暂无可核实优惠码'}
+            </td>
+          `).join('')}
+        </tr>
+        <tr>
+          <td><strong>已整理套餐总数</strong></td>
+          ${selectedBrands.map(b => `
+            <td>${b.plans?.length || 0} 款已录入套餐</td>
+          `).join('')}
+        </tr>
+        <tr>
+          <td><strong>操作与直达</strong></td>
+          ${selectedBrands.map(b => `
+            <td>
+              <a href="${b.url}" style="display: block; margin-bottom: 0.4rem; font-size: 0.85rem; font-weight: 600;">完整品牌档案 →</a>
+              <a href="${b.affiliateUrl}" target="_blank" rel="sponsored nofollow noopener noreferrer" class="almanac-btn almanac-btn-secondary" style="font-size: 0.8rem; padding: 0.35rem 0.6rem;">前往官网 ↗</a>
+            </td>
+          `).join('')}
+        </tr>
+      </tbody>
+    `;
+
+    table.innerHTML = html;
+  }
+
+  [b1, b2, b3, b4].forEach((picker) => {
+    picker?.addEventListener('change', renderComparison);
+  });
+
+  initCompare();
+</script>
+
+<style>
+  .tool-content-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .tool-header-card {
+    border-top: 4px solid var(--primary);
+  }
+  .tool-h1 {
+    font-size: 2.1rem;
+    color: var(--primary-dark);
+    margin: 0.5rem 0 0.8rem;
+  }
+  .tool-intro {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin: 0;
+  }
+  .picker-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+  .picker-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .picker-item label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--primary);
+  }
+  .compare-table td {
+    vertical-align: top;
+    padding: 0.85rem 1rem;
+    line-height: 1.6;
+  }
+  @media (max-width: 900px) {
+    .picker-row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

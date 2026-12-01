@@ -1,0 +1,96 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+import BrandCard from '../../components/BrandCard.astro';
+import brandsData from '../../data/brands.json';
+
+const sampleBrands = brandsData.slice(1, 4);
+
+const toc = [
+  { id: 'protocols', title: '协议底层差异：TUN 虚拟网卡与应用层 Socks5 分流' },
+  { id: 'data-routing', title: '数据流向对比：全局加密与规则路由' },
+  { id: 'privacy-model', title: '隐私与安全模型：谁在保护你的数据' },
+  { id: 'conclusion', title: '综合总结与适用场景推荐' },
+];
+
+const faqs = [
+  {
+    q: '为什么别人把机场也叫做 VPN？',
+    a: '这是一种约定俗成的统称。因为对于非技术背景的普通用户而言，两者的最终效果都是“让电脑/手机访问海外互联网”，而且在手机端（iOS/Android）使用小火箭或 Clash 时，系统顶部也会显示一个“VPN”的小图标（因为客户端使用了系统的 VpnService 接口来抓取流量）。但两者的底层协议和网络拓扑完全不同。'
+  }
+];
+
+const breadcrumb = [
+  { name: '使用指南', url: '/buying-guide/' },
+  { name: 'VPN与机场区别' },
+];
+---
+
+<ArticleLayout
+  title="VPN与机场梯子有什么区别？底层协议、网络拓扑与隐私模型对比"
+  description="虽然常被统称为“梯子”，但通用VPN与专为抗审查设计的分流代理存在本质区别。深入剖析虚拟网卡TUN与SOCKS5分流规则在数据流动与隐私上的差异。"
+  category="技术科普"
+  primaryKeyword="VPN与梯子区别"
+  toc={toc}
+  faqs={faqs}
+  breadcrumb={breadcrumb}
+>
+  <p>
+    在广大网民的日常口语交流中，“梯子”、“VPN”、“机场”、“科学上网”这些词汇经常被混在一起使用。但如果你想成为一名精明的消费者，搞清楚它们的底层技术差异至关重要。
+  </p>
+
+  <h2 id="protocols">一、协议底层差异：TUN 虚拟网卡与应用层 Socks5 分流</h2>
+  <ul>
+    <li>
+      <strong>传统 VPN（Virtual Private Network）：</strong>在操作系统内核层创建一张虚拟网卡（TUN/TAP），在操作系统网络栈底层把所有数据包重新打包加密。设计初衷是让员工在外部安全接入公司内部局域网，因此天生偏向“全局接管”；
+    </li>
+    <li>
+      <strong>网络代理（Proxy / 机场）：</strong>主要在网络传输层或应用层（SOCKS5 / HTTP）运行，通过定制的混淆协议（如 Shadowsocks、Trojan、Vmess、Vless）将流量特征伪装成普通的 HTTPS 网页浏览流量，设计初衷就是为了绕过特定的公网内容审查。
+    </li>
+  </ul>
+
+  <h2 id="data-routing">二、数据流向对比：全局加密与规则路由</h2>
+  <div class="almanac-table-wrap">
+    <table class="almanac-table">
+      <thead>
+        <tr>
+          <th>技术指标</th>
+          <th>标准商业 VPN</th>
+          <th>现代网络代理（机场 + Clash）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>流量接管范围</strong></td>
+          <td>默认接管整台设备全部 IP 数据流</td>
+          <td>可根据域名、IP 列表进行精细化规则分流</td>
+        </tr>
+        <tr>
+          <td><strong>访问国内网站体验</strong></td>
+          <td>由于绕行海外，国内淘宝/微信往往变慢或报错</td>
+          <td>国内直连不走代理，速度完全不受任何影响</td>
+        </tr>
+        <tr>
+          <td><strong>抗识别封锁能力</strong></td>
+          <td>公开协议特征明显，易被防火墙检测到并阻断</td>
+          <td>采用现代强混淆技术，抗审查与生存能力极高</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="privacy-model">三、隐私与安全模型：谁在保护你的数据</h2>
+  <p>
+    这是两者差异最大的地方：
+  </p>
+  <div class="almanac-callout">
+    <p><strong>传统 VPN 的隐私优势：</strong>国际大厂（如经过普华永道独立审计的 VPN）拥有正规公司实体，承诺不保留任何用户访问日志，在法律层面有严格的约束。</p>
+    <p><strong>机场代理的隐私考量：</strong>机场由于特殊原因多数由匿名个人或小团队运营。虽然在传输中使用了高强度加密，但机场服务器管理员理论上有能力查看用户的明文 DNS 查询或目标 IP。因此，使用机场时，<strong>坚决不要传输未加密的敏感银行密码，重要涉密通信务必配合端到端加密应用（如 Signal / Telegram Secret Chat）使用。</strong></p>
+  </div>
+
+  <h2 id="conclusion">四、综合总结与适用场景推荐</h2>
+  <div class="brands-list-stack">
+    {sampleBrands.map((b) => (
+      <BrandCard brand={b} />
+    ))}
+  </div>
+</ArticleLayout>

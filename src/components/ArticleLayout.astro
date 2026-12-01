@@ -1,0 +1,308 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from './Breadcrumb.astro';
+import Sidebar from './Sidebar.astro';
+
+interface TocItem {
+  id: string;
+  title: string;
+}
+
+interface FaqItem {
+  q: string;
+  a: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  category: string;
+  primaryKeyword: string;
+  publishedAt?: string;
+  updatedAt?: string;
+  toc?: TocItem[];
+  faqs?: FaqItem[];
+  breadcrumb?: Array<{ name: string; url?: string }>;
+}
+
+const {
+  title,
+  description,
+  category,
+  primaryKeyword,
+  publishedAt = "2026-11-28",
+  updatedAt = "2026-11-28",
+  toc = [],
+  faqs = [],
+  breadcrumb = [],
+} = Astro.props;
+
+const articleMeta = {
+  publishedTime: `${publishedAt}T00:00:00Z`,
+  modifiedTime: `${updatedAt}T00:00:00Z`,
+  author: '梯子推荐年鉴编辑部',
+  section: category,
+};
+---
+
+<Layout
+  title={`${title}｜梯子推荐 2027`}
+  description={description}
+  breadcrumb={breadcrumb}
+  articleMeta={articleMeta}
+>
+  <div class="almanac-container">
+    <Breadcrumb items={breadcrumb} />
+
+    <div class="almanac-grid">
+      <article class="article-content-main almanac-card">
+        <!-- Header -->
+        <header class="article-header">
+          <div class="header-tags-row">
+            <span class="badge badge-secondary">{category}</span>
+            <span class="header-keyword">核心关键词：{primaryKeyword}</span>
+            <span class="header-date">更新于：{updatedAt}</span>
+          </div>
+
+          <h1 class="article-h1">{title}</h1>
+
+          <!-- Summary Callout -->
+          <div class="article-summary-box">
+            <span class="summary-label">【内容提要】</span>
+            <p class="summary-p">{description}</p>
+          </div>
+        </header>
+
+        <!-- Table of Contents -->
+        {toc.length > 0 && (
+          <nav class="article-toc-box">
+            <h2 class="toc-title">目录导航 (Table of Contents)</h2>
+            <ol class="toc-list">
+              {toc.map((item) => (
+                <li>
+                  <a href={`#${item.id}`}>{item.title}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+
+        <!-- Main Body -->
+        <div class="article-body">
+          <slot />
+        </div>
+
+        <!-- Article FAQs -->
+        {faqs.length > 0 && (
+          <section class="article-faq-section" id="section-faqs">
+            <h2 class="sub-h2">常见选购与使用问题 (FAQ)</h2>
+            <div class="faq-list-wrap">
+              {faqs.map((f, idx) => (
+                <div class="faq-row">
+                  <h3 class="faq-q">Q{idx + 1}：{f.q}</h3>
+                  <p class="faq-a">答：{f.a}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <!-- Reference Sources & Audit -->
+        <footer class="article-footer-meta">
+          <div class="meta-citation-box">
+            <h4>资料来源与证据链说明</h4>
+            <p>
+              本文选购数据基于 34 家网络代理品牌公开价格表、线路档案及编辑部定期抽样复核，历史参考数据未经过付费后台直接试券，不构成对任何第三方服务商履约能力的绝对商业保证。请读者严格遵守服务条款并保持理性消费。
+            </p>
+          </div>
+          <div class="meta-edit-stamp">
+            <span>责任编辑：梯子推荐年鉴评测组</span>
+            <span class="sep">·</span>
+            <span>资料库归档基准：2026-11-28</span>
+          </div>
+        </footer>
+      </article>
+
+      <!-- Sidebar -->
+      <div class="almanac-sidebar-col">
+        <Sidebar />
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .article-content-main {
+    background: var(--surface);
+    padding: 2.25rem;
+    border-top: 4px solid var(--secondary);
+    min-width: 0;
+    max-width: 100%;
+  }
+  .header-tags-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 0.85rem;
+  }
+  .header-keyword {
+    color: var(--primary);
+    font-weight: 500;
+  }
+  .article-h1 {
+    font-size: 2.1rem;
+    color: var(--primary-dark);
+    line-height: 1.3;
+    margin: 0 0 1.25rem;
+  }
+  .article-summary-box {
+    background: var(--surface-soft);
+    border-left: 4px solid var(--accent);
+    padding: 1rem 1.25rem;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    margin-bottom: 1.75rem;
+  }
+  .summary-label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--primary);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .summary-p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text-main);
+    margin: 0;
+  }
+  .article-toc-box {
+    background: #FAF7F2;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 2.25rem;
+  }
+  .toc-title {
+    font-size: 1.15rem;
+    color: var(--primary-dark);
+    margin: 0 0 0.75rem;
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .toc-list {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .toc-list li a {
+    color: var(--primary);
+    font-size: 0.92rem;
+    text-decoration: none;
+  }
+  .toc-list li a:hover {
+    color: var(--secondary);
+    text-decoration: underline;
+  }
+  .article-body {
+    font-size: 1.02rem;
+    line-height: 1.85;
+    color: var(--text-main);
+  }
+  .article-body :global(h2) {
+    font-size: 1.55rem;
+    color: var(--primary-dark);
+    margin: 2.5rem 0 1rem;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 0.4rem;
+  }
+  .article-body :global(h3) {
+    font-size: 1.25rem;
+    color: var(--primary);
+    margin: 1.75rem 0 0.75rem;
+  }
+  .article-body :global(p) {
+    margin-bottom: 1.25rem;
+  }
+  .article-body :global(ul), .article-body :global(ol) {
+    margin-bottom: 1.25rem;
+    padding-left: 1.5rem;
+  }
+  .article-body :global(li) {
+    margin-bottom: 0.45rem;
+  }
+  .sub-h2 {
+    font-size: 1.55rem;
+    color: var(--primary-dark);
+    margin: 2.5rem 0 1rem;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 0.4rem;
+  }
+  .article-faq-section {
+    margin-top: 2.5rem;
+    border-top: 1px dashed var(--border-strong);
+    padding-top: 1.5rem;
+  }
+  .faq-list-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .faq-row {
+    background: var(--surface-soft);
+    border-radius: var(--radius-sm);
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+  }
+  .faq-q {
+    font-size: 1.1rem;
+    color: var(--primary-dark);
+    margin: 0 0 0.5rem;
+  }
+  .faq-a {
+    font-size: 0.94rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin: 0;
+  }
+  .article-footer-meta {
+    margin-top: 3rem;
+    border-top: 2px solid var(--border);
+    padding-top: 1.5rem;
+  }
+  .meta-citation-box {
+    background: #F9F9F8;
+    border: 1px solid var(--border);
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+  .meta-citation-box h4 {
+    margin: 0 0 0.4rem;
+    color: var(--primary);
+    font-size: 0.95rem;
+  }
+  .meta-edit-stamp {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 768px) {
+    .article-content-main {
+      padding: 1.25rem;
+    }
+    .article-h1 {
+      font-size: 1.65rem;
+    }
+  }
+</style>

@@ -1,0 +1,71 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+import BrandCard from '../../components/BrandCard.astro';
+import brandsData from '../../data/brands.json';
+
+const annualBrands = brandsData.filter(b => b.highlights?.minAnnualPrice).slice(0, 4);
+
+const toc = [
+  { id: 'discount-temptation', title: '年付折扣的诱惑：折合月均看似极划算' },
+  { id: 'prepay-risks', title: '年付模式的三大致命风险：失联、超售与无法退款' },
+  { id: 'when-to-buy-annual', title: '什么情况下才可以安全考虑购买年付？' },
+  { id: 'annual-picks', title: '具备较长稳定运营历史的年付方案档案' },
+];
+
+const faqs = [
+  {
+    q: '年付遇到服务商失联，能通过支付平台申请退款或追回吗？',
+    a: '极难追回。代理服务商多数使用个人商户接口或海外聚合支付，消费者在遭遇跑路后几乎不可能通过支付宝或微信的消费投诉追回虚拟商品的剩余折算费用。因此必须把风险防范放在付款之前。'
+  }
+];
+
+const breadcrumb = [
+  { name: '套餐比较', url: '/compare/' },
+  { name: '年付梯子推荐' },
+];
+---
+
+<ArticleLayout
+  title="年付梯子推荐：年付成本、优势与预付风险深度剖析"
+  description="年付通常有7折至8折的优惠，折合月均看似非常划算，但一旦遭遇服务商失联或线路严重劣化，剩余价值无法退还。深度评估年付适合人群与安全防线。"
+  category="周期比较"
+  primaryKeyword="梯子年付推荐"
+  toc={toc}
+  faqs={faqs}
+  breadcrumb={breadcrumb}
+>
+  <p>
+    “原价 ¥240/年，年付特惠仅需 ¥160，折合每月只要 ¥13！”在各大机场的购买页面上，年付折扣往往极具诱惑力。面对省下几十上百元差价的账面吸引力，消费者很容易冲动下单。然而，年付也是代理纠纷与消费者财产损失的“重灾区”。
+  </p>
+
+  <h2 id="discount-temptation">一、年付折扣的诱惑：折合月均看似极划算</h2>
+  <p>
+    服务商之所以大力推崇年付，是因为长周期预付款能帮助其提前锁定一整年的现金流，用于支付机房年付租金。对于消费者而言，年付的唯一正面价值在于：<strong>锁定了较低的月均单价，并且免去了每个月手动续费与记账的繁琐。</strong>
+  </p>
+
+  <h2 id="prepay-risks">二、年付模式的三大致命风险：失联、超售与无法退款</h2>
+  <div class="almanac-callout almanac-callout-warning">
+    <ul>
+      <li><strong>风险一：服务商生命周期不确定性。</strong>中小型机场的平均生命周期往往不足 12 个月，许多新站在收割一波大促年付后因成本难以覆盖而迅速关站；</li>
+      <li><strong>风险二：后期严重超售导致性能断崖式下跌。</strong>不少服务商在刚开业时由于用户少、速度飞快，大量用户购买年付；半年后用户暴增但未扩充带宽，晚高峰卡顿不堪，由于已过退款期，年付用户只能硬着头皮忍受；</li>
+      <li><strong>风险三：书面条款明确“不支持中途折算退款”。</strong>虚拟代理品一旦售出，即便用户由于网络环境变动完全无法连通，也无法按比例退还剩余月费。</li>
+    </ul>
+  </div>
+
+  <h2 id="when-to-buy-annual">三、什么情况下才可以安全考虑购买年付？</h2>
+  <p>
+    只有同时满足以下三个严格前提，你才可以考虑下单年付：
+  </p>
+  <ol>
+    <li>该服务商拥有<strong>至少 2 年以上公开可溯源的良好运营历史</strong>，且未出现过重大跑路前科；</li>
+    <li>你自己已经在该品牌<strong>连续按月付费使用满 3 个月以上</strong>，且晚高峰体验完全符合你的日常办公要求；</li>
+    <li>年付总额控制在 <strong>¥150–250</strong> 以内，即使万一发生意外，损失金额不会影响个人生活。</li>
+  </ol>
+
+  <h2 id="annual-picks">四、具备较长稳定运营历史的年付方案档案</h2>
+  <div class="brands-list-stack">
+    {annualBrands.map((b) => (
+      <BrandCard brand={b} />
+    ))}
+  </div>
+</ArticleLayout>

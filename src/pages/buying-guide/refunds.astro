@@ -1,0 +1,83 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+import BrandCard from '../../components/BrandCard.astro';
+import brandsData from '../../data/brands.json';
+
+const sampleBrands = brandsData.slice(0, 3);
+
+const toc = [
+  { id: 'refund-reality', title: '行业现实：绝大多数服务商注明“不予退款”' },
+  { id: 'exception-cases', title: '可能协商退款的极少数例外情形' },
+  { id: 'dispute-handling', title: '发生服务争议时的合规处理与维权途径' },
+  { id: 'protection-principle', title: '消费者终极自我保护原则' },
+];
+
+const faqs = [
+  {
+    q: '买完发现本地网络完全连不上，找客服能退款吗？',
+    a: '概率很低。绝大多数客服的第一反应是远程协助你排查客户端配置、更换节点或更新订阅。如果确认是本地网络受限导致的，部分良心服务商可能会出于人道主义扣除手续费后退回余额，但大多数服务商会直接引用 TOS 条款拒绝退款。'
+  }
+];
+
+const breadcrumb = [
+  { name: '使用指南', url: '/buying-guide/' },
+  { name: '退款与售后条款' },
+];
+---
+
+<ArticleLayout
+  title="梯子退款与售后服务条款详解：消费者权益、纠纷处理与维权建议"
+  description="绝大部分代理服务商在服务条款中均注明“虚拟商品，一经售出概不退款”。深度解读行业普遍售后规则、工单响应时效及发生争议时的止损方案。"
+  category="消费维权"
+  primaryKeyword="梯子退款政策"
+  toc={toc}
+  faqs={faqs}
+  breadcrumb={breadcrumb}
+>
+  <p>
+    “充值了半年套餐，用了两天就断连，找客服退款被拒绝”是代理领域最常见的用户投诉。作为消费者，我们在付款前必须彻底看懂服务商的售后边界与退款规则。
+  </p>
+
+  <h2 id="refund-reality">一、行业现实：绝大多数服务商注明“不予退款”</h2>
+  <p>
+    与传统实体电商平台不同，网络代理服务属于典型的“虚拟数字化即时消耗品”。在 34 家收录品牌的《用户服务协议》（TOS）中，有超过 90% 的品牌明确载明了以下免责条款：
+  </p>
+  <div class="almanac-callout almanac-callout-warning">
+    <p>
+      “用户知悉并同意：本站所售服务为虚拟网络数字产品。订单一旦支付并下发订阅节点，即视为服务已交付生效。除本站明确书面同意外，一律不接受任何理由的退款申请（包括但不限于用户自身设备不会配置、网络运营商封锁、个人不再需要等理由）。”
+    </p>
+  </div>
+
+  <h2 id="exception-cases">二、可能协商退款的极少数例外情形</h2>
+  <p>
+    在实际售后纠纷中，只有在极少数特定情形下，用户才有可能通过工单协商争取到部分补偿或退款：
+  </p>
+  <ul>
+    <li><strong>服务商核心服务器发生持续多日（如连续 72 小时以上）的全局性严重故障：</strong>此时通常会提供“时长同等顺延”或按比例折退至账户余额；</li>
+    <li><strong>重复扣费或系统计费 Bug：</strong>由于支付接口回调重复导致用户被多次扣款，向客服提供支付流水通常可快速原路退回多扣金额；</li>
+    <li><strong>购买后 24 小时内未产生任何实质流量消耗（少数品牌支持）：</strong>某些品牌支持扣除一定比例手续费后退款。</li>
+  </ul>
+
+  <h2 id="dispute-handling">三、发生服务争议时的合规处理与维权途径</h2>
+  <ol>
+    <li><strong>礼貌清晰地提交工单：</strong>列明你的操作系统版本、客户端日志截图、测试超时的具体节点以及网络宽带类型，便于技术客服快速定位；</li>
+    <li><strong>避免在官方公开群恶意辱骂：</strong>情绪化宣泄往往会导致账户被直接封禁，丧失协商空间；</li>
+    <li><strong>若确认服务商属于恶意诈骗并失联：</strong>保留订单截图与支付商户单号，向对应支付通道提交商户欺诈违规举报。</li>
+  </ol>
+
+  <h2 id="protection-principle">四、消费者终极自我保护原则</h2>
+  <p>
+    鉴于退款途径的极高难度，<strong>“付款前的谨慎”比“付款后的维权”重要一百倍</strong>：
+  </p>
+  <ul>
+    <li>坚决以单月付费试用，绝不在初次使用时大额预付；</li>
+    <li>将单次损失风险锁定在个人可承受的十几元范围内；</li>
+    <li>不把鸡蛋放在一个篮子里，常备低成本按量备用梯子。</li>
+  </ul>
+
+  <div class="brands-list-stack" style="margin-top: 1.5rem;">
+    {sampleBrands.map((b) => (
+      <BrandCard brand={b} />
+    ))}
+  </div>
+</ArticleLayout>

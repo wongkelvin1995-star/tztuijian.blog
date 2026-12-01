@@ -1,0 +1,100 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+import BrandCard from '../../components/BrandCard.astro';
+import brandsData from '../../data/brands.json';
+
+const under10Brands = brandsData.filter(b => (b.highlights?.minMonthlyPrice && b.highlights.minMonthlyPrice <= 12) || (b.highlights?.minAnnualAvg && b.highlights.minAnnualAvg <= 10)).slice(0, 4);
+
+const toc = [
+  { id: 'under-10-market', title: '10 元以下低价梯子市场现状：轻度与备用' },
+  { id: 'realistic-expectations', title: '低预算下的合理期望值：哪些可以满足，哪些不可强求' },
+  { id: 'under-10-picks', title: '十元内低门槛套餐品牌档案' },
+  { id: 'tips-for-under-10', title: '低价套餐的安全使用操作要领' },
+];
+
+const faqs = [
+  {
+    q: '10 元以下的套餐看视频会卡吗？',
+    a: '白天非高峰期看 1080P 通常没有问题，但晚高峰（20:00–23:00）骨干网拥塞时，由于低价方案普遍缺乏专线中转支撑，容易出现缓冲降码率至 720P 或 480P。'
+  },
+  {
+    q: '十元以下有不限时的一次性流量包吗？',
+    a: '有的。部分服务商提供 ¥10–20 包含 50G–100GB 的一次性流量包，不限制使用月份，特别适合查阅文献或偶尔需要海外网络的用户。'
+  }
+];
+
+const breadcrumb = [
+  { name: '预算选购', url: '/budget/' },
+  { name: '10元以下预算' },
+];
+---
+
+<ArticleLayout
+  title="10元以下预算能买到什么样的梯子？低价套餐现状与选购指南"
+  description="深入盘点收录库中月费或年付折月在10元以内的方案。指出低价位产品普遍存在的流量限制、节点数量偏少及高峰期排队问题，并给出安全使用建议。"
+  category="预算分级"
+  primaryKeyword="10元梯子推荐"
+  toc={toc}
+  faqs={faqs}
+  breadcrumb={breadcrumb}
+>
+  <p>
+    月预算控制在 10 元以内，是很多在校学生、初次涉足海外网络的用户以及寻找第二备用线路用户的共同目标。在这个超低预算区间，我们究竟能买到什么样的服务？
+  </p>
+
+  <h2 id="under-10-market">一、10 元以下低价梯子市场现状：轻度与备用</h2>
+  <p>
+    在我们的 34 家品牌数据库中，月付单价明确在 ¥10 以内的独立方案占比较少，多数是以“轻量季付（如 ¥25/季）”或“年付折月（如 ¥99/年）”的形式存在。
+  </p>
+  <p>
+    在这个价位段，服务商通常提供 30GB 至 80GB 的月度额度，节点覆盖主要集中在香港和日本的公网直连或单线中转机房。
+  </p>
+
+  <h2 id="realistic-expectations">二、低预算下的合理期望值：哪些可以满足，哪些不可强求</h2>
+  <div class="almanac-table-wrap">
+    <table class="almanac-table">
+      <thead>
+        <tr>
+          <th>可以满足的场景（合理期望）</th>
+          <th>不可强求的场景（期望过高）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Google Scholar 学术文献查阅</td>
+          <td>晚高峰全程无缓冲 4K/8K 视频播放</td>
+        </tr>
+        <tr>
+          <td>GitHub 代码仓库拉取与同步</td>
+          <td>海外高竞技性射击游戏超低延迟加速</td>
+        </tr>
+        <tr>
+          <td>Gmail、Slack、Telegram 文本与邮件收发</td>
+          <td>全天候超大 GB 文件持续满速下载</td>
+        </tr>
+        <tr>
+          <td>作为主用线路故障时的应急备用</td>
+          <td>要求 7x24 小时专属真人技术客服秒级响应</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="under-10-picks">三、十元内低门槛套餐品牌档案</h2>
+  <p>
+    以下品牌在当前资料库中提供较低门槛的入门套餐：
+  </p>
+
+  <div class="brands-list-stack">
+    {under10Brands.map((b) => (
+      <BrandCard brand={b} />
+    ))}
+  </div>
+
+  <h2 id="tips-for-under-10">四、低价套餐的安全使用操作要领</h2>
+  <ul>
+    <li><strong>首选提供单月付的服务商：</strong>如果某品牌强制要求三年付才享受低价，直接绕行；</li>
+    <li><strong>优先连接延迟低于 100ms 的近场节点：</strong>避开欧美长距离路由，减少晚高峰网络丢包；</li>
+    <li><strong>定期核对套餐到期日：</strong>部分低价机场不设自动提醒，建议在日历中记录续费时间。</li>
+  </ul>
+</ArticleLayout>

@@ -1,0 +1,207 @@
+---
+import Header from '../components/Header.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  articleMeta?: {
+    publishedTime: string;
+    modifiedTime: string;
+    author?: string;
+    section?: string;
+  };
+  breadcrumb?: Array<{ name: string; url?: string }>;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  articleMeta,
+  breadcrumb = [],
+} = Astro.props;
+
+const siteUrl = 'https://tztuijian.blog';
+const currentPath = Astro.url.pathname;
+const canonicalUrl = canonical || `${siteUrl}${currentPath.endsWith('/') ? currentPath : `${currentPath}/`}`;
+
+const schemaData: any[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: '梯子推荐',
+    alternateName: 'Traditional Ladder Buyer’s Almanac PRO',
+    url: siteUrl,
+    description: '梯子推荐2027提供网络梯子与VPN选购指南，整理机场品牌资料、套餐价格、流量规则、年付折月、优惠信息及设备兼容性。',
+    inLanguage: 'zh-CN',
+  },
+];
+
+if (breadcrumb && breadcrumb.length > 0) {
+  schemaData.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: '首页',
+        item: siteUrl,
+      },
+      ...breadcrumb.map((item, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 2,
+        name: item.name,
+        item: item.url ? (item.url.startsWith('http') ? item.url : `${siteUrl}${item.url}`) : canonicalUrl,
+      })),
+    ],
+  });
+}
+
+if (articleMeta) {
+  schemaData.push({
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description: description,
+    datePublished: articleMeta.publishedTime,
+    dateModified: articleMeta.modifiedTime,
+    inLanguage: 'zh-CN',
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': canonicalUrl,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: '梯子推荐选购年鉴编辑部',
+      url: siteUrl,
+    },
+    author: {
+      '@type': 'Organization',
+      name: articleMeta.author || '梯子推荐年度评测组',
+    },
+  });
+}
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph / Bing SEO -->
+    <meta property="og:site_name" content="梯子推荐 2027" />
+    <meta property="og:type" content={articleMeta ? 'article' : 'website'} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="zh_CN" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(schemaData)} />
+  </head>
+  <body>
+    <Header />
+    <Navbar currentPath={currentPath} />
+    
+    <main class="almanac-main">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <!-- Global Client Script for Interactive Features -->
+    <script>
+      // Coupon Copy Handler
+      document.addEventListener('click', (e) => {
+        const target = e.target as HTMLElement;
+        const copyBtn = target.closest('.copy-coupon-btn') as HTMLElement;
+        if (copyBtn) {
+          const code = copyBtn.getAttribute('data-code');
+          if (code) {
+            navigator.clipboard.writeText(code).then(() => {
+              const oldText = copyBtn.textContent;
+              copyBtn.textContent = '已复制!';
+              copyBtn.style.background = '#e8f5e9';
+              copyBtn.style.color = '#2e7d32';
+              setTimeout(() => {
+                copyBtn.textContent = oldText;
+                copyBtn.style.background = '';
+                copyBtn.style.color = '';
+              }, 2000);
+            }).catch(() => {
+              prompt('请手动复制优惠码：', code);
+            });
+          }
+        }
+
+        // Favorites / Comparison Toggle
+        const favBtn = target.closest('.fav-btn') as HTMLElement;
+        if (favBtn) {
+          const brandId = favBtn.getAttribute('data-brand-id');
+          const brandName = favBtn.getAttribute('data-brand-name');
+          if (brandId) {
+            let favs: string[] = [];
+            try {
+              favs = JSON.parse(localStorage.getItem('tzt_fav_brands') || '[]');
+            } catch {
+              favs = [];
+            }
+            if (favs.includes(brandId)) {
+              favs = favs.filter(id => id !== brandId);
+              favBtn.classList.remove('active');
+            } else {
+              if (favs.length >= 8) {
+                alert('收藏对比列表最多容纳 8 家品牌，请前往收藏夹管理。');
+                return;
+              }
+              favs.push(brandId);
+              favBtn.classList.add('active');
+            }
+            localStorage.setItem('tzt_fav_brands', JSON.stringify(favs));
+          }
+        }
+      });
+
+      // Initialize Favorites button state on page load
+      document.addEventListener('DOMContentLoaded', () => {
+        let favs: string[] = [];
+        try {
+          favs = JSON.parse(localStorage.getItem('tzt_fav_brands') || '[]');
+        } catch {
+          favs = [];
+        }
+        document.querySelectorAll('.fav-btn').forEach((btn) => {
+          const id = btn.getAttribute('data-brand-id');
+          if (id && favs.includes(id)) {
+            btn.classList.add('active');
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .almanac-main {
+    flex: 1;
+    padding: 1.5rem 0 3rem;
+  }
+</style>

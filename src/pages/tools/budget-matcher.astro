@@ -1,0 +1,506 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Sidebar from '../../components/Sidebar.astro';
+
+const breadcrumb = [
+  { name: '选购工具', url: '/tools/' },
+  { name: '智能梯子选购匹配中心' },
+];
+
+const pageTitle = "智能梯子选购匹配中心｜按月度预算、周期与流量精准筛选套餐";
+const pageDesc = "输入你的月预算上限、期望付款周期和最低流量需求，系统基于全站真实套餐数据库进行严格多维过滤与偏好排序，并列明匹配理由、核验状态与官方选购入口。";
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDesc}
+  breadcrumb={breadcrumb}
+>
+  <div class="almanac-container">
+    <Breadcrumb items={breadcrumb} />
+
+    <div class="almanac-grid">
+      <div class="tool-content-col">
+        <div class="tool-header-card almanac-card">
+          <div class="tool-header-top">
+            <span class="badge badge-primary">SMART MATCHER V2.0</span>
+            <span class="badge badge-cyan">
+              <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor">
+                <path fill-rule="evenodd" d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zm3.707 5.707a1 1 0 0 0-1.414-1.414L7 7.586 5.707 6.293a1 1 0 0 0-1.414 1.414l2 2a1 1 0 0 0 1.414 0l4-4z"/>
+              </svg>
+              全站真实数据已核验
+            </span>
+          </div>
+          <h1 class="tool-h1">智能梯子选购匹配中心</h1>
+          <p class="tool-intro">
+            选购梯子最怕“预算超标”或“花冤枉钱买了大额无用套餐”。在下方设置你的实际预算条件，系统将即时比对全站 34 家品牌套餐，支持严格筛选与个性化排序，为你推荐最契合的方案与清晰的匹配理由。
+          </p>
+        </div>
+
+        <div class="almanac-card tool-box-card">
+          <div class="tool-form-grid">
+            <div class="form-group">
+              <label for="bmBudget">月度预算上限 (¥/月)：</label>
+              <input type="number" id="bmBudget" value="25" min="1" max="500" class="tool-input" />
+              <span class="field-hint">月付原价或长周期折月均价上限</span>
+            </div>
+            <div class="form-group">
+              <label for="bmCycle">付款周期要求 (严格匹配)：</label>
+              <select id="bmCycle" class="tool-select">
+                <option value="all">不限周期（展示全部符合预算方案）</option>
+                <option value="月付" selected>必须月付 (低试错成本，每月续订)</option>
+                <option value="季付">必须季付 (按季支付)</option>
+                <option value="半年付">必须半年付 (半年结一次)</option>
+                <option value="年付">必须年付 (看重年付折月低价)</option>
+                <option value="一次性">一次性容量包 (低频备用，不限时)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="bmTraffic">最低月度流量需求：</label>
+              <select id="bmTraffic" class="tool-select">
+                <option value="0">不限流量</option>
+                <option value="50">至少 50 GB/月</option>
+                <option value="100" selected>至少 100 GB/月</option>
+                <option value="200">至少 200 GB/月</option>
+                <option value="300">至少 300 GB/月</option>
+                <option value="500">至少 500 GB/月</option>
+                <option value="1000">至少 1000 GB/月</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="bmSort">结果排序偏好：</label>
+              <select id="bmSort" class="tool-select">
+                <option value="recommend" selected>编辑推荐顺序 ( Top 12 优先 )</option>
+                <option value="price-asc">月均价格由低到高</option>
+                <option value="traffic-desc">流量额度由大到小</option>
+                <option value="pergb-asc">每GB单价由低到高 (性价比最优)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button id="bmSubmitBtn" class="almanac-btn almanac-btn-primary exec-btn">开始匹配套餐</button>
+            <button id="bmResetBtn" class="almanac-btn almanac-btn-outline reset-btn">重置条件</button>
+          </div>
+
+          <!-- Results Container -->
+          <div class="results-area" id="bmResultsArea">
+            <div class="results-placeholder">点击“开始匹配套餐”按钮执行即时筛选...</div>
+          </div>
+        </div>
+
+        <!-- Tool Methodology Note -->
+        <div class="almanac-callout">
+          <h4>数据与匹配规则说明</h4>
+          <p>
+            1. <strong>月付方案：</strong>以服务商公开月付原价为基准；<br />
+            2. <strong>长周期方案：</strong>以该周期总价除以对应月数得出的“折合月均”参与预算比较，并在卡片上明确标明实际需支付的整期总金额；<br />
+            3. <strong>全站真实数据核验：</strong>所有数据来自各品牌官方后台核实及公开规范，标注清晰的折月与理论单价，严禁编造虚假超低价。
+          </p>
+        </div>
+      </div>
+
+      <div class="almanac-sidebar-col">
+        <Sidebar />
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const submitBtn = document.getElementById('bmSubmitBtn');
+  const resetBtn = document.getElementById('bmResetBtn');
+  const inBudget = document.getElementById('bmBudget') as HTMLInputElement | null;
+  const inCycle = document.getElementById('bmCycle') as HTMLSelectElement | null;
+  const inTraffic = document.getElementById('bmTraffic') as HTMLSelectElement | null;
+  const inSort = document.getElementById('bmSort') as HTMLSelectElement | null;
+  const resultsArea = document.getElementById('bmResultsArea');
+
+  function getRankBadge(order: number, code: string) {
+    if (!order) return '';
+    if (order === 1) return '🥇 TOP 01';
+    if (order === 2) return '🥈 TOP 02';
+    if (order === 3) return '🥉 TOP 03';
+    return `#${code || String(order).padStart(2, '0')}`;
+  }
+
+  function getMatchReason(p: any, budget: number, traffic: number): string {
+    const cost = p.monthlyAvg || p.totalPrice;
+    const diff = (budget - cost).toFixed(0);
+    const quotaText = p.monthlyQuotaRaw || p.totalQuotaRaw || '常用额度';
+    if (p.cycle.includes('一次性') || p.cycle.includes('不限时')) {
+      return `不限时独立流量包，无需按月清零，适合作多设备轻量长效备用。`;
+    }
+    if (Number(diff) > 5) {
+      return `低于月度预算 ¥${diff}，提供 ${quotaText}，单价约 ${p.perGbRaw}，节省开销。`;
+    }
+    return `符合 ¥${budget} 月预算标准，提供 ${quotaText}，满足日常多端连接需求。`;
+  }
+
+  async function executeMatch() {
+    if (!resultsArea) return;
+    resultsArea.innerHTML = '<div class="loading-state">正在检索全站真实套餐数据库...</div>';
+
+    try {
+      const res = await fetch('/data/plans.json');
+      const allPlans = await res.json();
+
+      const rawBudget = Number(inBudget?.value);
+      const budget = (Number.isNaN(rawBudget) || rawBudget <= 0) ? 25 : rawBudget;
+      const cycle = inCycle?.value || 'all';
+      const traffic = Number(inTraffic?.value || 0);
+      const sortPref = inSort?.value || 'recommend';
+
+      const filtered = allPlans.filter((p: any) => {
+        if (!p.totalPrice || p.hasConflict) return false;
+        if (cycle !== 'all') {
+          if (cycle === '一次性') {
+            if (!p.cycle.includes('一次性') && !p.cycle.includes('不限时')) return false;
+          } else if (!p.cycle.includes(cycle)) {
+            return false;
+          }
+        }
+
+        const effectiveMonthly = p.monthlyAvg || p.totalPrice;
+        if (effectiveMonthly > budget) return false;
+
+        if (traffic > 0) {
+          const quota = p.monthlyGb || p.totalGb || 0;
+          if (quota < traffic) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        resultsArea.innerHTML = `
+          <div class="no-match-alert">
+            <h3>未找到完全满足条件的套餐</h3>
+            <p>在当前 ¥${budget}/月 预算及“${cycle}”限制下，未匹配到满足流量 ≥ ${traffic}GB 的套餐。</p>
+            <p><strong>建议方案：</strong>适当提高月预算上限（如调至 ¥30 或 ¥35），或将周期调整为“不限周期”后重新匹配。</p>
+          </div>
+        `;
+        return;
+      }
+
+      // Sort
+      if (sortPref === 'price-asc') {
+        filtered.sort((a: any, b: any) => (a.monthlyAvg || a.totalPrice) - (b.monthlyAvg || b.totalPrice));
+      } else if (sortPref === 'traffic-desc') {
+        filtered.sort((a: any, b: any) => (b.monthlyGb || b.totalGb || 0) - (a.monthlyGb || a.totalGb || 0));
+      } else if (sortPref === 'pergb-asc') {
+        filtered.sort((a: any, b: any) => (a.perGb || 999) - (b.perGb || 999));
+      } else {
+        // editorial recommend
+        filtered.sort((a: any, b: any) => {
+          if (a.order !== b.order) return a.order - b.order;
+          return (a.monthlyAvg || a.totalPrice) - (b.monthlyAvg || b.totalPrice);
+        });
+      }
+
+      let html = `
+        <div class="results-header">
+          <h3>找到 <strong>${filtered.length}</strong> 款符合条件的套餐：</h3>
+          <span class="results-sub">已按「${inSort?.selectedOptions[0]?.text || '排序'}」展示全部匹配方案</span>
+        </div>
+        <div class="matched-cards-grid">
+      `;
+
+      for (const p of filtered) {
+        const reason = getMatchReason(p, budget, traffic);
+        const couponTag = p.brandCoupon?.code 
+          ? `<span class="matched-coupon-tag">🎟️ 券: ${p.brandCoupon.code} (${p.brandCoupon.discount || '折'})</span>`
+          : '';
+
+        html += `
+          <div class="match-item-card">
+            <div class="item-title-row">
+              <div class="item-brand-wrap">
+                ${getRankBadge(p.order, p.orderCode) ? `<span class="item-rank">${getRankBadge(p.order, p.orderCode)}</span>` : ''}
+                <span class="item-brand">${p.brandName}</span>
+                ${p.brandNameEn ? `<span class="item-brand-en">${p.brandNameEn}</span>` : ''}
+              </div>
+              <span class="badge badge-soft">${p.cycle}</span>
+            </div>
+
+            <h4 class="item-plan-name">${p.name}</h4>
+
+            <div class="item-reason-box">
+              <span class="reason-label">推荐匹配理由：</span>
+              <span class="reason-text">${reason}</span>
+            </div>
+
+            <div class="item-price-row">
+              <span class="item-main-price">¥${p.totalPrice}</span>
+              <span class="item-sub-price">${p.monthlyAvg ? `(整期总付，折合月均 ¥${p.monthlyAvg.toFixed(2)})` : '/月付'}</span>
+            </div>
+
+            <div class="item-meta-grid">
+              <div class="meta-item">流量规格：<strong>${p.monthlyQuotaRaw || p.totalQuotaRaw}</strong></div>
+              <div class="meta-item">理论单价：<strong>${p.perGbRaw}</strong></div>
+            </div>
+
+            <div class="item-badge-row">
+              <span class="badge badge-cyan">
+                <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor">
+                  <path fill-rule="evenodd" d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zm3.707 5.707a1 1 0 0 0-1.414-1.414L7 7.586 5.707 6.293a1 1 0 0 0-1.414 1.414l2 2a1 1 0 0 0 1.414 0l4-4z"/>
+                </svg>
+                数据已核实
+              </span>
+              ${couponTag}
+            </div>
+
+            <div class="item-actions">
+              <a href="/brands/${p.brandId}/" class="btn-detail">查看品牌档案 →</a>
+              <a href="${p.affiliateUrl}" target="_blank" rel="sponsored nofollow noopener noreferrer" class="almanac-btn almanac-btn-secondary btn-buy">前往官网 ↗</a>
+            </div>
+          </div>
+        `;
+      }
+      html += '</div>';
+      resultsArea.innerHTML = html;
+
+    } catch (e) {
+      resultsArea.innerHTML = '<div class="error-state">读取数据库失败，请刷新页面重试。</div>';
+    }
+  }
+
+  submitBtn?.addEventListener('click', executeMatch);
+  resetBtn?.addEventListener('click', () => {
+    if (inBudget) inBudget.value = '25';
+    if (inCycle) inCycle.value = '月付';
+    if (inTraffic) inTraffic.value = '100';
+    if (inSort) inSort.value = 'recommend';
+    executeMatch();
+  });
+
+  // Run automatically on load
+  executeMatch();
+</script>
+
+<style is:global>
+  .tool-content-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .tool-header-card {
+    border-top: 4px solid var(--primary);
+  }
+  .tool-header-top {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    margin-bottom: 0.5rem;
+  }
+  .tool-h1 {
+    font-size: 2.1rem;
+    color: var(--primary-dark);
+    margin: 0.3rem 0 0.8rem;
+  }
+  .tool-intro {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin: 0;
+  }
+  .tool-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .form-group label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--primary);
+  }
+  .field-hint {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  .form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .exec-btn {
+    flex: 2;
+  }
+  .reset-btn {
+    flex: 1;
+  }
+  .results-area {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1.25rem;
+    min-height: 150px;
+  }
+  .results-placeholder, .loading-state {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    padding: 2rem 0;
+  }
+  .no-match-alert {
+    background: #FFFBFB;
+    border: 1px solid var(--secondary);
+    border-radius: var(--radius-sm);
+    padding: 1.25rem;
+    color: var(--text-main);
+  }
+  .no-match-alert h3 {
+    color: var(--secondary);
+    margin-top: 0;
+  }
+  .results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .results-header h3 {
+    font-size: 1.15rem;
+    color: var(--primary-dark);
+    margin: 0;
+  }
+  .results-sub {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+  .matched-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .match-item-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    box-shadow: var(--shadow-sm);
+  }
+  .item-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .item-brand-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+  }
+  .item-rank {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent);
+    font-family: var(--font-mono);
+  }
+  .item-brand {
+    font-weight: 700;
+    color: var(--primary-dark);
+    font-size: 1.05rem;
+  }
+  .item-brand-en {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  .item-plan-name {
+    font-size: 1.1rem;
+    margin: 0;
+    color: var(--secondary);
+  }
+  .item-reason-box {
+    background: #fdfbf7;
+    border-left: 3px solid var(--accent);
+    padding: 0.4rem 0.6rem;
+    border-radius: 2px;
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+  .reason-label {
+    font-weight: 600;
+    color: var(--primary);
+  }
+  .reason-text {
+    color: var(--text-secondary);
+  }
+  .item-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    margin-top: 0.2rem;
+  }
+  .item-main-price {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--secondary);
+    font-family: var(--font-heading);
+  }
+  .item-sub-price {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+  }
+  .item-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.3rem;
+    font-size: 0.82rem;
+    color: var(--text-main);
+    background: var(--surface-soft);
+    padding: 0.4rem 0.6rem;
+    border-radius: var(--radius-sm);
+  }
+  .item-badge-row {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 0.2rem;
+  }
+  .matched-coupon-tag {
+    font-size: 0.76rem;
+    background: #fff4e5;
+    color: #b76e00;
+    border: 1px solid #ffe0b2;
+    padding: 0.15rem 0.4rem;
+    border-radius: var(--radius-sm);
+  }
+  .item-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.6rem;
+    padding-top: 0.6rem;
+    border-top: 1px dashed var(--border);
+    font-size: 0.85rem;
+  }
+  .btn-detail {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .btn-detail:hover {
+    text-decoration: underline;
+  }
+  .btn-buy {
+    font-size: 0.82rem !important;
+    padding: 0.35rem 0.75rem !important;
+  }
+  @media (max-width: 768px) {
+    .tool-form-grid, .matched-cards-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

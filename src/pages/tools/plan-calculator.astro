@@ -1,0 +1,602 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Sidebar from '../../components/Sidebar.astro';
+
+const breadcrumb = [
+  { name: '选购工具', url: '/tools/' },
+  { name: '功能 03：套餐价格与开支计算器' },
+];
+
+const pageTitle = "梯子套餐价格计算器｜月均费用、整期支出与年度预算换算";
+const pageDesc = "专业梯子价格核算工具：输入套餐整期原价、付款周期月数、月流量及优惠折扣，一键精确测算折后实付、折合月均、每GB理论单价与全年总开销，支持多方案横向比价。";
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDesc}
+  breadcrumb={breadcrumb}
+>
+  <div class="almanac-container">
+    <Breadcrumb items={breadcrumb} />
+
+    <div class="almanac-grid">
+      <div class="tool-content-col">
+        <div class="tool-header-card almanac-card">
+          <div class="tool-badges">
+            <span class="badge badge-primary">TOOL #03</span>
+            <span class="badge badge-gold">精确公式标准 V2.0</span>
+            <span class="badge badge-soft">本地隐私计算 · 不上传数据</span>
+          </div>
+          <h1 class="tool-h1">梯子套餐价格与年度开支计算器</h1>
+          <p class="tool-intro">
+            不同服务商标价周期繁杂（月付、季付、半年付、年付、不限时包），价格难以直观横向比价。本计算器严格按照<strong>折后实付、折算月均、单位流量成本（元/GB）与全年开支</strong>标准公式换算，帮助消费者识破“骨折折扣噱头”与长周期资金沉淀风险。
+          </p>
+        </div>
+
+        <div class="almanac-card tool-box-card">
+          <!-- Mode Tabs: Regular Cycle vs One-time Package -->
+          <div class="calc-mode-strip">
+            <span class="mode-label">计算模式：</span>
+            <div class="mode-btn-group">
+              <button type="button" class="mode-btn active" id="btnModeRegular">常规周期订阅 (月/季/半年/年付)</button>
+              <button type="button" class="mode-btn" id="btnModeOnetime">一次性不限时总量包</button>
+            </div>
+          </div>
+
+          <div class="calc-dual-grid" id="calcGridRegular">
+            <!-- Plan A -->
+            <div class="plan-calc-box">
+              <div class="plan-box-header">
+                <h3 class="plan-box-title">方案 A (待测算方案)</h3>
+                <span class="plan-badge-tag">测试基准用例</span>
+              </div>
+              <div class="form-group">
+                <label for="pA_price">优惠前整期原价 (元)：</label>
+                <input type="number" id="pA_price" value="180" min="0" step="1" class="tool-input" />
+              </div>
+              <div class="form-group">
+                <label for="pA_months">付款周期：</label>
+                <select id="pA_months" class="tool-select">
+                  <option value="1">1 个月 (单月付)</option>
+                  <option value="3" selected>3 个月 (季付)</option>
+                  <option value="6">6 个月 (半年付)</option>
+                  <option value="12">12 个月 (年付)</option>
+                  <option value="24">24 个月 (两年付)</option>
+                  <option value="36">36 个月 (三年付)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="pA_quota">每月可用流量 (GB)：</label>
+                <input type="number" id="pA_quota" value="100" min="1" step="5" class="tool-input" />
+              </div>
+              <div class="form-group">
+                <label for="pA_discSelect">优惠折扣率：</label>
+                <select id="pA_discSelect" class="tool-select">
+                  <option value="1.0">无优惠 (原价 100%)</option>
+                  <option value="0.95">95 折 (扣减 5%)</option>
+                  <option value="0.9">90 折 (扣减 10%)</option>
+                  <option value="0.85">85 折 (扣减 15%)</option>
+                  <option value="0.8" selected>80 折 (扣减 20%)</option>
+                  <option value="0.75">75 折 (扣减 25%)</option>
+                  <option value="0.7">70 折 (扣减 30%)</option>
+                  <option value="0.6">60 折 (扣减 40%)</option>
+                  <option value="0.5">50 折 (半价 50%)</option>
+                </select>
+              </div>
+
+              <!-- Output A -->
+              <div class="plan-out-strip">
+                <div class="out-row highlight-row">
+                  <span>优惠后整期实付：</span>
+                  <strong class="out-val price-red" id="pA_outTotal">¥144.00</strong>
+                </div>
+                <div class="out-row">
+                  <span>优惠节省金额：</span>
+                  <strong class="out-val text-green" id="pA_outSaved">省 ¥36.00</strong>
+                </div>
+                <div class="out-row">
+                  <span>折算月均费用：</span>
+                  <strong class="out-val" id="pA_outMonthly">¥48.00 /月</strong>
+                </div>
+                <div class="out-row">
+                  <span>理论每 GB 成本：</span>
+                  <strong class="out-val" id="pA_outPerGb">¥0.480 /GB</strong>
+                </div>
+                <div class="out-row">
+                  <span>折算全年总开支：</span>
+                  <strong class="out-val" id="pA_outAnnual">¥576.00</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Plan B (For Comparison) -->
+            <div class="plan-calc-box">
+              <div class="plan-box-header">
+                <h3 class="plan-box-title">方案 B (对比方案)</h3>
+                <span class="plan-badge-tag tag-contrast">横向参考</span>
+              </div>
+              <div class="form-group">
+                <label for="pB_price">优惠前整期原价 (元)：</label>
+                <input type="number" id="pB_price" value="20" min="0" step="1" class="tool-input" />
+              </div>
+              <div class="form-group">
+                <label for="pB_months">付款周期：</label>
+                <select id="pB_months" class="tool-select">
+                  <option value="1" selected>1 个月 (单月付)</option>
+                  <option value="3">3 个月 (季付)</option>
+                  <option value="6">6 个月 (半年付)</option>
+                  <option value="12">12 个月 (年付)</option>
+                  <option value="24">24 个月 (两年付)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="pB_quota">每月可用流量 (GB)：</label>
+                <input type="number" id="pB_quota" value="100" min="1" step="5" class="tool-input" />
+              </div>
+              <div class="form-group">
+                <label for="pB_discSelect">优惠折扣率：</label>
+                <select id="pB_discSelect" class="tool-select">
+                  <option value="1.0" selected>无优惠 (原价 100%)</option>
+                  <option value="0.95">95 折</option>
+                  <option value="0.9">90 折</option>
+                  <option value="0.85">85 折</option>
+                  <option value="0.8">80 折</option>
+                  <option value="0.75">75 折</option>
+                  <option value="0.7">70 折</option>
+                  <option value="0.6">60 折</option>
+                  <option value="0.5">50 折</option>
+                </select>
+              </div>
+
+              <!-- Output B -->
+              <div class="plan-out-strip">
+                <div class="out-row highlight-row">
+                  <span>优惠后整期实付：</span>
+                  <strong class="out-val price-red" id="pB_outTotal">¥20.00</strong>
+                </div>
+                <div class="out-row">
+                  <span>优惠节省金额：</span>
+                  <strong class="out-val text-green" id="pB_outSaved">原价无省</strong>
+                </div>
+                <div class="out-row">
+                  <span>折算月均费用：</span>
+                  <strong class="out-val" id="pB_outMonthly">¥20.00 /月</strong>
+                </div>
+                <div class="out-row">
+                  <span>理论每 GB 成本：</span>
+                  <strong class="out-val" id="pB_outPerGb">¥0.200 /GB</strong>
+                </div>
+                <div class="out-row">
+                  <span>折算全年总开支：</span>
+                  <strong class="out-val" id="pB_outAnnual">¥240.00</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- One-time Pack Calculator (Shown when mode selected) -->
+          <div class="calc-onetime-box" id="calcGridOnetime" style="display: none;">
+            <h3 class="plan-box-title">一次性不限时总量包独立测算 (不按月重置)</h3>
+            <p class="onetime-intro">
+              一次性容量包通常无使用期限限制，适用于日常备用、出差应急或轻度查询，不能按每月重置流量口径计算折月。
+            </p>
+            <div class="onetime-form-grid">
+              <div class="form-group">
+                <label for="ot_price">总包购买价格 (元)：</label>
+                <input type="number" id="ot_price" value="199" min="0" class="tool-input" />
+              </div>
+              <div class="form-group">
+                <label for="ot_quota">总包可用容量 (GB)：</label>
+                <input type="number" id="ot_quota" value="150" min="1" class="tool-input" />
+              </div>
+              <div class="form-group">
+                <label for="ot_discSelect">优惠折扣率：</label>
+                <select id="ot_discSelect" class="tool-select">
+                  <option value="1.0" selected>无优惠 (原价 100%)</option>
+                  <option value="0.95">95 折</option>
+                  <option value="0.9">90 折</option>
+                  <option value="0.85">85 折</option>
+                  <option value="0.8">80 折</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="ot_estMonths">预计使用总月数 (预估)：</label>
+                <input type="number" id="ot_estMonths" value="6" min="1" max="60" class="tool-input" />
+              </div>
+            </div>
+
+            <div class="plan-out-strip onetime-out-strip">
+              <div class="out-row highlight-row">
+                <span>实付购买总价：</span>
+                <strong class="out-val price-red" id="ot_outTotal">¥199.00</strong>
+              </div>
+              <div class="out-row">
+                <span>每 1GB 单价成本：</span>
+                <strong class="out-val" id="ot_outPerGb">¥1.327 /GB</strong>
+              </div>
+              <div class="out-row">
+                <span>基于预估月数折年月均：</span>
+                <strong class="out-val" id="ot_outMonthly">约 ¥33.17 /月</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Comparative Verdict -->
+          <div class="calc-verdict-box" id="calcVerdictBox">
+            <!-- Injected by script -->
+          </div>
+        </div>
+
+        <!-- Strict Formula & Methodology Callout -->
+        <div class="almanac-callout">
+          <h4>📐 核心计算程序与严格公式说明</h4>
+          <ul class="formula-list">
+            <li><strong>优惠后整期实付金额</strong> = 优惠前价格 × 折扣率</li>
+            <li><strong>折算月均费用</strong> = 实际整期支付金额 ÷ 付款周期月数</li>
+            <li><strong>理论每 GB 成本</strong> = 折算月均费用 ÷ 每月可用流量</li>
+            <li><strong>折算全年总成本</strong> = 折算月均费用 × 12</li>
+            <li><strong>优惠节省金额</strong> = 优惠前价格 − 优惠后价格</li>
+            <li><em>测试用例基准</em>：季付 180 元、每月 100GB、8 折（0.8）时，实付 144 元，折月 48 元，每GB 成本 0.480 元，全年 576 元，净节省 36 元。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="almanac-sidebar-col">
+        <Sidebar />
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  function getNum(id: string, defaultVal: number): number {
+    const el = document.getElementById(id) as HTMLInputElement | HTMLSelectElement | null;
+    if (!el) return defaultVal;
+    const v = Number(el.value);
+    return (Number.isNaN(v) || v < 0) ? defaultVal : v;
+  }
+
+  function reCalcAll() {
+    // Plan A
+    const pA_price = getNum('pA_price', 180);
+    const pA_months = Math.max(1, getNum('pA_months', 3));
+    const pA_quota = Math.max(1, getNum('pA_quota', 100));
+    const pA_disc = Math.min(1, Math.max(0.1, getNum('pA_discSelect', 0.8)));
+
+    const pA_finalTotal = pA_price * pA_disc;
+    const pA_saved = pA_price - pA_finalTotal;
+    const pA_monthly = pA_finalTotal / pA_months;
+    const pA_perGb = pA_monthly / pA_quota;
+    const pA_annual = pA_monthly * 12;
+
+    const outA_m = document.getElementById('pA_outMonthly');
+    const outA_g = document.getElementById('pA_outPerGb');
+    const outA_t = document.getElementById('pA_outTotal');
+    const outA_s = document.getElementById('pA_outSaved');
+    const outA_a = document.getElementById('pA_outAnnual');
+
+    if (outA_t) outA_t.textContent = `¥${pA_finalTotal.toFixed(2)}`;
+    if (outA_s) outA_s.textContent = pA_saved > 0 ? `省 ¥${pA_saved.toFixed(2)}` : '原价无省';
+    if (outA_m) outA_m.textContent = `¥${pA_monthly.toFixed(2)} /月`;
+    if (outA_g) outA_g.textContent = `¥${pA_perGb.toFixed(3)} /GB`;
+    if (outA_a) outA_a.textContent = `¥${pA_annual.toFixed(2)}`;
+
+    // Plan B
+    const pB_price = getNum('pB_price', 20);
+    const pB_months = Math.max(1, getNum('pB_months', 1));
+    const pB_quota = Math.max(1, getNum('pB_quota', 100));
+    const pB_disc = Math.min(1, Math.max(0.1, getNum('pB_discSelect', 1)));
+
+    const pB_finalTotal = pB_price * pB_disc;
+    const pB_saved = pB_price - pB_finalTotal;
+    const pB_monthly = pB_finalTotal / pB_months;
+    const pB_perGb = pB_monthly / pB_quota;
+    const pB_annual = pB_monthly * 12;
+
+    const outB_m = document.getElementById('pB_outMonthly');
+    const outB_g = document.getElementById('pB_outPerGb');
+    const outB_t = document.getElementById('pB_outTotal');
+    const outB_s = document.getElementById('pB_outSaved');
+    const outB_a = document.getElementById('pB_outAnnual');
+
+    if (outB_t) outB_t.textContent = `¥${pB_finalTotal.toFixed(2)}`;
+    if (outB_s) outB_s.textContent = pB_saved > 0 ? `省 ¥${pB_saved.toFixed(2)}` : '原价无省';
+    if (outB_m) outB_m.textContent = `¥${pB_monthly.toFixed(2)} /月`;
+    if (outB_g) outB_g.textContent = `¥${pB_perGb.toFixed(3)} /GB`;
+    if (outB_a) outB_a.textContent = `¥${pB_annual.toFixed(2)}`;
+
+    // One-time pack
+    const ot_price = getNum('ot_price', 199);
+    const ot_quota = Math.max(1, getNum('ot_quota', 150));
+    const ot_disc = Math.min(1, Math.max(0.1, getNum('ot_discSelect', 1)));
+    const ot_months = Math.max(1, getNum('ot_estMonths', 6));
+
+    const ot_finalTotal = ot_price * ot_disc;
+    const ot_perGb = ot_finalTotal / ot_quota;
+    const ot_monthly = ot_finalTotal / ot_months;
+
+    const outOT_t = document.getElementById('ot_outTotal');
+    const outOT_g = document.getElementById('ot_outPerGb');
+    const outOT_m = document.getElementById('ot_outMonthly');
+
+    if (outOT_t) outOT_t.textContent = `¥${ot_finalTotal.toFixed(2)}`;
+    if (outOT_g) outOT_g.textContent = `¥${ot_perGb.toFixed(3)} /GB`;
+    if (outOT_m) outOT_m.textContent = `约 ¥${ot_monthly.toFixed(2)} /月`;
+
+    // Comparison Verdict
+    const verdictBox = document.getElementById('calcVerdictBox');
+    if (verdictBox) {
+      const diffMonthly = Math.abs(pA_monthly - pB_monthly).toFixed(2);
+      const diffAnnual = Math.abs(pA_annual - pB_annual).toFixed(2);
+      const cheaper = pA_monthly < pB_monthly ? '方案 A' : (pA_monthly > pB_monthly ? '方案 B' : '两方案月均成本相同');
+
+      let text = `<strong>比对结论：</strong>${cheaper} 在月均单价上更具优势，每月约可省下 <strong>¥${diffMonthly}</strong>（折算全年约省 <strong>¥${diffAnnual}</strong>）。`;
+      if (pA_months > 1 || pB_months > 1) {
+        text += `<br /><span class="risk-tip">⚠️ 资金安全提醒：较便宜的长周期方案需提前掏出整期预付款。新用户如初次选用服务商，建议先月付体验。</span>`;
+      }
+      verdictBox.innerHTML = text;
+    }
+  }
+
+  // Bind inputs
+  const inputs = [
+    'pA_price', 'pA_months', 'pA_quota', 'pA_discSelect',
+    'pB_price', 'pB_months', 'pB_quota', 'pB_discSelect',
+    'ot_price', 'ot_quota', 'ot_discSelect', 'ot_estMonths'
+  ];
+  inputs.forEach((id) => {
+    const el = document.getElementById(id);
+    el?.addEventListener('input', reCalcAll);
+    el?.addEventListener('change', reCalcAll);
+  });
+
+  // Mode toggles
+  const btnRegular = document.getElementById('btnModeRegular');
+  const btnOnetime = document.getElementById('btnModeOnetime');
+  const gridRegular = document.getElementById('calcGridRegular');
+  const gridOnetime = document.getElementById('calcGridOnetime');
+
+  btnRegular?.addEventListener('click', () => {
+    btnRegular.classList.add('active');
+    btnOnetime?.classList.remove('active');
+    if (gridRegular) gridRegular.style.display = 'grid';
+    if (gridOnetime) gridOnetime.style.display = 'none';
+  });
+
+  btnOnetime?.addEventListener('click', () => {
+    btnOnetime.classList.add('active');
+    btnRegular?.classList.remove('active');
+    if (gridRegular) gridRegular.style.display = 'none';
+    if (gridOnetime) gridOnetime.style.display = 'block';
+  });
+
+  reCalcAll();
+</script>
+
+<style>
+  .tool-content-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .tool-header-card {
+    border-top: 4px solid var(--primary);
+  }
+  .tool-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .tool-h1 {
+    font-size: 2.1rem;
+    color: var(--primary-dark);
+    margin: 0.35rem 0 0.8rem;
+  }
+  .tool-intro {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .calc-mode-strip {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .mode-label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+  }
+  .mode-btn-group {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .mode-btn {
+    background: #FFF;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    padding: 0.45rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .mode-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .mode-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFF;
+    font-weight: 600;
+  }
+
+  .calc-dual-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .plan-calc-box {
+    background: #FAF7F0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .plan-box-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.25rem;
+  }
+  .plan-box-title {
+    font-size: 1.15rem;
+    color: var(--primary-dark);
+    margin: 0;
+  }
+  .plan-badge-tag {
+    font-size: 0.78rem;
+    color: var(--secondary);
+    background: #FDF4F4;
+    border: 1px solid #F2D2D2;
+    padding: 0.15rem 0.5rem;
+    border-radius: var(--radius-sm);
+  }
+  .tag-contrast {
+    color: var(--primary);
+    background: #EEF4EE;
+    border-color: #D1E5D5;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .form-group label {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+  .tool-input, .tool-select {
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: #FFF;
+    font-size: 0.95rem;
+    color: var(--text-main);
+  }
+  .tool-input:focus, .tool-select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(36, 55, 75, 0.12);
+  }
+
+  .plan-out-strip {
+    background: #FFF;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+  .out-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+  .highlight-row {
+    padding-bottom: 0.4rem;
+    border-bottom: 1px dashed var(--border);
+  }
+  .out-val {
+    color: var(--primary-dark);
+    font-family: var(--font-mono);
+  }
+  .price-red {
+    color: var(--secondary);
+    font-size: 1.25rem;
+    font-family: var(--font-heading);
+  }
+  .text-green {
+    color: var(--success);
+    font-weight: 700;
+  }
+
+  .calc-onetime-box {
+    background: #FAF7F0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+  }
+  .onetime-intro {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin: 0.5rem 0 1.25rem;
+  }
+  .onetime-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+  .onetime-out-strip {
+    gap: 0.75rem;
+  }
+
+  .calc-verdict-box {
+    background: #FDF9EE;
+    border: 1px solid #E8D8A7;
+    border-radius: var(--radius-sm);
+    padding: 1.25rem;
+    margin-top: 1.5rem;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text-main);
+  }
+  .risk-tip {
+    font-size: 0.86rem;
+    color: var(--warning);
+    display: inline-block;
+    margin-top: 0.35rem;
+  }
+
+  .formula-list {
+    margin: 0.5rem 0 0;
+    padding-left: 1.25rem;
+    line-height: 1.75;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+  .formula-list strong {
+    color: var(--primary-dark);
+  }
+  .formula-list em {
+    color: var(--secondary);
+    font-style: normal;
+  }
+
+  @media (max-width: 768px) {
+    .calc-dual-grid {
+      grid-template-columns: 1fr;
+    }
+    .onetime-form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

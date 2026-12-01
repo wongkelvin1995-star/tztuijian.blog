@@ -1,0 +1,586 @@
+[
+  {
+    "brandId": "lingdongyun",
+    "brandName": "灵动云",
+    "id": "S01",
+    "type": "委托方本轮推广链接与此前客服说明",
+    "date": "2026-11-28；含本次委托方更新",
+    "detail": "AFF、补偿券、Clash 最新情报统一通过官方客服咨询"
+  },
+  {
+    "brandId": "lingdongyun",
+    "brandName": "灵动云",
+    "id": "S02",
+    "type": "机场优选：灵动云套餐资料",
+    "date": "资料称2026-10-31截图整理",
+    "detail": "29条报价、重置包、线路宣传、定制及支付参考"
+  },
+  {
+    "brandId": "lingdongyun",
+    "brandName": "灵动云",
+    "id": "S03",
+    "type": "机场知识手册：灵动云",
+    "date": "2026-09-27价目，页面2026-11更新",
+    "detail": "部分周期价格、容量、协议差异"
+  },
+  {
+    "brandId": "lingdongyun",
+    "brandName": "灵动云",
+    "id": "S04",
+    "type": "机场推荐：灵动云",
+    "date": "页面称2026-11-10核对后台",
+    "detail": "部分周期价格、优惠、客户端及支付和售后限制"
+  },
+  {
+    "brandId": "lingdongyun",
+    "brandName": "灵动云",
+    "id": "S05",
+    "type": "机场实测：灵动云",
+    "date": "2026-10-21节点记录、10-23测速，页面11-08更新",
+    "detail": "四地区速度延迟、57节点记录、穿云不同口径、晚高峰归属疑点"
+  },
+  {
+    "brandId": "lingdongyun",
+    "brandName": "灵动云",
+    "id": "S06",
+    "type": "灵动云套餐选购介绍",
+    "date": "2026-10-17",
+    "detail": "产品形态与品牌公开介绍；非企业登记验证"
+  },
+  {
+    "brandId": "lingdongyun",
+    "brandName": "灵动云",
+    "id": "S07",
+    "type": "免梯指数：灵动云资料",
+    "date": "2026-10公开页面",
+    "detail": "¥620定制的不同旧记录、不同开业年份说法"
+  },
+  {
+    "brandId": "lingdongyun",
+    "brandName": "灵动云",
+    "id": "S08",
+    "type": "知路：灵动云",
+    "date": "2026-07-21检测图，11月仍可检索",
+    "detail": "地区识别、优惠排除差异与历史资料（不作为现行 Clash 政策依据）"
+  },
+  {
+    "brandId": "lingdongyun",
+    "brandName": "灵动云",
+    "id": "S09",
+    "type": "本次指定入口根域",
+    "date": "2026-11-28访问",
+    "detail": "返回线路检测页，无可读结算表"
+  },
+  {
+    "brandId": "xingdaomeng",
+    "brandName": "星岛梦",
+    "id": "S01",
+    "type": "用户本轮链接",
+    "date": "2026-11-28，指定AFF",
+    "detail": ""
+  },
+  {
+    "brandId": "xingdaomeng",
+    "brandName": "星岛梦",
+    "id": "S02",
+    "type": "品牌专项资料",
+    "date": "2026年历史记录，公开整理非本次独立测试",
+    "detail": ""
+  },
+  {
+    "brandId": "xingdaomeng",
+    "brandName": "星岛梦",
+    "id": "S03",
+    "type": "机场实测套餐比较",
+    "date": "2026-10历史价格与差异记录",
+    "detail": ""
+  },
+  {
+    "brandId": "xingdaomeng",
+    "brandName": "星岛梦",
+    "id": "S04",
+    "type": "11月品牌价目汇总",
+    "date": "2026-11公开参考，适用其中列出的品牌",
+    "detail": ""
+  },
+  {
+    "brandId": "lightspeed",
+    "brandName": "光速云",
+    "id": "S01",
+    "type": "用户本轮链接",
+    "date": "2026-11-28，指定AFF",
+    "detail": ""
+  },
+  {
+    "brandId": "lightspeed",
+    "brandName": "光速云",
+    "id": "S02",
+    "type": "品牌专项资料",
+    "date": "2026年历史记录，公开整理非本次独立测试",
+    "detail": ""
+  },
+  {
+    "brandId": "lightspeed",
+    "brandName": "光速云",
+    "id": "S03",
+    "type": "机场实测套餐比较",
+    "date": "2026-10历史价格与差异记录",
+    "detail": ""
+  },
+  {
+    "brandId": "lightspeed",
+    "brandName": "光速云",
+    "id": "S04",
+    "type": "11月品牌价目汇总",
+    "date": "2026-11公开参考，适用其中列出的品牌",
+    "detail": ""
+  },
+  {
+    "brandId": "jilianyun",
+    "brandName": "极连云",
+    "id": "S01",
+    "type": "用户本轮链接",
+    "date": "2026-11-28，指定AFF",
+    "detail": ""
+  },
+  {
+    "brandId": "jilianyun",
+    "brandName": "极连云",
+    "id": "S02",
+    "type": "品牌专项资料",
+    "date": "2026年历史记录，公开整理非本次独立测试",
+    "detail": ""
+  },
+  {
+    "brandId": "jilianyun",
+    "brandName": "极连云",
+    "id": "S03",
+    "type": "机场实测套餐比较",
+    "date": "2026-10历史价格与差异记录",
+    "detail": ""
+  },
+  {
+    "brandId": "jilianyun",
+    "brandName": "极连云",
+    "id": "S04",
+    "type": "11月品牌价目汇总",
+    "date": "2026-11公开参考，适用其中列出的品牌",
+    "detail": ""
+  },
+  {
+    "brandId": "guangnianti",
+    "brandName": "光年梯",
+    "id": "S01",
+    "type": "用户本轮链接",
+    "date": "2026-11-28，指定AFF",
+    "detail": ""
+  },
+  {
+    "brandId": "guangnianti",
+    "brandName": "光年梯",
+    "id": "S02",
+    "type": "品牌专项资料",
+    "date": "2026年历史记录，公开整理非本次独立测试",
+    "detail": ""
+  },
+  {
+    "brandId": "guangnianti",
+    "brandName": "光年梯",
+    "id": "S03",
+    "type": "机场实测套餐比较",
+    "date": "2026-10历史价格与差异记录",
+    "detail": ""
+  },
+  {
+    "brandId": "guangnianti",
+    "brandName": "光年梯",
+    "id": "S04",
+    "type": "11月品牌价目汇总",
+    "date": "2026-11公开参考，适用其中列出的品牌",
+    "detail": ""
+  },
+  {
+    "brandId": "yuzhouyun",
+    "brandName": "宇宙云",
+    "id": "S01",
+    "type": "用户本轮链接",
+    "date": "2026-11-28，指定AFF",
+    "detail": ""
+  },
+  {
+    "brandId": "yuzhouyun",
+    "brandName": "宇宙云",
+    "id": "S02",
+    "type": "品牌专项资料",
+    "date": "2026年历史记录，公开整理非本次独立测试",
+    "detail": ""
+  },
+  {
+    "brandId": "yuzhouyun",
+    "brandName": "宇宙云",
+    "id": "S03",
+    "type": "机场实测套餐比较",
+    "date": "2026-10历史价格与差异记录",
+    "detail": ""
+  },
+  {
+    "brandId": "yuzhouyun",
+    "brandName": "宇宙云",
+    "id": "S04",
+    "type": "11月品牌价目汇总",
+    "date": "2026-11公开参考，适用其中列出的品牌",
+    "detail": ""
+  },
+  {
+    "brandId": "ermaoyun",
+    "brandName": "二猫云",
+    "id": "S01",
+    "type": "用户本轮链接",
+    "date": "2026-11-28，指定AFF",
+    "detail": ""
+  },
+  {
+    "brandId": "ermaoyun",
+    "brandName": "二猫云",
+    "id": "S02",
+    "type": "品牌专项资料",
+    "date": "2026年历史记录，公开整理非本次独立测试",
+    "detail": ""
+  },
+  {
+    "brandId": "ermaoyun",
+    "brandName": "二猫云",
+    "id": "S03",
+    "type": "机场实测套餐比较",
+    "date": "2026-10历史价格与差异记录",
+    "detail": ""
+  },
+  {
+    "brandId": "ermaoyun",
+    "brandName": "二猫云",
+    "id": "S04",
+    "type": "11月品牌价目汇总",
+    "date": "2026-11公开参考，适用其中列出的品牌",
+    "detail": ""
+  },
+  {
+    "brandId": "yifanyun",
+    "brandName": "一翻云",
+    "id": "S01",
+    "type": "用户本轮链接",
+    "date": "2026-11-28，指定AFF",
+    "detail": ""
+  },
+  {
+    "brandId": "yifanyun",
+    "brandName": "一翻云",
+    "id": "S02",
+    "type": "品牌专项资料",
+    "date": "2026年历史记录，公开整理非本次独立测试",
+    "detail": ""
+  },
+  {
+    "brandId": "yifanyun",
+    "brandName": "一翻云",
+    "id": "S03",
+    "type": "机场实测套餐比较",
+    "date": "2026-10历史价格与差异记录",
+    "detail": ""
+  },
+  {
+    "brandId": "yifanyun",
+    "brandName": "一翻云",
+    "id": "S04",
+    "type": "11月品牌价目汇总",
+    "date": "2026-11公开参考，适用其中列出的品牌",
+    "detail": ""
+  },
+  {
+    "brandId": "edgenova",
+    "brandName": "边缘节点",
+    "id": "S01",
+    "type": "用户本轮链接",
+    "date": "2026-11-28，指定AFF",
+    "detail": ""
+  },
+  {
+    "brandId": "edgenova",
+    "brandName": "边缘节点",
+    "id": "S02",
+    "type": "品牌专项资料",
+    "date": "2026年历史记录，公开整理非本次独立测试",
+    "detail": ""
+  },
+  {
+    "brandId": "edgenova",
+    "brandName": "边缘节点",
+    "id": "S03",
+    "type": "机场实测套餐比较",
+    "date": "2026-10历史价格与差异记录",
+    "detail": ""
+  },
+  {
+    "brandId": "edgenova",
+    "brandName": "边缘节点",
+    "id": "S04",
+    "type": "11月品牌价目汇总",
+    "date": "2026-11公开参考，适用其中列出的品牌",
+    "detail": ""
+  },
+  {
+    "brandId": "kexinyun",
+    "brandName": "可信云",
+    "id": "S01",
+    "type": "用户本轮链接",
+    "date": "2026-11-28，指定AFF",
+    "detail": ""
+  },
+  {
+    "brandId": "kexinyun",
+    "brandName": "可信云",
+    "id": "S02",
+    "type": "品牌专项资料",
+    "date": "2026年历史记录，公开整理非本次独立测试",
+    "detail": ""
+  },
+  {
+    "brandId": "kexinyun",
+    "brandName": "可信云",
+    "id": "S03",
+    "type": "机场实测套餐比较",
+    "date": "2026-10历史价格与差异记录",
+    "detail": ""
+  },
+  {
+    "brandId": "kexinyun",
+    "brandName": "可信云",
+    "id": "S04",
+    "type": "11月品牌价目汇总",
+    "date": "2026-11公开参考，适用其中列出的品牌",
+    "detail": ""
+  },
+  {
+    "brandId": "sujie",
+    "brandName": "速界",
+    "id": "S01",
+    "type": "用户本轮链接",
+    "date": "2026-11-28，指定AFF",
+    "detail": ""
+  },
+  {
+    "brandId": "sujie",
+    "brandName": "速界",
+    "id": "S02",
+    "type": "品牌专项资料",
+    "date": "2026年历史记录，公开整理非本次独立测试",
+    "detail": ""
+  },
+  {
+    "brandId": "sujie",
+    "brandName": "速界",
+    "id": "S03",
+    "type": "机场实测套餐比较",
+    "date": "2026-10历史价格与差异记录",
+    "detail": ""
+  },
+  {
+    "brandId": "sujie",
+    "brandName": "速界",
+    "id": "S04",
+    "type": "11月品牌价目汇总",
+    "date": "2026-11公开参考，适用其中列出的品牌",
+    "detail": ""
+  },
+  {
+    "brandId": "kuaili",
+    "brandName": "快狸",
+    "id": "S01",
+    "type": "用户本轮链接",
+    "date": "2026-11-28，指定AFF",
+    "detail": ""
+  },
+  {
+    "brandId": "kuaili",
+    "brandName": "快狸",
+    "id": "S02",
+    "type": "品牌专项资料",
+    "date": "2026年历史记录，公开整理非本次独立测试",
+    "detail": ""
+  },
+  {
+    "brandId": "kuaili",
+    "brandName": "快狸",
+    "id": "S03",
+    "type": "机场实测套餐比较",
+    "date": "2026-10历史价格与差异记录",
+    "detail": ""
+  },
+  {
+    "brandId": "kuaili",
+    "brandName": "快狸",
+    "id": "S04",
+    "type": "11月品牌价目汇总",
+    "date": "2026-11公开参考，适用其中列出的品牌",
+    "detail": ""
+  },
+  {
+    "brandId": "liulianyun",
+    "brandName": "榴莲云",
+    "id": "S01",
+    "type": "用户本轮链接",
+    "date": "2026-11-28，指定AFF",
+    "detail": ""
+  },
+  {
+    "brandId": "liulianyun",
+    "brandName": "榴莲云",
+    "id": "S02",
+    "type": "品牌专项资料",
+    "date": "2026年历史记录，公开整理非本次独立测试",
+    "detail": ""
+  },
+  {
+    "brandId": "liulianyun",
+    "brandName": "榴莲云",
+    "id": "S03",
+    "type": "机场实测套餐比较",
+    "date": "2026-10历史价格与差异记录",
+    "detail": ""
+  },
+  {
+    "brandId": "liulianyun",
+    "brandName": "榴莲云",
+    "id": "S04",
+    "type": "11月品牌价目汇总",
+    "date": "2026-11公开参考，适用其中列出的品牌",
+    "detail": ""
+  },
+  {
+    "brandId": "shandianyun",
+    "brandName": "闪电云",
+    "id": "S01",
+    "type": "用户本轮链接",
+    "date": "2026-11-28，指定AFF",
+    "detail": ""
+  },
+  {
+    "brandId": "shandianyun",
+    "brandName": "闪电云",
+    "id": "S02",
+    "type": "品牌专项资料",
+    "date": "2026年历史记录，公开整理非本次独立测试",
+    "detail": ""
+  },
+  {
+    "brandId": "shandianyun",
+    "brandName": "闪电云",
+    "id": "S03",
+    "type": "机场实测套餐比较",
+    "date": "2026-10历史价格与差异记录",
+    "detail": ""
+  },
+  {
+    "brandId": "shandianyun",
+    "brandName": "闪电云",
+    "id": "S04",
+    "type": "11月品牌价目汇总",
+    "date": "2026-11公开参考，适用其中列出的品牌",
+    "detail": ""
+  },
+  {
+    "brandId": "huanqiuyun",
+    "brandName": "环球云",
+    "id": "S01",
+    "type": "用户本轮链接",
+    "date": "2026-11-28，指定AFF",
+    "detail": ""
+  },
+  {
+    "brandId": "huanqiuyun",
+    "brandName": "环球云",
+    "id": "S02",
+    "type": "品牌专项资料",
+    "date": "2026年历史记录，公开整理非本次独立测试",
+    "detail": ""
+  },
+  {
+    "brandId": "huanqiuyun",
+    "brandName": "环球云",
+    "id": "S03",
+    "type": "机场实测套餐比较",
+    "date": "2026-10历史价格与差异记录",
+    "detail": ""
+  },
+  {
+    "brandId": "huanqiuyun",
+    "brandName": "环球云",
+    "id": "S04",
+    "type": "11月品牌价目汇总",
+    "date": "2026-11公开参考，适用其中列出的品牌",
+    "detail": ""
+  },
+  {
+    "brandId": "shenxingyun",
+    "brandName": "神行云",
+    "id": "S01",
+    "type": "用户本轮链接",
+    "date": "2026-11-28，指定AFF",
+    "detail": ""
+  },
+  {
+    "brandId": "shenxingyun",
+    "brandName": "神行云",
+    "id": "S02",
+    "type": "品牌专项资料",
+    "date": "2026年历史记录，公开整理非本次独立测试",
+    "detail": ""
+  },
+  {
+    "brandId": "shenxingyun",
+    "brandName": "神行云",
+    "id": "S03",
+    "type": "机场实测套餐比较",
+    "date": "2026-10历史价格与差异记录",
+    "detail": ""
+  },
+  {
+    "brandId": "shenxingyun",
+    "brandName": "神行云",
+    "id": "S04",
+    "type": "11月品牌价目汇总",
+    "date": "2026-11公开参考，适用其中列出的品牌",
+    "detail": ""
+  },
+  {
+    "brandId": "yunjieyun",
+    "brandName": "云界云",
+    "id": "S01",
+    "type": "用户本轮链接",
+    "date": "2026-11-28，指定AFF",
+    "detail": ""
+  },
+  {
+    "brandId": "yunjieyun",
+    "brandName": "云界云",
+    "id": "S02",
+    "type": "品牌专项资料",
+    "date": "2026年历史记录，公开整理非本次独立测试",
+    "detail": ""
+  },
+  {
+    "brandId": "yunjieyun",
+    "brandName": "云界云",
+    "id": "S03",
+    "type": "机场实测套餐比较",
+    "date": "2026-10历史价格与差异记录",
+    "detail": ""
+  },
+  {
+    "brandId": "yunjieyun",
+    "brandName": "云界云",
+    "id": "S04",
+    "type": "11月品牌价目汇总",
+    "date": "2026-11公开参考，适用其中列出的品牌",
+    "detail": ""
+  }
+]

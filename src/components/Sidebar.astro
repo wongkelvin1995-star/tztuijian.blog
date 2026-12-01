@@ -1,0 +1,235 @@
+---
+import brandsData from '../../data/brands.json';
+
+const topBrands = brandsData.slice(0, 12);
+---
+
+<aside class="almanac-sidebar">
+  <!-- Almanac Bulletin -->
+  <div class="sidebar-widget widget-bulletin">
+    <div class="widget-header">
+      <h3 class="widget-title">年鉴选购公报 2027</h3>
+    </div>
+    <div class="widget-body">
+      <p class="bulletin-text">
+        本年鉴为独立消费参考手册。所列 34 家服务商价格、规格和优惠信息基于 2026 年底公开历史档案与编辑抽样核验，实际结算以官网后台为准。
+      </p>
+      <div class="bulletin-tips">
+        <span class="bulletin-tag">原则</span>
+        <span>非客观绝对测速排名 · 严禁虚报即时收录</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Budget Navigator -->
+  <div class="sidebar-widget">
+    <div class="widget-header">
+      <h3 class="widget-title">按月预算直达</h3>
+    </div>
+    <div class="widget-body">
+      <ul class="budget-nav-list">
+        <li>
+          <a href="/budget/under-10/">
+            <span class="budget-range">¥10 以下/月</span>
+            <span class="budget-badge">低门槛尝鲜</span>
+          </a>
+        </li>
+        <li>
+          <a href="/budget/10-20/">
+            <span class="budget-range">¥10–20/月</span>
+            <span class="budget-badge">主流高性价比</span>
+          </a>
+        </li>
+        <li>
+          <a href="/budget/20-30/">
+            <span class="budget-range">¥20–30/月</span>
+            <span class="budget-badge">稳定主力方案</span>
+          </a>
+        </li>
+        <li>
+          <a href="/budget/30-50/">
+            <span class="budget-range">¥30–50/月</span>
+            <span class="budget-badge">大流量进阶</span>
+          </a>
+        </li>
+        <li>
+          <a href="/budget/over-50/">
+            <span class="budget-range">¥50 以上/月</span>
+            <span class="budget-badge">重度与高端专线</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Editor's Selected Brands -->
+  <div class="sidebar-widget">
+    <div class="widget-header">
+      <h3 class="widget-title">2027 梯子天梯排名 Top 12</h3>
+    </div>
+    <div class="widget-body">
+      <ul class="sidebar-brand-list">
+        {topBrands.map((b) => (
+          <li>
+            <a href={b.url} class="sidebar-brand-item">
+              <span class="sidebar-brand-name">
+                <strong style="color: var(--accent); margin-right: 0.35rem; font-family: var(--font-mono); font-size: 0.85rem;">#{b.orderCode}</strong>
+                {b.brandName}
+              </span>
+              <span class="sidebar-brand-price">
+                {b.highlights?.minMonthlyPrice ? `¥${b.highlights.minMonthlyPrice}/月起` : '年付方案'}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="sidebar-more-link">
+        <a href="/brands/">查看全部 34 家品牌档案 →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Consumer Risk Callout -->
+  <div class="sidebar-widget widget-warning">
+    <div class="widget-header">
+      <h3 class="widget-title widget-title-warning">⚠️ 选购避坑提醒</h3>
+    </div>
+    <div class="widget-body">
+      <p class="warning-text">
+        <strong>防范长期预付风险：</strong>新用户切忌初次直接购买多年付套餐！建议优先选择<strong>月付或季付</strong>进行本地运营商（电信/联通/移动）高峰实测，满意后再考虑升级。
+      </p>
+      <a href="/buying-guide/avoid-pitfalls/" class="warning-link">阅读完整避坑指南 →</a>
+    </div>
+  </div>
+</aside>
+
+<style>
+  .almanac-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .sidebar-widget {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-sm);
+  }
+  .widget-header {
+    border-bottom: 2px solid var(--surface-soft);
+    padding-bottom: 0.6rem;
+    margin-bottom: 0.85rem;
+  }
+  .widget-title {
+    font-size: 1.08rem;
+    color: var(--primary-dark);
+    margin: 0;
+    font-family: var(--font-heading);
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .widget-title-warning {
+    color: var(--secondary);
+  }
+  .bulletin-text {
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 0.75rem;
+  }
+  .bulletin-tips {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  .bulletin-tag {
+    background: var(--accent);
+    color: #fff;
+    padding: 0.1rem 0.4rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+  }
+  .budget-nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .budget-nav-list li a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0.65rem;
+    background: var(--surface-soft);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    color: var(--text-main);
+    font-size: 0.88rem;
+    transition: all 0.15s ease;
+  }
+  .budget-nav-list li a:hover {
+    background: var(--primary);
+    color: #fff;
+  }
+  .budget-badge {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+  }
+  .budget-nav-list li a:hover .budget-badge {
+    color: #e0e8f0;
+  }
+  .sidebar-brand-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .sidebar-brand-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.4rem 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 0.88rem;
+    text-decoration: none;
+    color: var(--text-main);
+  }
+  .sidebar-brand-item:hover {
+    color: var(--secondary);
+  }
+  .sidebar-brand-price {
+    color: var(--secondary);
+    font-weight: 600;
+    font-size: 0.82rem;
+  }
+  .sidebar-more-link {
+    margin-top: 0.75rem;
+    text-align: right;
+    font-size: 0.84rem;
+  }
+  .sidebar-more-link a {
+    color: var(--primary);
+    font-weight: 600;
+  }
+  .widget-warning {
+    border-left: 4px solid var(--secondary);
+    background: #FFFBFB;
+  }
+  .warning-text {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--text-main);
+    margin-bottom: 0.6rem;
+  }
+  .warning-link {
+    font-size: 0.84rem;
+    color: var(--secondary);
+    font-weight: 600;
+  }
+</style>

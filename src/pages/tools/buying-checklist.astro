@@ -1,0 +1,267 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Sidebar from '../../components/Sidebar.astro';
+
+const breadcrumb = [
+  { name: '选购工具', url: '/tools/' },
+  { name: '功能 09：消费者购买清单' },
+];
+
+const checklistItems = [
+  { id: 'c1', label: '已确认所选套餐为【单月付费】或自身完全可承受的小额试水周期', critical: true },
+  { id: 'c2', label: '已查看该服务商在【晚高峰时段】的公开发布或社群反馈', critical: true },
+  { id: 'c3', label: '已核查确认该品牌提供【通用的 Clash / Sing-box / 小火箭订阅】支持', critical: true },
+  { id: 'c4', label: '已核实套餐包含目标业务地区（如香港、日本、美国等）的常用节点', critical: false },
+  { id: 'c5', label: '已阅读《服务条款》并确认了解该虚拟服务【不予无理由退款】规则', critical: true },
+  { id: 'c6', label: '已确认套餐允许的同时在线设备数能够满足个人/家庭日常连接', critical: false },
+  { id: 'c7', label: '已检查节点倍率表，确认所用节点非 3x / 5x 恶意高倍率扣费节点', critical: true },
+  { id: 'c8', label: '已测试通过正规系统收银台付款，坚决拒绝任何私信个人二维码转账', critical: true },
+  { id: 'c9', label: '已在订单结账页面成功应用并核减了当期可用的公开优惠码', critical: false },
+  { id: 'c10', label: '已在客户端预备好了第二备用线路（如按量不限时包）以防单点故障', critical: false },
+];
+
+const pageTitle = "消费者购买前核对清单｜付款前十项指标安全自检";
+const pageDesc = "交互式可勾选的梯子购买前核查清单。系统自动保存勾选进度至本地，通过十项严格安全指标帮助消费者排查风险、抵御冲动消费。";
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDesc}
+  breadcrumb={breadcrumb}
+>
+  <div class="almanac-container">
+    <Breadcrumb items={breadcrumb} />
+
+    <div class="almanac-grid">
+      <div class="tool-content-col">
+        <div class="tool-header-card almanac-card">
+          <span class="badge badge-primary">TOOL #09</span>
+          <h1 class="tool-h1">消费者购买前核对清单</h1>
+          <p class="tool-intro">
+            在最终输入密码付款前，花 2 分钟逐项核对以下 10 项安全指标。只要有一项【关键必查项】未满足，请暂停付款！你的勾选状态会自动保存在当前浏览器中。
+          </p>
+        </div>
+
+        <div class="almanac-card tool-box-card">
+          <div class="checklist-progress-bar">
+            <div class="prog-text">
+              <span>核查进度：<strong id="progCount">0 / 10</strong> 已完成</span>
+              <span id="progVerdict" class="prog-verdict">尚未开始核查</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="interactive-checklist">
+            {checklistItems.map((item, idx) => (
+              <label class="check-item-row" for={item.id}>
+                <input type="checkbox" id={item.id} class="item-checkbox" data-critical={String(item.critical)} />
+                <span class="custom-check-mark"></span>
+                <div class="check-content">
+                  <span class="item-num">0{idx + 1}.</span>
+                  <span class="item-text">{item.label}</span>
+                  {item.critical && <span class="badge badge-secondary" style="font-size: 0.72rem;">关键必查</span>}
+                </div>
+              </label>
+            ))}
+          </div>
+
+          <div class="checklist-actions">
+            <button id="resetChecklistBtn" class="almanac-btn almanac-btn-outline">清空所有勾选重新检查</button>
+          </div>
+        </div>
+
+        <div class="almanac-callout">
+          <h4>🛡️ 为什么建立这份清单？</h4>
+          <p>
+            冲动消费是产生纠纷的主要根源。许多用户往往在看到打折倒计时的催促下，未经核查就直接付款三年，结果发现本地无法连通。严格遵循这份清单，能帮你挡住 99% 的代理消费陷阱。
+          </p>
+        </div>
+      </div>
+
+      <div class="almanac-sidebar-col">
+        <Sidebar />
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const checkboxes = document.querySelectorAll('.item-checkbox') as NodeListOf<HTMLInputElement>;
+  const progCount = document.getElementById('progCount');
+  const progVerdict = document.getElementById('progVerdict');
+  const progFill = document.getElementById('progressFill');
+  const resetBtn = document.getElementById('resetChecklistBtn');
+
+  const STORAGE_KEY = 'tzt_checklist_state';
+
+  function loadState() {
+    let saved: Record<string, boolean> = {};
+    try {
+      saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    } catch {
+      saved = {};
+    }
+    checkboxes.forEach((cb) => {
+      if (saved[cb.id]) {
+        cb.checked = true;
+      }
+    });
+    updateProgress();
+  }
+
+  function saveState() {
+    const state: Record<string, boolean> = {};
+    checkboxes.forEach((cb) => {
+      state[cb.id] = cb.checked;
+    });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    updateProgress();
+  }
+
+  function updateProgress() {
+    let checkedCount = 0;
+    let criticalAllDone = true;
+
+    checkboxes.forEach((cb) => {
+      if (cb.checked) {
+        checkedCount++;
+      } else {
+        if (cb.getAttribute('data-critical') === 'true') {
+          criticalAllDone = false;
+        }
+      }
+    });
+
+    const total = checkboxes.length;
+    const pct = Math.round((checkedCount / total) * 100);
+
+    if (progCount) progCount.textContent = `${checkedCount} / ${total}`;
+    if (progFill) progFill.style.width = `${pct}%`;
+
+    if (progVerdict) {
+      if (checkedCount === total) {
+        progVerdict.textContent = '🎉 全部门槛已核对通过，可安全下单！';
+        progVerdict.style.color = 'var(--success)';
+      } else if (!criticalAllDone) {
+        progVerdict.textContent = '⚠️ 尚有关键必查项未核对，暂不建议付款';
+        progVerdict.style.color = 'var(--secondary)';
+      } else {
+        progVerdict.textContent = '基本合规，请继续确认剩余项';
+        progVerdict.style.color = 'var(--primary)';
+      }
+    }
+  }
+
+  checkboxes.forEach((cb) => {
+    cb.addEventListener('change', saveState);
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    if (confirm('确认清空当前的购买清单勾选状态吗？')) {
+      checkboxes.forEach(cb => cb.checked = false);
+      localStorage.removeItem(STORAGE_KEY);
+      updateProgress();
+    }
+  });
+
+  loadState();
+</script>
+
+<style>
+  .tool-content-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .tool-header-card {
+    border-top: 4px solid var(--primary);
+  }
+  .tool-h1 {
+    font-size: 2.1rem;
+    color: var(--primary-dark);
+    margin: 0.5rem 0 0.8rem;
+  }
+  .tool-intro {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin: 0;
+  }
+  .checklist-progress-bar {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  .prog-text {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.95rem;
+    margin-bottom: 0.6rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .prog-verdict {
+    font-weight: 700;
+  }
+  .progress-track {
+    width: 100%;
+    height: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--success);
+    transition: width 0.3s ease;
+  }
+  .interactive-checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .check-item-row {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .check-item-row:hover {
+    background: var(--surface);
+    border-color: var(--primary);
+  }
+  .item-checkbox {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+  }
+  .check-content {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    font-size: 0.95rem;
+    color: var(--text-main);
+  }
+  .item-num {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .checklist-actions {
+    text-align: right;
+  }
+</style>

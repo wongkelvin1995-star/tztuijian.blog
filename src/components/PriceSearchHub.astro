@@ -1,0 +1,922 @@
+---
+import brandsData from '../data/brands.json';
+import plansData from '../data/plans.json';
+import couponsData from '../data/coupons.json';
+
+// Build unified plan search records with brand metadata
+const brandMap = new Map();
+brandsData.forEach((b) => {
+  brandMap.set(b.brandId, {
+    brandName: b.brandName,
+    brandNameEn: b.brandNameEn,
+    order: b.order,
+    orderCode: b.orderCode,
+    url: b.url,
+    affiliateUrl: b.affiliateUrl,
+    coupon: b.coupons?.items?.[0] || null,
+  });
+});
+
+const searchPlans = plansData.map((p) => {
+  const b = brandMap.get(p.brandId) || {
+    brandName: p.brandName,
+    brandNameEn: '',
+    order: 99,
+    orderCode: '99',
+    url: `/brands/${p.brandId}/`,
+    affiliateUrl: p.affiliateUrl,
+    coupon: null,
+  };
+
+  const effectiveMonthly = p.monthlyAvg !== null && p.monthlyAvg !== undefined ? p.monthlyAvg : p.totalPrice;
+  const effectiveQuota = p.monthlyGb || p.totalGb || 0;
+
+  return {
+    id: `${p.brandId}-${p.name}-${p.cycle}`,
+    brandId: p.brandId,
+    brandName: b.brandName,
+    brandNameEn: b.brandNameEn,
+    order: b.order,
+    orderCode: b.orderCode,
+    planName: p.name,
+    cycle: p.cycle,
+    totalPrice: p.totalPrice,
+    monthlyAvg: p.monthlyAvg,
+    effectiveMonthly,
+    monthlyQuotaRaw: p.monthlyQuotaRaw,
+    totalQuotaRaw: p.totalQuotaRaw,
+    effectiveQuota,
+    perGb: p.perGb,
+    perGbRaw: p.perGbRaw,
+    isOneTime: p.isOneTime,
+    hasConflict: p.hasConflict,
+    couponDisplay: p.couponDisplay,
+    brandCoupon: b.coupon ? { code: b.coupon.code, discount: b.coupon.discount } : null,
+    brandUrl: b.url,
+    affiliateUrl: p.affiliateUrl || b.affiliateUrl,
+  };
+});
+---
+
+<section class="price-search-hub almanac-card" id="price-search-section">
+  <div class="search-hub-header">
+    <div class="hub-badge-row">
+      <span class="badge badge-primary">CONSUMER PRICE SEARCH</span>
+      <span class="badge badge-gold">⚡ 全站 491 款真实套餐即时检索</span>
+      <span class="badge badge-soft">统一数据中心 V2.0</span>
+    </div>
+    <h2 class="search-hub-title">全站梯子价格搜索与套餐筛选中心</h2>
+    <p class="search-hub-desc">
+      无需逐页翻阅品牌介绍。根据你的<strong>月度预算、付款周期、流量大小</strong>直接查找符合条件的真实套餐。支持价格升序、流量排序与每GB单价横向比对。
+    </p>
+  </div>
+
+  <div class="search-hub-controls">
+    <!-- Row 1: Keyword Input + Sort Selector -->
+    <div class="control-row-main">
+      <div class="search-input-wrap">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          id="psKeyword"
+          placeholder="搜索品牌名称、英文别名或套餐名称 (如 灵动云、穿云、拂风、基础版...)"
+          class="hub-search-input"
+          autocomplete="off"
+        />
+        <button id="psClearBtn" class="clear-btn" title="清空搜索" style="display: none;">✕</button>
+      </div>
+
+      <div class="sort-select-wrap">
+        <label for="psSortSelect" class="control-label">排序方式：</label>
+        <select id="psSortSelect" class="hub-select">
+          <option value="recommend" selected>本站推荐优先 (Top 12 默认)</option>
+          <option value="price-asc">价格从低到高 ↑ (折月/实付)</option>
+          <option value="price-desc">价格从高到低 ↓</option>
+          <option value="traffic-desc">流量规格从大到小 ↓</option>
+          <option value="pergb-asc">单位流量成本最低 ↑ (元/GB)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Row 2: Payment Cycle Tabs -->
+    <div class="filter-group-block">
+      <div class="filter-label-strip">
+        <span class="filter-group-title">付款周期：</span>
+        <span class="filter-group-hint">月付资金试错门槛低，年付折算月均单价更优</span>
+      </div>
+      <div class="pill-group" id="psCycleGroup">
+        <button type="button" class="pill-btn active" data-cycle="all">全部周期</button>
+        <button type="button" class="pill-btn" data-cycle="月付">月付 (安全低门槛)</button>
+        <button type="button" class="pill-btn" data-cycle="季付">季付 (中期折算)</button>
+        <button type="button" class="pill-btn" data-cycle="半年付">半年付</button>
+        <button type="button" class="pill-btn" data-cycle="年付">年付 (长期折算优)</button>
+        <button type="button" class="pill-btn" data-cycle="一次性">一次性流量包 (不限时)</button>
+      </div>
+    </div>
+
+    <!-- Row 3: Quick Budget Pills -->
+    <div class="filter-group-block">
+      <div class="filter-label-strip">
+        <span class="filter-group-title">月均预算上限：</span>
+        <span class="filter-group-hint">长周期按折合月均计算，一次性包按总价计算</span>
+      </div>
+      <div class="pill-group" id="psBudgetGroup">
+        <button type="button" class="pill-btn active" data-budget="all">全部价格</button>
+        <button type="button" class="pill-btn" data-budget="10">¥10 以内</button>
+        <button type="button" class="pill-btn" data-budget="15">¥15 以内</button>
+        <button type="button" class="pill-btn" data-budget="20">¥20 以内</button>
+        <button type="button" class="pill-btn" data-budget="30">¥30 以内</button>
+        <button type="button" class="pill-btn" data-budget="50">¥50 以内</button>
+        <button type="button" class="pill-btn" data-budget="100">¥100 以内</button>
+      </div>
+    </div>
+
+    <!-- Row 4: Quick Traffic Pills -->
+    <div class="filter-group-block">
+      <div class="filter-label-strip">
+        <span class="filter-group-title">最低流量需求：</span>
+        <span class="filter-group-hint">普通浏览 50–100GB，高清影音或多设备建议 200GB 以上</span>
+      </div>
+      <div class="pill-group" id="psTrafficGroup">
+        <button type="button" class="pill-btn active" data-traffic="all">全部流量</button>
+        <button type="button" class="pill-btn" data-traffic="50">50GB 以上</button>
+        <button type="button" class="pill-btn" data-traffic="100">100GB 以上</button>
+        <button type="button" class="pill-btn" data-traffic="200">200GB 以上</button>
+        <button type="button" class="pill-btn" data-traffic="300">300GB 以上</button>
+        <button type="button" class="pill-btn" data-traffic="500">500GB 以上</button>
+        <button type="button" class="pill-btn" data-traffic="700">700GB 以上</button>
+        <button type="button" class="pill-btn" data-traffic="1000">1000GB 以上</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results Summary Toolbar -->
+  <div class="results-toolbar">
+    <div class="results-stat-text">
+      已为您检索到 <strong id="psTotalCount" class="count-highlight">0</strong> 款真实在售套餐
+    </div>
+    <button id="psResetAllBtn" class="reset-all-btn">↺ 重置所有条件</button>
+  </div>
+
+  <!-- Dynamic Results Container -->
+  <div class="plans-results-grid" id="psResultsContainer">
+    <!-- Populated by JavaScript -->
+  </div>
+
+  <!-- Pagination / Load More Button -->
+  <div class="load-more-wrap" id="psLoadMoreWrap" style="display: none;">
+    <button id="psLoadMoreBtn" class="almanac-btn almanac-btn-outline load-more-btn">
+      加载更多匹配套餐 (剩余 <span id="psRemainCount">0</span> 款) ↓
+    </button>
+  </div>
+</section>
+
+<!-- Inject structured plans dataset safely -->
+<script define:vars={{ searchPlans }}>
+  window.__SEARCH_PLANS__ = searchPlans;
+</script>
+
+<script>
+  interface PlanItem {
+    id: string;
+    brandId: string;
+    brandName: string;
+    brandNameEn: string;
+    order: number;
+    orderCode: string;
+    planName: string;
+    cycle: string;
+    totalPrice: number;
+    monthlyAvg: number | null;
+    effectiveMonthly: number;
+    monthlyQuotaRaw: string | null;
+    totalQuotaRaw: string | null;
+    effectiveQuota: number;
+    perGb: number | null;
+    perGbRaw: string;
+    isOneTime: boolean;
+    hasConflict: boolean;
+    couponDisplay: string | null;
+    brandCoupon: { code: string; discount: string } | null;
+    brandUrl: string;
+    affiliateUrl: string;
+  }
+
+  const allPlans: PlanItem[] = (window as any).__SEARCH_PLANS__ || [];
+
+  let currentCycle = 'all';
+  let currentBudget = 'all';
+  let currentTraffic = 'all';
+  let currentSort = 'recommend';
+  let currentKeyword = '';
+  let displayLimit = 12;
+
+  const inKeyword = document.getElementById('psKeyword') as HTMLInputElement | null;
+  const clearBtn = document.getElementById('psClearBtn');
+  const selSort = document.getElementById('psSortSelect') as HTMLSelectElement | null;
+  const cycleGroup = document.getElementById('psCycleGroup');
+  const budgetGroup = document.getElementById('psBudgetGroup');
+  const trafficGroup = document.getElementById('psTrafficGroup');
+  const totalCountEl = document.getElementById('psTotalCount');
+  const resultsContainer = document.getElementById('psResultsContainer');
+  const resetAllBtn = document.getElementById('psResetAllBtn');
+  const loadMoreWrap = document.getElementById('psLoadMoreWrap');
+  const loadMoreBtn = document.getElementById('psLoadMoreBtn');
+  const remainCountEl = document.getElementById('psRemainCount');
+
+  function getRankBadge(order: number, code: string) {
+    if (order === 1) return '🥇 TOP 01';
+    if (order === 2) return '🥈 TOP 02';
+    if (order === 3) return '🥉 TOP 03';
+    if (order <= 12) return `🎖️ TOP ${String(order).padStart(2, '0')}`;
+    return `#${code}`;
+  }
+
+  function filterAndRender() {
+    if (!resultsContainer) return;
+
+    let filtered = allPlans.filter((p) => {
+      // 1. Keyword search (Brand, English alias, Plan name)
+      if (currentKeyword) {
+        const kw = currentKeyword.toLowerCase();
+        const bName = (p.brandName || '').toLowerCase();
+        const bEn = (p.brandNameEn || '').toLowerCase();
+        const pName = (p.planName || '').toLowerCase();
+        if (!bName.includes(kw) && !bEn.includes(kw) && !pName.includes(kw)) {
+          return false;
+        }
+      }
+
+      // 2. Cycle filter
+      if (currentCycle !== 'all') {
+        if (currentCycle === '一次性') {
+          if (!p.isOneTime) return false;
+        } else {
+          if (p.cycle !== currentCycle) return false;
+        }
+      }
+
+      // 3. Budget filter
+      if (currentBudget !== 'all') {
+        const maxB = Number(currentBudget);
+        if (p.effectiveMonthly > maxB) return false;
+      }
+
+      // 4. Traffic filter
+      if (currentTraffic !== 'all') {
+        const minT = Number(currentTraffic);
+        if (p.effectiveQuota < minT) return false;
+      }
+
+      return true;
+    });
+
+    // Sort logic
+    if (currentSort === 'recommend') {
+      filtered.sort((a, b) => {
+        if (a.order !== b.order) return a.order - b.order;
+        return a.effectiveMonthly - b.effectiveMonthly;
+      });
+    } else if (currentSort === 'price-asc') {
+      filtered.sort((a, b) => a.effectiveMonthly - b.effectiveMonthly);
+    } else if (currentSort === 'price-desc') {
+      filtered.sort((a, b) => b.effectiveMonthly - a.effectiveMonthly);
+    } else if (currentSort === 'traffic-desc') {
+      filtered.sort((a, b) => b.effectiveQuota - a.effectiveQuota);
+    } else if (currentSort === 'pergb-asc') {
+      filtered.sort((a, b) => {
+        const costA = a.perGb !== null && a.perGb > 0 ? a.perGb : 999;
+        const costB = b.perGb !== null && b.perGb > 0 ? b.perGb : 999;
+        return costA - costB;
+      });
+    }
+
+    if (totalCountEl) {
+      totalCountEl.textContent = String(filtered.length);
+    }
+
+    if (filtered.length === 0) {
+      resultsContainer.innerHTML = `
+        <div class="no-results-box">
+          <div class="no-results-icon">🔎</div>
+          <h3 class="no-results-title">未找到完全符合当前条件的套餐</h3>
+          <p class="no-results-text">
+            在当前周期“${currentCycle === 'all' ? '全部周期' : currentCycle}”、预算上限 ¥${currentBudget === 'all' ? '不限' : currentBudget}、流量需求 ≥ ${currentTraffic === 'all' ? '不限' : currentTraffic + 'GB'} 条件下暂无匹配结果。
+          </p>
+          <div class="no-results-tips">
+            <strong>选购优化建议：</strong>
+            <ul>
+              <li>尝试放宽月均预算上限（如选择 ¥30 或 ¥50 以内）；</li>
+              <li>将付款周期切换为“全部周期”以查看长期年付折月或不限时总量包；</li>
+              <li>清空关键字输入框以检索全站 34 家品牌。</li>
+            </ul>
+          </div>
+          <button type="button" class="almanac-btn almanac-btn-secondary reset-now-btn" id="psEmptyResetBtn">
+            立即重置所有筛选条件 ↺
+          </button>
+        </div>
+      `;
+      if (loadMoreWrap) loadMoreWrap.style.display = 'none';
+
+      document.getElementById('psEmptyResetBtn')?.addEventListener('click', resetAll);
+      return;
+    }
+
+    const visibleItems = filtered.slice(0, displayLimit);
+    let html = '';
+
+    for (const p of visibleItems) {
+      const isAnnual = p.cycle === '年付';
+      const isQuarter = p.cycle === '季付';
+      const isOneTime = p.isOneTime;
+
+      let priceHtml = '';
+      if (p.cycle === '月付') {
+        priceHtml = `<strong class="card-price-num">¥${p.totalPrice}</strong><span class="card-price-unit">/月</span>`;
+      } else if (isAnnual) {
+        priceHtml = `
+          <strong class="card-price-num">¥${p.totalPrice}</strong><span class="card-price-unit">/年</span>
+          <span class="card-price-sub">折合月均 ¥${p.monthlyAvg ? p.monthlyAvg.toFixed(2) : ''}</span>
+        `;
+      } else if (isQuarter) {
+        priceHtml = `
+          <strong class="card-price-num">¥${p.totalPrice}</strong><span class="card-price-unit">/季</span>
+          <span class="card-price-sub">折合月均 ¥${p.monthlyAvg ? p.monthlyAvg.toFixed(2) : ''}</span>
+        `;
+      } else if (isOneTime) {
+        priceHtml = `
+          <strong class="card-price-num">¥${p.totalPrice}</strong><span class="card-price-unit">一次性</span>
+          <span class="card-price-sub">不限时长 · 按量扣费</span>
+        `;
+      } else {
+        priceHtml = `
+          <strong class="card-price-num">¥${p.totalPrice}</strong><span class="card-price-unit">/${p.cycle}</span>
+          ${p.monthlyAvg ? `<span class="card-price-sub">折合月均 ¥${p.monthlyAvg.toFixed(2)}</span>` : ''}
+        `;
+      }
+
+      const quotaText = p.monthlyQuotaRaw || p.totalQuotaRaw || '以价格表为准';
+      const couponSnippet = p.brandCoupon
+        ? `<span class="plan-coupon-badge" title="优惠券可用">🎟️ 券: ${p.brandCoupon.code} (${p.brandCoupon.discount || '常规'})</span>`
+        : '';
+
+      html += `
+        <div class="searched-plan-card">
+          <div class="card-top-strip">
+            <span class="plan-brand-order">${getRankBadge(p.order, p.orderCode)}</span>
+            <span class="plan-cycle-tag badge badge-soft">${p.cycle}</span>
+          </div>
+
+          <div class="card-names-block">
+            <h3 class="plan-brand-title">
+              <a href="${p.brandUrl}">${p.brandName}</a>
+              <span class="plan-brand-sub">${p.brandNameEn || ''}</span>
+            </h3>
+            <div class="plan-main-name">${p.planName}</div>
+          </div>
+
+          <div class="card-price-block">
+            ${priceHtml}
+          </div>
+
+          <div class="card-specs-row">
+            <div class="spec-cell">
+              <span class="cell-label">可用额度</span>
+              <strong class="cell-val">${quotaText}</strong>
+            </div>
+            <div class="spec-cell">
+              <span class="cell-label">理论单价</span>
+              <strong class="cell-val">${p.perGbRaw || '—'}</strong>
+            </div>
+          </div>
+
+          ${couponSnippet ? `<div class="card-coupon-row">${couponSnippet}</div>` : ''}
+
+          <div class="card-action-btns">
+            <a href="${p.brandUrl}" class="almanac-btn almanac-btn-outline plan-btn-detail">查看品牌档案 →</a>
+            <a href="${p.affiliateUrl}" target="_blank" rel="sponsored nofollow noopener noreferrer" class="almanac-btn almanac-btn-secondary plan-btn-buy">
+              官网选购 ↗
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    resultsContainer.innerHTML = html;
+
+    if (loadMoreWrap && remainCountEl) {
+      if (filtered.length > displayLimit) {
+        loadMoreWrap.style.display = 'flex';
+        remainCountEl.textContent = String(filtered.length - displayLimit);
+      } else {
+        loadMoreWrap.style.display = 'none';
+      }
+    }
+  }
+
+  function resetAll() {
+    currentCycle = 'all';
+    currentBudget = 'all';
+    currentTraffic = 'all';
+    currentSort = 'recommend';
+    currentKeyword = '';
+    displayLimit = 12;
+
+    if (inKeyword) inKeyword.value = '';
+    if (clearBtn) clearBtn.style.display = 'none';
+    if (selSort) selSort.value = 'recommend';
+
+    // Reset pill buttons
+    [cycleGroup, budgetGroup, trafficGroup].forEach((group) => {
+      if (!group) return;
+      group.querySelectorAll('.pill-btn').forEach((btn, idx) => {
+        if (idx === 0) btn.classList.add('active');
+        else btn.classList.remove('active');
+      });
+    });
+
+    filterAndRender();
+  }
+
+  // Event Listeners
+  inKeyword?.addEventListener('input', (e) => {
+    currentKeyword = (e.target as HTMLInputElement).value.trim();
+    if (clearBtn) {
+      clearBtn.style.display = currentKeyword ? 'inline-flex' : 'none';
+    }
+    displayLimit = 12;
+    filterAndRender();
+  });
+
+  clearBtn?.addEventListener('click', () => {
+    if (inKeyword) inKeyword.value = '';
+    currentKeyword = '';
+    clearBtn.style.display = 'none';
+    displayLimit = 12;
+    filterAndRender();
+  });
+
+  selSort?.addEventListener('change', (e) => {
+    currentSort = (e.target as HTMLSelectElement).value;
+    displayLimit = 12;
+    filterAndRender();
+  });
+
+  // Pill click handlers
+  cycleGroup?.addEventListener('click', (e) => {
+    const target = (e.target as HTMLElement).closest('.pill-btn') as HTMLElement | null;
+    if (!target) return;
+    cycleGroup.querySelectorAll('.pill-btn').forEach((b) => b.classList.remove('active'));
+    target.classList.add('active');
+    currentCycle = target.dataset.cycle || 'all';
+    displayLimit = 12;
+    filterAndRender();
+  });
+
+  budgetGroup?.addEventListener('click', (e) => {
+    const target = (e.target as HTMLElement).closest('.pill-btn') as HTMLElement | null;
+    if (!target) return;
+    budgetGroup.querySelectorAll('.pill-btn').forEach((b) => b.classList.remove('active'));
+    target.classList.add('active');
+    currentBudget = target.dataset.budget || 'all';
+    displayLimit = 12;
+    filterAndRender();
+  });
+
+  trafficGroup?.addEventListener('click', (e) => {
+    const target = (e.target as HTMLElement).closest('.pill-btn') as HTMLElement | null;
+    if (!target) return;
+    trafficGroup.querySelectorAll('.pill-btn').forEach((b) => b.classList.remove('active'));
+    target.classList.add('active');
+    currentTraffic = target.dataset.traffic || 'all';
+    displayLimit = 12;
+    filterAndRender();
+  });
+
+  resetAllBtn?.addEventListener('click', resetAll);
+
+  loadMoreBtn?.addEventListener('click', () => {
+    displayLimit += 12;
+    filterAndRender();
+  });
+
+  // Initial render
+  filterAndRender();
+</script>
+
+<style>
+  .price-search-hub {
+    margin-bottom: 3rem;
+    border-top: 4px solid var(--secondary);
+    background: #FFFCF7;
+    padding: 2rem;
+  }
+  .search-hub-header {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .hub-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .search-hub-title {
+    font-size: 1.85rem;
+    color: var(--primary-dark);
+    margin: 0 0 0.5rem;
+    font-family: var(--font-heading);
+    letter-spacing: -0.01em;
+  }
+  .search-hub-desc {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .search-hub-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    background: #FAF6ED;
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+  }
+
+  .control-row-main {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 1.25rem;
+    align-items: center;
+  }
+  .search-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .search-icon {
+    position: absolute;
+    left: 1rem;
+    font-size: 1rem;
+    color: var(--text-muted);
+    pointer-events: none;
+  }
+  .hub-search-input {
+    width: 100%;
+    padding: 0.75rem 2.5rem 0.75rem 2.6rem;
+    font-size: 0.95rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: #FFF;
+    color: var(--text-main);
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.04);
+    transition: all 0.2s ease;
+  }
+  .hub-search-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(36, 55, 75, 0.15);
+  }
+  .clear-btn {
+    position: absolute;
+    right: 0.75rem;
+    background: #E2DDD3;
+    border: none;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+  .clear-btn:hover {
+    background: var(--secondary);
+    color: #FFF;
+  }
+
+  .sort-select-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .control-label {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    font-weight: 600;
+  }
+  .hub-select {
+    width: 100%;
+    padding: 0.7rem 0.75rem;
+    font-size: 0.88rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: #FFF;
+    color: var(--text-main);
+    cursor: pointer;
+  }
+
+  .filter-group-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .filter-label-strip {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .filter-group-title {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+  }
+  .filter-group-hint {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .pill-btn {
+    background: #FFF;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    padding: 0.35rem 0.8rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.84rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .pill-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .pill-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFF;
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(36, 55, 75, 0.2);
+  }
+
+  .results-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 0 1rem;
+  }
+  .results-stat-text {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+  }
+  .count-highlight {
+    color: var(--secondary);
+    font-size: 1.25rem;
+    font-family: var(--font-mono);
+  }
+  .reset-all-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+  .reset-all-btn:hover {
+    color: var(--secondary);
+  }
+
+  .plans-results-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  .searched-plan-card {
+    background: #FFF;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .searched-plan-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--accent);
+  }
+  .card-top-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.65rem;
+  }
+  .plan-brand-order {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--secondary);
+    background: #FDF4F4;
+    padding: 0.15rem 0.5rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid #F2D2D2;
+  }
+  .plan-cycle-tag {
+    font-size: 0.75rem;
+  }
+
+  .card-names-block {
+    margin-bottom: 0.75rem;
+  }
+  .plan-brand-title {
+    font-size: 1.1rem;
+    margin: 0;
+    font-weight: 700;
+  }
+  .plan-brand-title a {
+    color: var(--primary-dark);
+    text-decoration: none;
+  }
+  .plan-brand-title a:hover {
+    color: var(--secondary);
+  }
+  .plan-brand-sub {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    margin-left: 0.35rem;
+  }
+  .plan-main-name {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+    margin-top: 0.2rem;
+  }
+
+  .card-price-block {
+    margin: 0.5rem 0 0.85rem;
+    padding: 0.6rem 0.75rem;
+    background: #F8F5EE;
+    border-radius: var(--radius-sm);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.3rem;
+  }
+  .card-price-num {
+    font-size: 1.55rem;
+    color: var(--secondary);
+    font-family: var(--font-heading);
+    line-height: 1;
+  }
+  .card-price-unit {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+  .card-price-sub {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    margin-left: auto;
+    font-family: var(--font-mono);
+  }
+
+  .card-specs-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--border);
+    margin-bottom: 0.75rem;
+  }
+  .spec-cell {
+    display: flex;
+    flex-direction: column;
+  }
+  .cell-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  .cell-val {
+    font-size: 0.92rem;
+    color: var(--primary-dark);
+    font-family: var(--font-mono);
+  }
+
+  .card-coupon-row {
+    margin-bottom: 0.75rem;
+  }
+  .plan-coupon-badge {
+    display: inline-block;
+    font-size: 0.76rem;
+    background: #FFF8E7;
+    color: #946800;
+    border: 1px solid #FFE299;
+    padding: 0.15rem 0.5rem;
+    border-radius: var(--radius-sm);
+  }
+
+  .card-action-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-top: auto;
+  }
+  .plan-btn-detail {
+    font-size: 0.82rem;
+    padding: 0.45rem 0.6rem;
+    text-align: center;
+  }
+  .plan-btn-buy {
+    font-size: 0.82rem;
+    padding: 0.45rem 0.6rem;
+    text-align: center;
+  }
+
+  .no-results-box {
+    grid-column: 1 / -1;
+    background: #FFF;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-md);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+  .no-results-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.8rem;
+    opacity: 0.7;
+  }
+  .no-results-title {
+    font-size: 1.3rem;
+    color: var(--primary-dark);
+    margin: 0 0 0.5rem;
+  }
+  .no-results-text {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto 1.5rem;
+    line-height: 1.6;
+  }
+  .no-results-tips {
+    background: #F8F5EE;
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.5rem;
+    max-width: 500px;
+    margin: 0 auto 1.5rem;
+    text-align: left;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+  .no-results-tips ul {
+    margin: 0.4rem 0 0;
+    padding-left: 1.25rem;
+    line-height: 1.6;
+  }
+  .reset-now-btn {
+    display: inline-block;
+  }
+
+  .load-more-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+  .load-more-btn {
+    padding: 0.75rem 2rem;
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 1024px) {
+    .plans-results-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .price-search-hub {
+      padding: 1.25rem;
+    }
+    .control-row-main {
+      grid-template-columns: 1fr;
+    }
+    .plans-results-grid {
+      grid-template-columns: 1fr;
+    }
+    .filter-label-strip {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.2rem;
+    }
+  }
+</style>

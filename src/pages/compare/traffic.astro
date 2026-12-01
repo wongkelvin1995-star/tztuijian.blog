@@ -1,0 +1,99 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+import BrandCard from '../../components/BrandCard.astro';
+import brandsData from '../../data/brands.json';
+
+const trafficBrands = brandsData.slice(0, 4);
+
+const toc = [
+  { id: 'monthly-vs-total', title: '月度额度与一次性总量的本质区别' },
+  { id: 'reset-rules', title: '流量重置规则：自然月还是账单月？' },
+  { id: 'multiplier-traps', title: '节点倍率算法陷阱：100G 为什么瞬间耗尽' },
+  { id: 'quota-guide', title: '不同规格流量套餐的真实消耗模型' },
+];
+
+const faqs = [
+  {
+    q: '为什么我的流量还没到月底就被清空了？',
+    a: '很多服务商采用的是“账单周期月重置”，即以你付款购买的那一天作为起算点（例如每月15号重置），而不是每月的1号（自然月）。建议在用户中心查看“下次重置日期”。'
+  }
+];
+
+const breadcrumb = [
+  { name: '套餐比较', url: '/compare/' },
+  { name: '流量对比指南' },
+];
+---
+
+<ArticleLayout
+  title="梯子流量如何比较？每月周期刷新额度与一次性总量的本质差异"
+  description="100GB每月与100GB总量完全不是一个概念！详解两种截然不同的流量扣除模式、重置日期机制及超量限速规则，避免因流量口径误解导致网络中断。"
+  category="流量专题"
+  primaryKeyword="梯子流量对比"
+  toc={toc}
+  faqs={faqs}
+  breadcrumb={breadcrumb}
+>
+  <p>
+    在购买梯子时，“流量”是标价的核心计费基准。然而许多消费者对流量的计算逻辑存在严重误解。同样标注“100GB”，如果是周期包月套餐，意味着每个月都有 100GB，但月底未用完的流量会自动作废清零；如果是一次性流量包，意味着这 100GB 可以用半年甚至一年，直到用完为止。
+  </p>
+
+  <h2 id="monthly-vs-total">一、月度额度与一次性总量的本质区别</h2>
+  <div class="almanac-table-wrap">
+    <table class="almanac-table">
+      <thead>
+        <tr>
+          <th>计费模式</th>
+          <th>流量清零机制</th>
+          <th>适合用户类型</th>
+          <th>使用建议</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>按月周期包</strong></td>
+          <td>到期无论是否用完，立即清零并重置</td>
+          <td>日常高频、视频影音、全职远程</td>
+          <td>按真实需求买够即可，不宜过度贪大</td>
+        </tr>
+        <tr>
+          <td><strong>不限时总量包</strong></td>
+          <td>永不清零，直到实际额度扣尽为止</td>
+          <td>轻度查文献、突发应急、备用防失联</td>
+          <td>购买一份作为第二备用，永不过期</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="reset-rules">二、流量重置规则：自然月还是账单月？</h2>
+  <p>
+    行业内存在两种主流重置方式：
+  </p>
+  <ul>
+    <li><strong>账单月重置（主流）：</strong>以购买日为准。如果你在 11 月 18 日购买，下一次重置时间为 12 月 18 日；</li>
+    <li><strong>自然月重置：</strong>无论何时购买，统一在每月 1 日 00:00 重置。部分服务商在月末购买时会按当月剩余天数折算费用。</li>
+  </ul>
+
+  <h2 id="multiplier-traps">三、节点倍率算法陷阱：100G 为什么瞬间耗尽</h2>
+  <div class="almanac-callout almanac-callout-warning">
+    <p><strong>警惕“倍率”陷阱！</strong></p>
+    <p>许多服务商在节点列表中标注了倍率参数。例如：</p>
+    <ul>
+      <li>普通节点标注 <strong>1.0x</strong>：实际下载 1GB，扣除 1GB 套餐额度；</li>
+      <li>高速专线节点标注 <strong>3.0x</strong> 或 <strong>5.0x</strong>：实际下载 1GB，会从你的套餐中扣除 3GB 或 5GB 额度！</li>
+      <li>在选择高倍率节点看 4K 视频时，标称 100GB 的套餐可能只看了几个小时就彻底告罄。</li>
+    </ul>
+  </div>
+
+  <h2 id="quota-guide">四、不同规格流量套餐的真实消耗模型</h2>
+  <p>
+    以下根据收录库样本，精选提供透明流量规格的代表品牌方案：
+  </p>
+
+  <div class="brands-list-stack">
+    {trafficBrands.map((b) => (
+      <BrandCard brand={b} />
+    ))}
+  </div>
+</ArticleLayout>

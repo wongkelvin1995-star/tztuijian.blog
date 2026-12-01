@@ -1,0 +1,64 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+import BrandCard from '../../components/BrandCard.astro';
+import brandsData from '../../data/brands.json';
+
+const brands3050 = brandsData.slice(4, 8);
+
+const toc = [
+  { id: 'tier-intro', title: '¥30–50/月 梯子定位：重度视频与企业远程协同' },
+  { id: 'specs', title: '大容量配置：500GB+ 流量与多端并发' },
+  { id: 'picks', title: '进阶高容量方案精选' },
+  { id: 'considerations', title: '购买前注意事项' },
+];
+
+const faqs = [
+  {
+    q: '30–50 元的套餐适合普通个人用吗？',
+    a: '如果是普通网页浏览，每月 500GB 流量会有很大浪费。该档位主要适合多设备家庭共享、外服大文件下载者以及需要全天候进行跨国视频协同的远程办公人群。'
+  }
+];
+
+const breadcrumb = [
+  { name: '预算选购', url: '/budget/' },
+  { name: '30–50元预算' },
+];
+---
+
+<ArticleLayout
+  title="30–50元预算梯子选购指南：大流量、高并发与跨国协同方案"
+  description="针对每月30–50元预算的重度用户。解析500GB以上大容量套餐、多设备并发支持与专线连接品质，提供高规格方案横向比对与消费建议。"
+  category="预算分级"
+  primaryKeyword="50元梯子推荐"
+  toc={toc}
+  faqs={faqs}
+  breadcrumb={breadcrumb}
+>
+  <p>
+    进入每月 30 至 50 元的预算区间，产品已经完全脱离了“低价走量”的范畴，进入了面向重度影音爱好者、多设备合租家庭以及跨境自由职业者的“进阶大容量”层级。
+  </p>
+
+  <h2 id="tier-intro">一、¥30–50/月 梯子定位：重度视频与企业远程协同</h2>
+  <p>
+    在这个价位段，服务商通常能提供 500GB 乃至 1000GB（1TB）的超大月度额度，或者配备具备极高晚高峰保障权重的专线节点。
+  </p>
+
+  <h2 id="specs">二、大容量配置：500GB+ 流量与多端并发</h2>
+  <ul>
+    <li><strong>单线限速完全放开：</strong>通常可享受 500Mbps 至 1Gbps 的峰值带宽，拉取大文件与 Docker 镜像流畅迅速；</li>
+    <li><strong>高并发设备数：</strong>支持 5 至 8 台以上设备同时在线，适合工作室或多成员家庭；</li>
+    <li><strong>更纯净的 IP 资源：</strong>大幅降低触发海外云平台验证码的频率。</li>
+  </ul>
+
+  <h2 id="picks">三、进阶高容量方案精选</h2>
+  <div class="brands-list-stack">
+    {brands3050.map((b) => (
+      <BrandCard brand={b} />
+    ))}
+  </div>
+
+  <h2 id="considerations">四、购买前注意事项</h2>
+  <p>
+    购买该档位套餐时，务必核算实际使用的流量占比。如果每月实际使用不足 100GB，建议退回主流的 ¥20 档位，避免造成资金闲置。
+  </p>
+</ArticleLayout>

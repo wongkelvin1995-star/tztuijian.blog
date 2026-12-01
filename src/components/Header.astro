@@ -1,0 +1,61 @@
+---
+interface Props {
+  lastUpdated?: string;
+}
+
+const { lastUpdated = "2026-11-28" } = Astro.props;
+---
+
+<header class="almanac-topbar">
+  <div class="almanac-container topbar-content">
+    <div class="topbar-left">
+      <span class="almanac-edition">BUYER’S ALMANAC 2027</span>
+      <span class="topbar-sep">|</span>
+      <span class="topbar-topic">梯子推荐 · 传统选购年鉴旗舰版</span>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-meta">资料基准：<strong>{lastUpdated} 核验归档</strong></span>
+      <span class="topbar-sep">|</span>
+      <span class="topbar-note">价格口径：公开历史与各端记录 · 未试券实测</span>
+    </div>
+  </div>
+</header>
+
+<style>
+  .almanac-topbar {
+    background: var(--primary-dark);
+    color: #DCD5C8;
+    font-size: 0.82rem;
+    border-bottom: 2px solid var(--accent);
+    padding: 0.4rem 0;
+  }
+  .topbar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .topbar-left, .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .almanac-edition {
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  .topbar-sep {
+    color: #556B82;
+  }
+  .topbar-meta strong {
+    color: #FFFFFF;
+  }
+  @media (max-width: 768px) {
+    .topbar-right {
+      display: none;
+    }
+  }
+</style>

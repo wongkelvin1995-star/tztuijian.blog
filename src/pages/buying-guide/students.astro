@@ -1,0 +1,69 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+import BrandCard from '../../components/BrandCard.astro';
+import brandsData from '../../data/brands.json';
+
+const studentBrands = brandsData.filter(b => b.highlights?.minMonthlyPrice && b.highlights.minMonthlyPrice <= 15).slice(0, 3);
+
+const toc = [
+  { id: 'student-needs', title: '高校学生网络使用场景：学术查重、文献检索与日常' },
+  { id: 'campus-network', title: '校园网 NAT 复杂环境下的客户端穿透策略' },
+  { id: 'student-budget', title: '极低生活费开销下的月费控制模型' },
+  { id: 'student-picks', title: '适合学生党的平价稳妥品牌方案' },
+];
+
+const faqs = [
+  {
+    q: '在宿舍使用校园网 Wi-Fi，代理经常连不上怎么办？',
+    a: '部分高校校园网对外部 UDP 协议或未知端口进行了防火墙限制。可在客户端（如 Clash Verge）中开启 TUN 虚拟网卡模式，或者在节点选择中优先使用基于 TCP 或 TLS 443 伪装端口的节点（如 Trojan 或 Vless）。'
+  }
+];
+
+const breadcrumb = [
+  { name: '使用指南', url: '/buying-guide/' },
+  { name: '学生党梯子选购' },
+];
+---
+
+<ArticleLayout
+  title="学生党梯子选购指南：如何以超低预算满足学术文献查阅与日常需求"
+  description="面对高校校园网复杂的NAT环境及严格的生活费预算，大学生该如何挑选适合查阅IEEE、arXiv文献及日常轻度社交的网络连接方案？提供平价实测与省钱策略。"
+  category="人群指南"
+  primaryKeyword="学生党梯子推荐"
+  toc={toc}
+  faqs={faqs}
+  breadcrumb={breadcrumb}
+>
+  <p>
+    对于在校本科生和研究生而言，查阅海外文献（如 IEEE Xplore、ScienceDirect、arXiv、Google Scholar）、拉取海外代码库以及参与国际线上学术交流，是科研与学业的刚需。然而，学生群体通常没有独立收入，每月生活费预算有限，很难承受动辄数百元的高昂开销。
+  </p>
+
+  <h2 id="student-needs">一、高校学生网络使用场景：学术查重、文献检索与日常</h2>
+  <p>
+    学生的网络消耗具有明显的阶段性特征：平时主要以查阅论文 PDF 和轻度浏览为主，月流量消耗极低（通常在 20G–40GB）；而在毕业设计、学期末论文答辩前夕，可能会有集中检索与大文件下载需求。
+  </p>
+
+  <h2 id="campus-network">二、校园网 NAT 复杂环境下的客户端穿透策略</h2>
+  <p>
+    高校宿舍网络通常处于多层 NAT 转换之后，部分高校对特定加密端口存在流量特征审查。建议：
+  </p>
+  <ul>
+    <li>选用支持标准 443 端口伪装的协议（如 Trojan 或带有 Reality 伪装的 Vless）；</li>
+    <li>在手机端或电脑端使用支持 TUN 模式的客户端，避免浏览器扩展与校园网网页认证冲突；</li>
+    <li>在寝室连接出现异常时，可临时切换手机 5G 热点进行排查，确认是否为校园网网关拦截。</li>
+  </ul>
+
+  <h2 id="student-budget">三、极低生活费开销下的月费控制模型</h2>
+  <div class="almanac-callout">
+    <p><strong>学生党选购推荐方案：</strong></p>
+    <p>1. <strong>首选方案：</strong>月费在 ¥10–15 之间的基础包月套餐，包含 60G–100GB 流量，按月支付，假期回家若不用可随时暂停续费；</p>
+    <p>2. <strong>备选方案：</strong>如果仅偶尔查阅文献，直接购买一个 ¥20 左右、包含 100GB 的不限时一次性流量包，一次充值足可用满一整个学期。</p>
+  </div>
+
+  <h2 id="student-picks">四、适合学生党的平价稳妥品牌方案</h2>
+  <div class="brands-list-stack">
+    {studentBrands.map((b) => (
+      <BrandCard brand={b} />
+    ))}
+  </div>
+</ArticleLayout>

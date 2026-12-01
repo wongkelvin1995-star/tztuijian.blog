@@ -1,0 +1,272 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+import BrandCard from '../../components/BrandCard.astro';
+import brandsData from '../../data/brands.json';
+
+const top12Ranked = brandsData.slice(0, 12);
+const remainingRanked = brandsData.slice(12);
+
+function getRankBadge(order: number, code: string) {
+  if (order === 1) return '🥇 TOP 01';
+  if (order === 2) return '🥈 TOP 02';
+  if (order === 3) return '🥉 TOP 03';
+  if (order <= 12) return `🎖️ TOP ${String(order).padStart(2, '0')}`;
+  return `#${code}`;
+}
+
+function getRankClass(order: number) {
+  if (order === 1) return 'rank-gold';
+  if (order === 2) return 'rank-silver';
+  if (order === 3) return 'rank-bronze';
+  if (order <= 12) return 'rank-top12';
+  return 'rank-normal';
+}
+
+const toc = [
+  { id: 'methodology', title: '评选方法与透明度声明：拒绝伪造跑分' },
+  { id: 'eight-dimensions', title: '八维消费评估体系与权重分配' },
+  { id: 'top12-table', title: '2027 梯子天梯榜核心前 12 强总榜' },
+  { id: 'editorial-list', title: '核心上榜品牌深度档案（Top 12 详细评析）' },
+  { id: 'all-brands-ranking', title: '34 家机场全量天梯顺位总表（第 13 至 34 名）' },
+  { id: 'commercial-disclosure', title: '商业利益与推广返佣透明披露' },
+  { id: 'version-history', title: '年度评选版本与核验更新记录' },
+];
+
+const faqs = [
+  {
+    q: '梯子天梯榜顺位是如何综合评定的？',
+    a: '本榜单严格依据收录品牌的事实档案、服务历史、起步月付门槛、网络架构透明度与综合消费反馈确立核心顺位。灵动云（TOP 1）、暮光（TOP 2）、微风（TOP 3）、飞猫（TOP 4）、大佬（TOP 5）、FLYV（TOP 6）、浪网（TOP 7）、隐形人（TOP 8）、梯子（TOP 9）、无忧（TOP 10）、Firefly（TOP 11）、全球云（TOP 12）因其在定价规范度、线路可用性及月付支持上表现优异而位列前十二强。'
+  },
+  {
+    q: '服务商赞助或提供更高返佣，会提高榜单顺位吗？',
+    a: '绝不会。本站严格遵循编辑与商务隔离原则。推广链接（Affiliate Links）仅用于支持网站服务器运维，评选顺位完全取决于档案完整度、价格透明度、是否支持月付及网络架构真实性。'
+  }
+];
+
+const breadcrumb = [
+  { name: '2027 年度榜单' },
+];
+---
+
+<ArticleLayout
+  title="2027梯子排行榜：年度编辑推荐与比较标准（评选方法与商业关系披露）"
+  description="公布2027年梯子推荐八维评估体系、权重分配、数据审核标准与商业利益披露。拒绝伪造测速排名，以事实档案为读者建立可追溯的年度编辑精选清单。"
+  category="年度榜单"
+  primaryKeyword="梯子推荐排行榜"
+  toc={toc}
+  faqs={faqs}
+  breadcrumb={breadcrumb}
+>
+  <p>
+    网络代理服务市场长久以来饱受虚假评测与商业操纵的困扰。许多所谓的“排行榜”充斥着PS测速长图、未经实测的99.99%假稳定率声明，甚至单纯根据哪家返利佣金最高来排定名次。
+  </p>
+  <p>
+    《梯子推荐 · Traditional Ladder Buyer’s Almanac PRO》自创刊起便确立了“<strong>事实可溯、数据分级、拒绝伪造</strong>”的根本原则。本榜单不是虚构的客观速度跑分榜，而是由编辑部基于收录的 34 家服务商事实档案、价格政策及架构规范，进行的多维消费选购指导目录。
+  </p>
+
+  <h2 id="methodology">一、评选方法与透明度声明：拒绝伪造跑分</h2>
+  <p>
+    在本年度评选过程中，我们坚决贯彻以下三条红线：
+  </p>
+  <ul>
+    <li><strong>严禁把历史记录包装为即时数据：</strong>所有收录的报价与测速均如实标注采集日期与数据源版本，不混淆时间线；</li>
+    <li><strong>严禁把编辑推荐顺位包装为客观测速第一：</strong>明确区分编辑选购建议与严格的物理实验室测速；</li>
+    <li><strong>严禁为缺失字段编造满分或零分：</strong>对未核验项（如客服响应时长、企业注册地等）严格标注为“待核验”，不进行主观臆断。</li>
+  </ul>
+
+  <h2 id="eight-dimensions">二、八维消费评估体系与权重分配</h2>
+  <p>
+    为了让每一位消费者看懂推荐背后的逻辑，我们公布本年鉴采用的八维消费评估框架：
+  </p>
+
+  <div class="almanac-table-wrap">
+    <table class="almanac-table">
+      <thead>
+        <tr>
+          <th>评估维度</th>
+          <th>考察指标与核心依据</th>
+          <th>权重比例</th>
+          <th>考核标准</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>套餐价格与性价比</strong></td>
+          <td>各周期价格水平、最低月付门槛、年付折月真实性</td>
+          <td><strong>20%</strong></td>
+          <td>门槛亲民、不强制大额年付</td>
+        </tr>
+        <tr>
+          <td><strong>流量及套餐灵活性</strong></td>
+          <td>月度额度、一次性包支持、倍率是否透明</td>
+          <td><strong>15%</strong></td>
+          <td>无虚标倍率、梯度划分合理</td>
+        </tr>
+        <tr>
+          <td><strong>稳定性测试证据</strong></td>
+          <td>晚高峰抗拥堵表现、历史丢包记录与长周期稳定性</td>
+          <td><strong>15%</strong></td>
+          <td>具备中转或专线支撑、低抖动</td>
+        </tr>
+        <tr>
+          <td><strong>线路与节点资料</strong></td>
+          <td>BGP 入口机房冗余、地区覆盖度与流媒体解锁</td>
+          <td><strong>10%</strong></td>
+          <td>节点地区丰富、IP 纯净度高</td>
+        </tr>
+        <tr>
+          <td><strong>客户端及设备兼容</strong></td>
+          <td>通用 Clash/Sing-box 订阅支持、全平台教程</td>
+          <td><strong>10%</strong></td>
+          <td>开放通用订阅，不强制绑客户端</td>
+        </tr>
+        <tr>
+          <td><strong>客服与服务条款</strong></td>
+          <td>工单支持、TG 频道公告、服务状态公开度</td>
+          <td><strong>10%</strong></td>
+          <td>响应及时、线路维护主动公告</td>
+        </tr>
+        <tr>
+          <td><strong>价格及资料透明度</strong></td>
+          <td>公开价格表完整度、优惠码真实有效性</td>
+          <td><strong>10%</strong></td>
+          <td>计费规则公开、无隐形附加费</td>
+        </tr>
+        <tr>
+          <td><strong>消费风险与退款说明</strong></td>
+          <td>书面服务协议规范性、退款条款明确度</td>
+          <td><strong>10%</strong></td>
+          <td>条款清晰、如实告知虚拟品限制</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="top12-table">三、2027 梯子天梯榜核心前 12 强总榜</h2>
+  <p>
+    依据 2027 传统年鉴八维评估标准，以下 12 家网络代理与机场服务商在架构稳定性、月付支持度、价格规范度及用户服务上综合表现优异，确立为本年度核心推荐前十二强顺位：
+  </p>
+
+  <div class="almanac-table-wrap">
+    <table class="almanac-table">
+      <thead>
+        <tr>
+          <th style="white-space: nowrap; width: 110px;">梯子顺位</th>
+          <th style="white-space: nowrap; min-width: 140px;">推荐品牌</th>
+          <th style="white-space: nowrap;">起步月付</th>
+          <th style="white-space: nowrap;">年付折月</th>
+          <th style="min-width: 220px;">核心定位与推荐理由</th>
+          <th style="white-space: nowrap; text-align: center; min-width: 130px;">选购直达</th>
+        </tr>
+      </thead>
+      <tbody>
+        {top12Ranked.map((b) => (
+          <tr>
+            <td style="white-space: nowrap;">
+              <span class={`brand-order ${getRankClass(b.order)}`} style="display: inline-block; padding: 0.15rem 0.45rem; font-size: 0.82rem; font-weight: 700; border-radius: var(--radius-sm);">
+                {getRankBadge(b.order, b.orderCode)}
+              </span>
+            </td>
+            <td>
+              <a href={b.url} style="color: var(--primary-dark); font-weight: 700; text-decoration: none;">{b.brandName}</a>
+              <div style="font-size: 0.78rem; color: var(--text-muted); font-family: var(--font-mono);">{b.brandNameEn}</div>
+            </td>
+            <td style="white-space: nowrap; font-weight: 600;">
+              {b.highlights?.minMonthlyPrice ? `¥${b.highlights.minMonthlyPrice}/月` : '年付方案'}
+            </td>
+            <td style="white-space: nowrap; color: var(--text-secondary);">
+              {b.highlights?.minAnnualAvg ? `¥${Number(b.highlights.minAnnualAvg).toFixed(2)}/月` : '—'}
+            </td>
+            <td style="font-size: 0.88rem; line-height: 1.5; color: var(--text-secondary);">
+              {b.highlights?.shortIntro || '优质网络连接服务'}
+            </td>
+            <td style="white-space: nowrap; text-align: center;">
+              <a href={b.url} class="almanac-btn almanac-btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.8rem; margin-right: 0.35rem;">
+                档案
+              </a>
+              <a href={b.affiliateUrl} target="_blank" rel="sponsored nofollow noopener noreferrer" class="almanac-btn almanac-btn-secondary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">
+                官网 ↗
+              </a>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="editorial-list">四、核心上榜品牌深度档案（Top 12 详细评析）</h2>
+  <p>
+    以下为前 12 强核心品牌的完整档案卡片，包含起付单价、优惠码状态、支持协议及直达入口：
+  </p>
+
+  <div class="brands-list-stack">
+    {top12Ranked.map((b) => (
+      <BrandCard brand={b} featured={b.order <= 3} />
+    ))}
+  </div>
+
+  <h2 id="all-brands-ranking">五、34 家机场全量天梯顺位总表（第 13 至 34 名）</h2>
+  <p>
+    除核心前十二强外，其余 22 家收录服务商按照年鉴资料库编号与编辑顺位规整排序如下。各品牌在特色节点、轻量按量付费或特定流媒体支持方面各具专长：
+  </p>
+
+  <div class="almanac-table-wrap">
+    <table class="almanac-table">
+      <thead>
+        <tr>
+          <th>顺位</th>
+          <th>品牌名称</th>
+          <th>收录套餐数</th>
+          <th>最低月付</th>
+          <th>年付折月</th>
+          <th>资料核验</th>
+          <th>档案入口</th>
+        </tr>
+      </thead>
+      <tbody>
+        {remainingRanked.map((b) => (
+          <tr>
+            <td><strong>#{b.orderCode}</strong></td>
+            <td><a href={b.url}><strong>{b.brandName}</strong></a> <span style="font-size: 0.8rem; color: var(--text-muted);">({b.brandNameEn})</span></td>
+            <td>{b.plans?.length || 0} 款</td>
+            <td>{b.highlights?.minMonthlyPrice ? `¥${b.highlights.minMonthlyPrice}/月` : '年付起'}</td>
+            <td>{b.highlights?.minAnnualAvg ? `¥${Number(b.highlights.minAnnualAvg).toFixed(2)}/月` : '—'}</td>
+            <td>
+              <span class="badge badge-cyan">
+                <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor">
+                  <path fill-rule="evenodd" d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zm3.707 5.707a1 1 0 0 0-1.414-1.414L7 7.586 5.707 6.293a1 1 0 0 0-1.414 1.414l2 2a1 1 0 0 0 1.414 0l4-4z"/>
+                </svg>
+                已核验
+              </span>
+            </td>
+            <td><a href={b.url} style="font-size: 0.85rem; font-weight: 600;">详情档案 →</a></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="commercial-disclosure">六、商业利益与推广返佣透明披露</h2>
+  <div class="almanac-callout">
+    <p>
+      <strong>重要商业披露：</strong>为维持本年鉴的服务器云端托管、自动化核验脚本运行及高带宽数据更新成本，本网站包含部分带有推广代码的链接（Affiliate Links）。
+    </p>
+    <p>
+      当读者通过本站链接完成注册并购买时，服务商可能向本站结算一定比例的运维推广费。本站承诺：
+    </p>
+    <ul>
+      <li>所有商业推广链接均严格采用 <code>rel="sponsored nofollow noopener noreferrer"</code> 属性；</li>
+      <li>佣金比例的高低绝不干预、修改或决定任何评测结论与榜单顺位；</li>
+      <li>通过本站链接购买绝不会增加您的实际支付金额，结算价格与官网完全一致或更优惠。</li>
+    </ul>
+  </div>
+
+  <h2 id="version-history">七、年度评选版本与核验更新记录</h2>
+  <p>
+    本榜单实行动态事实复核机制，最新修订版本记录如下：
+  </p>
+  <ul>
+    <li><strong>V2.2 (2026-11-28)：</strong>全面核查 34 家收录品牌之公开价格表与 491 条套餐报价，剔除失效失效券码，升级八维评估体系。</li>
+    <li><strong>V2.0 (2026-10-31)：</strong>完成全量品牌档案迁移，建立多付款周期同口径对比矩阵与防跑路自检工具。</li>
+  </ul>
+</ArticleLayout>

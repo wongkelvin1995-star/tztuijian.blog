@@ -1,0 +1,185 @@
+---
+const currentYear = 2027;
+---
+
+<footer class="almanac-footer">
+  <div class="almanac-container footer-content">
+    <div class="footer-grid">
+      <div class="footer-col brand-col">
+        <h3 class="footer-heading">梯子推荐 · 2027 年鉴</h3>
+        <p class="footer-desc">
+          Traditional Ladder Buyer’s Almanac PRO 传统梯子选购年鉴旗舰，专注于为消费者提供透明、详实、客观的网络连接与代理订阅服务资料、套餐比价、真实优惠核验与消费决策参考。
+        </p>
+        <div class="clarification-badge">
+          <strong>重要定义声明：</strong>本网站所称“梯子”特指网络连接加速服务、代理工具及相关网络协议解决方案，并非指代实体工程梯具。
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-subheading">选购核心栏目</h4>
+        <ul class="footer-links">
+          <li><a href="/recommend/">梯子推荐中心</a></li>
+          <li><a href="/ranking/">2027 年度榜单</a></li>
+          <li><a href="/budget/">预算选购中心</a></li>
+          <li><a href="/compare/">套餐价格比较</a></li>
+          <li><a href="/brands/">34 家品牌档案</a></li>
+          <li><a href="/deals/">优惠活动专区</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-subheading">消费决策工具</h4>
+        <ul class="footer-links">
+          <li><a href="/tools/budget-matcher/">预算匹配工具</a></li>
+          <li><a href="/tools/need-matcher/">梯子需求匹配</a></li>
+          <li><a href="/tools/plan-calculator/">套餐价格计算器</a></li>
+          <li><a href="/tools/annual-calculator/">年付折月计算器</a></li>
+          <li><a href="/tools/traffic-calculator/">流量需求估算器</a></li>
+          <li><a href="/tools/brand-comparison/">品牌横向比对</a></li>
+          <li><a href="/tools/favorites/">我的品牌收藏夹</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-subheading">编辑原则与声明</h4>
+        <ul class="footer-links">
+          <li><a href="/buying-guide/avoid-pitfalls/">购买避坑指南</a></li>
+          <li><a href="/buying-guide/refunds/">退款与售后条款</a></li>
+          <li><a href="/buying-guide/vpn-vs-airport/">商业VPN与机场区别</a></li>
+          <li><a href="/buying-guide/device-selection/">多设备与客户端</a></li>
+        </ul>
+        <div class="sponsored-notice">
+          <strong>商业披露：</strong>本站包含部分推广链接（Affiliate Links）。当读者通过链接注册或购买时，本站可能获得运维佣金。佣金从不影响编辑评测事实与价格核查原则。
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-left">
+        <p>© {currentYear} 梯子推荐 (tztuijian.blog) · Traditional Ladder Buyer’s Almanac PRO · 版权所有</p>
+        <p class="footer-subtext">本站严格遵守信息中立与事实查证标准，不保证第三方服务商之即时履约、政策变动或商业存续。</p>
+      </div>
+      <div class="footer-bottom-right">
+        <span>简体中文</span>
+        <span class="sep">·</span>
+        <span>Bing 友好架构</span>
+        <span class="sep">·</span>
+        <a href="/sitemap.xml">XML 地图</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .almanac-footer {
+    background: var(--primary-dark);
+    color: #C8D1DC;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-top: auto;
+    border-top: 4px solid var(--accent);
+    padding: 3rem 0 1.5rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr 1fr 1.4fr;
+    gap: 2.5rem;
+    margin-bottom: 2.5rem;
+  }
+  .footer-heading {
+    color: #FFFFFF;
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+    font-family: var(--font-heading);
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .footer-subheading {
+    color: var(--accent);
+    font-size: 1.05rem;
+    margin-bottom: 0.8rem;
+    font-family: var(--font-heading);
+  }
+  .footer-desc {
+    color: #A6B4C4;
+    font-size: 0.88rem;
+    margin-bottom: 1rem;
+  }
+  .clarification-badge {
+    background: rgba(170, 144, 96, 0.15);
+    border: 1px solid var(--accent);
+    color: #E6DCB8;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.82rem;
+    border-radius: var(--radius-sm);
+    line-height: 1.5;
+  }
+  .footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .footer-links li {
+    margin-bottom: 0.45rem;
+  }
+  .footer-links a {
+    color: #C8D1DC;
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+  .footer-links a:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+  }
+  .sponsored-notice {
+    margin-top: 0.8rem;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 0.6rem 0.8rem;
+    font-size: 0.8rem;
+    border-radius: var(--radius-sm);
+    color: #A6B4C4;
+  }
+  .footer-bottom {
+    border-top: 1px solid #2B3F54;
+    padding-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.82rem;
+    color: #8C9CAE;
+  }
+  .footer-subtext {
+    margin-top: 0.3rem;
+    color: #708092;
+    margin-bottom: 0;
+  }
+  .footer-bottom-right a {
+    color: #A6B4C4;
+    text-decoration: none;
+  }
+  .footer-bottom-right a:hover {
+    color: #FFFFFF;
+  }
+  .sep {
+    margin: 0 0.4rem;
+    color: #556B82;
+  }
+  @media (max-width: 960px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+  }
+  @media (max-width: 600px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    .footer-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

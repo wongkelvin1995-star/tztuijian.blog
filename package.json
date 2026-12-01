@@ -1,0 +1,30 @@
+{
+  "name": "tztuijian-blog",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "梯子推荐 2027 · Traditional Ladder Buyer's Almanac PRO 传统梯子选购年鉴旗舰",
+  "scripts": {
+    "parse:data": "node scripts/parse-airports.mjs",
+    "dev": "astro dev",
+    "build": "node scripts/parse-airports.mjs && astro build && node scripts/generate-seo-files.mjs",
+    "preview": "astro preview",
+    "audit:fonts": "node scripts/audit-fonts.mjs",
+    "audit:seo": "node scripts/audit-seo.mjs",
+    "audit:links": "node scripts/audit-links.mjs",
+    "audit:content": "node scripts/audit-content.mjs",
+    "audit:all": "node scripts/audit-content.mjs && node scripts/audit-seo.mjs && node scripts/audit-links.mjs && node scripts/audit-fonts.mjs",
+    "indexnow:submit": "node scripts/indexnow-submit.mjs"
+  },
+  "dependencies": {
+    "@fontsource/noto-sans-sc": "^5.2.5",
+    "@fontsource/noto-serif-sc": "^5.2.5",
+    "astro": "^5.7.10"
+  },
+  "devDependencies": {
+    "fontkit": "^2.0.4",
+    "linkedom": "^0.18.9",
+    "playwright": "^1.51.1",
+    "typescript": "^5.8.3"
+  }
+}

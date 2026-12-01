@@ -1,0 +1,143 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import articlesData from '../../data/articles.json';
+
+const guideArticles = articlesData.filter(a => a.url.startsWith('/buying-guide/'));
+
+const breadcrumb = [{ name: '消费选购指南' }];
+
+const pageTitle = "2027 梯子消费选购指南大全｜场景、设备、VPN对比与避坑";
+const pageDesc = "梯子消费选购指南专题库：涵盖学生党选购、多设备并发、大流量视频、长期运营风险、商业VPN与机场协议区别、Clash兼容性及消费者避坑防跑路手册。";
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDesc}
+  breadcrumb={breadcrumb}
+>
+  <div class="almanac-container">
+    <Breadcrumb items={breadcrumb} />
+
+    <div class="guide-index-header almanac-card">
+      <span class="badge badge-secondary">BUYER’S KNOWLEDGE BASE</span>
+      <h1 class="page-title">2027 梯子消费选购指南大全</h1>
+      <p class="page-desc">
+        深入解决消费者面临的实际网络使用痛点。从底层协议原理、不同设备客户端生态，到真实消费维权与避坑技巧，提供全面、中立、不夸大宣传的知识指南。
+      </p>
+    </div>
+
+    <div class="almanac-grid" style="margin-top: 2rem;">
+      <div class="guide-articles-col">
+        <div class="guides-stack">
+          {guideArticles.map((art) => (
+            <article class="guide-card almanac-card">
+              <div class="guide-meta">
+                <span class="guide-cat">{art.category}</span>
+                <span class="sep">·</span>
+                <span class="guide-date">{art.updatedAt}</span>
+                <span class="sep">·</span>
+                <span class="guide-words">{art.wordCount} 字</span>
+              </div>
+              <h2 class="guide-h2">
+                <a href={art.url}>{art.title}</a>
+              </h2>
+              <p class="guide-summary">{art.summary}</p>
+              <div class="guide-footer">
+                <span class="guide-keyword">主关键词：{art.primaryKeyword}</span>
+                <a href={art.url} class="almanac-btn almanac-btn-outline guide-btn">阅读全文 →</a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <div class="almanac-sidebar-col">
+        <Sidebar />
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .guide-index-header {
+    background: var(--surface);
+    border-top: 4px solid var(--secondary);
+    padding: 2rem;
+  }
+  .page-title {
+    font-size: 2.2rem;
+    color: var(--primary-dark);
+    margin: 0.5rem 0 0.8rem;
+  }
+  .page-desc {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin: 0;
+    max-width: 900px;
+  }
+  .guide-articles-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .guides-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .guide-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .guide-meta {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .guide-cat {
+    color: var(--secondary);
+    font-weight: 700;
+  }
+  .guide-h2 {
+    font-size: 1.35rem;
+    margin: 0;
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .guide-h2 a {
+    color: var(--primary-dark);
+    text-decoration: none;
+  }
+  .guide-h2 a:hover {
+    color: var(--secondary);
+    text-decoration: underline;
+  }
+  .guide-summary {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin: 0;
+  }
+  .guide-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px dashed var(--border);
+    font-size: 0.85rem;
+  }
+  .guide-keyword {
+    color: var(--text-muted);
+  }
+  .guide-btn {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+  }
+</style>

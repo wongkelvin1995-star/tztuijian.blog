@@ -1,0 +1,232 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Sidebar from '../../components/Sidebar.astro';
+
+const breadcrumb = [
+  { name: '选购工具', url: '/tools/' },
+  { name: '功能 08：优惠码计算器' },
+];
+
+const pageTitle = "优惠码计算器｜百分比折扣与固定满减即时核算";
+const pageDesc = "输入套餐原价与优惠券类型（百分比折扣或固定金额立减），即时计算折后应付实付金额与节省比例，并提示系统结算差异。";
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDesc}
+  breadcrumb={breadcrumb}
+>
+  <div class="almanac-container">
+    <Breadcrumb items={breadcrumb} />
+
+    <div class="almanac-grid">
+      <div class="tool-content-col">
+        <div class="tool-header-card almanac-card">
+          <span class="badge badge-primary">TOOL #08</span>
+          <h1 class="tool-h1">优惠码与折扣计算器</h1>
+          <p class="tool-intro">
+            购买梯子时，各种“8折大促”、“立减 20 元”层出不穷。本计算器支持百分比折扣与固定金额立减两种模式，帮你提前算清每一分钱的优惠力度。
+          </p>
+        </div>
+
+        <div class="almanac-card tool-box-card">
+          <div class="discount-type-tabs">
+            <button class="d-tab active" data-type="percent">百分比折扣 (如 8折 / 85折)</button>
+            <button class="d-tab" data-type="fixed">固定金额立减 (如 满100减20)</button>
+          </div>
+
+          <div class="calc-form-wrap">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="dcOrigPrice">套餐账面原价 (元)：</label>
+                <input type="number" id="dcOrigPrice" value="200" min="0" class="tool-input" />
+              </div>
+              <div class="form-group" id="grpPercent">
+                <label for="dcPercent">折扣系数 (如 8折填 0.8，75折填 0.75)：</label>
+                <input type="number" id="dcPercent" value="0.8" step="0.05" min="0.1" max="1" class="tool-input" />
+              </div>
+              <div class="form-group" id="grpFixed" style="display: none;">
+                <label for="dcFixed">立减金额 (元)：</label>
+                <input type="number" id="dcFixed" value="30" min="0" class="tool-input" />
+              </div>
+            </div>
+
+            <div class="calc-summary-panel">
+              <div class="sum-box">
+                <span class="s-lbl">折后实际应付</span>
+                <strong class="s-val s-price" id="dcOutFinal">¥160.00</strong>
+              </div>
+              <div class="sum-box">
+                <span class="s-lbl">总计节省金额</span>
+                <strong class="s-val s-saved" id="dcOutSaved">¥40.00</strong>
+              </div>
+              <div class="sum-box">
+                <span class="s-lbl">综合优惠力度</span>
+                <strong class="s-val" id="dcOutRate">8.0 折 (省 20%)</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="almanac-callout">
+          <h4>⚠️ 实际结算可能存在的出入提示</h4>
+          <p>
+            1. <strong>汇率转换差异：</strong>部分境外服务商以美元（USD）标价但在收银台调用人民币通道，受当期银行实时汇率波动影响，结算金额可能存在微小浮动；<br />
+            2. <strong>支付手续费：</strong>个别第三方聚合支付网关会加收 1%–3% 的通道服务费；<br />
+            3. 一定要以官网订单提交最后一步点击“确认支付”前显示的真实数字为准。
+          </p>
+        </div>
+      </div>
+
+      <div class="almanac-sidebar-col">
+        <Sidebar />
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  let mode = 'percent';
+  const tabs = document.querySelectorAll('.d-tab');
+  const inPrice = document.getElementById('dcOrigPrice') as HTMLInputElement | null;
+  const inPercent = document.getElementById('dcPercent') as HTMLInputElement | null;
+  const inFixed = document.getElementById('dcFixed') as HTMLInputElement | null;
+  const grpPercent = document.getElementById('grpPercent');
+  const grpFixed = document.getElementById('grpFixed');
+
+  const outFinal = document.getElementById('dcOutFinal');
+  const outSaved = document.getElementById('dcOutSaved');
+  const outRate = document.getElementById('dcOutRate');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      mode = tab.getAttribute('data-type') || 'percent';
+      if (mode === 'percent') {
+        if (grpPercent) grpPercent.style.display = 'flex';
+        if (grpFixed) grpFixed.style.display = 'none';
+      } else {
+        if (grpPercent) grpPercent.style.display = 'none';
+        if (grpFixed) grpFixed.style.display = 'flex';
+      }
+      runDiscountCalc();
+    });
+  });
+
+  function runDiscountCalc() {
+    const orig = Math.max(0, Number(inPrice?.value) || 0);
+    let finalP = orig;
+    let savedP = 0;
+    let rateText = '';
+
+    if (mode === 'percent') {
+      const p = Math.min(1, Math.max(0.01, Number(inPercent?.value) || 1));
+      finalP = orig * p;
+      savedP = orig - finalP;
+      const pct = (p * 10).toFixed(1);
+      const savedPct = ((1 - p) * 100).toFixed(0);
+      rateText = `${pct} 折 (省 ${savedPct}%)`;
+    } else {
+      const fix = Math.max(0, Number(inFixed?.value) || 0);
+      savedP = Math.min(orig, fix);
+      finalP = Math.max(0, orig - fix);
+      const pct = orig > 0 ? (finalP / orig * 10).toFixed(1) : '10';
+      const savedPct = orig > 0 ? ((savedP / orig) * 100).toFixed(0) : '0';
+      rateText = `相当于 ${pct} 折 (省 ${savedPct}%)`;
+    }
+
+    if (outFinal) outFinal.textContent = `¥${finalP.toFixed(2)}`;
+    if (outSaved) outSaved.textContent = `¥${savedP.toFixed(2)}`;
+    if (outRate) outRate.textContent = rateText;
+  }
+
+  [inPrice, inPercent, inFixed].forEach((el) => {
+    el?.addEventListener('input', runDiscountCalc);
+  });
+  runDiscountCalc();
+</script>
+
+<style>
+  .tool-content-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .tool-header-card {
+    border-top: 4px solid var(--primary);
+  }
+  .tool-h1 {
+    font-size: 2.1rem;
+    color: var(--primary-dark);
+    margin: 0.5rem 0 0.8rem;
+  }
+  .tool-intro {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin: 0;
+  }
+  .discount-type-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .d-tab {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    padding: 0.55rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    cursor: pointer;
+    color: var(--text-main);
+  }
+  .d-tab.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  .calc-summary-panel {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    text-align: center;
+  }
+  .sum-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .s-lbl {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+  .s-val {
+    font-size: 1.35rem;
+    color: var(--primary-dark);
+    font-family: var(--font-heading);
+  }
+  .s-price {
+    color: var(--secondary);
+  }
+  .s-saved {
+    color: var(--success);
+  }
+  @media (max-width: 600px) {
+    .form-grid, .calc-summary-panel {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

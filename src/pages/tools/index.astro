@@ -1,0 +1,219 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Sidebar from '../../components/Sidebar.astro';
+
+const breadcrumb = [{ name: '选购工具中心' }];
+
+const toolsList = [
+  {
+    id: 'budget-matcher',
+    num: '01',
+    title: '预算匹配工具',
+    url: '/tools/budget-matcher/',
+    desc: '输入月度预算、期望周期、最低流量，即时从 491 条真实套餐数据库中精准筛选符合条件的品牌方案。',
+    badge: '智能筛选'
+  },
+  {
+    id: 'need-matcher',
+    num: '02',
+    title: '梯子需求匹配器',
+    url: '/tools/need-matcher/',
+    desc: '根据具体使用场景（学术科研、影音追剧、远程办公、轻度备用）匹配具备相关线路与客户端支撑的方案。',
+    badge: '场景匹配'
+  },
+  {
+    id: 'plan-calculator',
+    num: '03',
+    title: '套餐价格计算器',
+    url: '/tools/plan-calculator/',
+    desc: '输入套餐整期价格与周期月数，精准计算月均费用、整期支出与预计年度总开销。',
+    badge: '价格核算'
+  },
+  {
+    id: 'annual-calculator',
+    num: '04',
+    title: '年付折月计算器',
+    url: '/tools/annual-calculator/',
+    desc: '将年付总价一键拆解为真实月均，同时揭示实际掏出的年付金额与潜在资金沉淀风险。',
+    badge: '周期换算'
+  },
+  {
+    id: 'traffic-calculator',
+    num: '05',
+    title: '个人流量需求估算器',
+    url: '/tools/traffic-calculator/',
+    desc: '滑动选择网页、视频与办公的每日使用时长，科学测算你的月度流量消耗范围。',
+    badge: '流量测算'
+  },
+  {
+    id: 'cost-per-gb',
+    num: '06',
+    title: '每 GB 成本比较工具',
+    url: '/tools/cost-per-gb/',
+    desc: '支持包月套餐、全年总流量与一次性包三种不同口径，计算每 1GB 数据的真实获取成本。',
+    badge: '深度单价'
+  },
+  {
+    id: 'brand-comparison',
+    num: '07',
+    title: '品牌横向比较系统',
+    url: '/tools/brand-comparison/',
+    desc: '支持同时挑选 2–4 家品牌并排比对：价格、流量、支持协议、线路中转类型、优惠码与档案完整度。',
+    badge: '多端对比'
+  },
+  {
+    id: 'discount-calculator',
+    num: '08',
+    title: '优惠码与折扣计算器',
+    url: '/tools/discount-calculator/',
+    desc: '输入原价与百分比折扣（或固定立减），计算折后实付金额，并说明实际结算可能存在的出入。',
+    badge: '折后实算'
+  },
+  {
+    id: 'buying-checklist',
+    num: '09',
+    title: '消费者购买前核对清单',
+    url: '/tools/buying-checklist/',
+    desc: '可交互勾选的十项付款前关键指标自检表，支持本地保存检查状态，避免冲动消费。',
+    badge: '安全防线'
+  },
+  {
+    id: 'favorites',
+    num: '10',
+    title: '我的品牌收藏夹',
+    url: '/tools/favorites/',
+    desc: '基于本地浏览器存储技术，无需登录即可收藏你心仪的品牌档案，随时调取对比。',
+    badge: '本地存储'
+  }
+];
+
+const pageTitle = "梯子智能选购工具箱｜预算匹配、价格计算与套餐对比";
+const pageDesc = "2027年梯子智能选购工具箱：提供预算匹配、需求筛选、套餐价格折月计算、流量估算、每GB单价对比、品牌横向比对、购买自检清单与本地品牌收藏夹。";
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDesc}
+  breadcrumb={breadcrumb}
+>
+  <div class="almanac-container">
+    <Breadcrumb items={breadcrumb} />
+
+    <div class="tools-index-header almanac-card">
+      <span class="badge badge-accent">CONSUMER TOOLKIT</span>
+      <h1 class="page-title">梯子智能选购工具箱｜预算匹配、价格计算与套餐对比</h1>
+      <p class="page-desc">
+        拒绝繁琐的人工比对！本工具箱提供 10 项全部真正可用的本地计算与数据匹配功能。全部运算在本地安全执行，不收集任何用户隐私数据，帮助你快速找到符合预算与需求的梯子套餐。
+      </p>
+    </div>
+
+    <div class="almanac-grid" style="margin-top: 2rem;">
+      <div class="tools-list-col">
+        <div class="tools-grid-cards">
+          {toolsList.map((t) => (
+            <div class="tool-card almanac-card">
+              <div class="tool-card-top">
+                <span class="tool-num">TOOL #{t.num}</span>
+                <span class="badge badge-soft">{t.badge}</span>
+              </div>
+              <h2 class="tool-title">
+                <a href={t.url}>{t.title}</a>
+              </h2>
+              <p class="tool-desc">{t.desc}</p>
+              <div class="tool-card-footer">
+                <a href={t.url} class="almanac-btn almanac-btn-primary tool-btn">立即使用功能 →</a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="almanac-sidebar-col">
+        <Sidebar />
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .tools-index-header {
+    background: var(--surface);
+    border-top: 4px solid var(--accent);
+    padding: 2rem;
+  }
+  .page-title {
+    font-size: 2.2rem;
+    color: var(--primary-dark);
+    margin: 0.5rem 0 0.8rem;
+  }
+  .page-desc {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin: 0;
+    max-width: 900px;
+  }
+  .tools-grid-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .tool-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .tool-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  .tool-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .tool-num {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .tool-title {
+    font-size: 1.3rem;
+    margin: 0;
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .tool-title a {
+    color: var(--primary-dark);
+    text-decoration: none;
+  }
+  .tool-title a:hover {
+    color: var(--secondary);
+    text-decoration: underline;
+  }
+  .tool-desc {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin: 0;
+    flex: 1;
+  }
+  .tool-card-footer {
+    margin-top: 0.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--border);
+  }
+  .tool-btn {
+    width: 100%;
+    font-size: 0.88rem;
+    padding: 0.5rem;
+  }
+  @media (max-width: 680px) {
+    .tools-grid-cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

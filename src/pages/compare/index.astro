@@ -1,0 +1,180 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+import plansData from '../../data/plans.json';
+import brandsData from '../../data/brands.json';
+
+const monthlySample = plansData.filter(p => p.cycle === '月付' && p.totalPrice && !p.hasConflict).slice(0, 10);
+const annualSample = plansData.filter(p => p.cycle === '年付' && p.totalPrice && !p.hasConflict).slice(0, 10);
+const oneTimeSample = plansData.filter(p => p.isOneTime && p.totalPrice).slice(0, 8);
+
+const toc = [
+  { id: 'cycle-types', title: '付款周期解密：月付、季付、半年付、年付与一次性包' },
+  { id: 'table-monthly', title: '主流月付套餐同口径比价表' },
+  { id: 'table-annual', title: '主流年付套餐整期费用与折月对比表' },
+  { id: 'table-onetime', title: '一次性不限时按量流量包横向对比表' },
+  { id: 'compare-method', title: '消费者比价三大核心计算法则' },
+];
+
+const faqs = [
+  {
+    q: '为什么不同服务商同一周期的套餐价格差异这么大？',
+    a: '价格差异本质上是底层网络硬件与服务模式的体现。公网直连节点成本极低，月付可能仅需 5–10 元；而多线 BGP 中转和 IPLC 专线需要向运营商支付高昂的物理带宽专线租金，因此月付通常在 20–50 元以上。'
+  },
+  {
+    q: '一次性流量包和月付套餐哪个每 GB 单价更划算？',
+    a: '从纯数学计算来看，包月套餐按满额计算时每 GB 往往更低（¥0.10–0.15/GB），但如果当月没用完，未用流量清零会导致实际每 GB 成本升高；一次性流量包单价略高（¥0.20–0.30/GB），但永久有效，对低频用户反而更省钱。'
+  }
+];
+
+const breadcrumb = [
+  { name: '套餐价格比较中心' },
+];
+---
+
+<ArticleLayout
+  title="梯子套餐价格对比：如何看懂周期费率、重置规则与折月计算"
+  description="面对月付、季付、半年付、年付及一次性包，消费者常常容易被表面的折月价格误导。系统教你如何统一计费口径，精准比对34家服务商的真实价格与流量规格。"
+  category="价格比较"
+  primaryKeyword="梯子套餐对比"
+  toc={toc}
+  faqs={faqs}
+  breadcrumb={breadcrumb}
+>
+  <p>
+    阅读代理服务商的报价单，是一门需要技巧的消费功课。不同服务商使用的计费单位千差万别：有的标按月清零，有的标按年刷新；有的以人民币结算，有的以美元或虚拟货币计价；更有甚者通过复杂的折月公式制造“超低价”视觉冲击。
+  </p>
+  <p>
+    为了帮助大家看透报价表，本栏目将收录的 491 条套餐报价按<strong>同口径付款周期</strong>进行严格横向比对。
+  </p>
+
+  <h2 id="cycle-types">一、付款周期解密：月付、季付、半年付、年付与一次性包</h2>
+  <div class="almanac-table-wrap">
+    <table class="almanac-table">
+      <thead>
+        <tr>
+          <th>计费周期</th>
+          <th>主要优势</th>
+          <th>潜在消费风险</th>
+          <th>推荐指数</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>月付 (Monthly)</strong></td>
+          <td>单次支出极低，随时可换，零预付资金风险</td>
+          <td>长期累计单价较年付略高 10%–20%</td>
+          <td>★★★★★（强烈首选）</td>
+        </tr>
+        <tr>
+          <td><strong>季付 (Quarterly)</strong></td>
+          <td>兼顾短期试错与折扣（通常 9 折–9.5 折）</td>
+          <td>损失上限控制在 3 个月内</td>
+          <td>★★★★☆（稳健推荐）</td>
+        </tr>
+        <tr>
+          <td><strong>年付 (Annual)</strong></td>
+          <td>折月价格最低（通常 7 折–8 折），免去月月续费烦恼</td>
+          <td>服务商失联、线路劣化时剩余价值无法退还</td>
+          <td>★★★☆☆（仅限老牌）</td>
+        </tr>
+        <tr>
+          <td><strong>一次性包 (One-time)</strong></td>
+          <td>流量不按月清零，永久或长效可用，极其省钱</td>
+          <td>通常不保证高峰期最低带宽优先级</td>
+          <td>★★★★☆（备用神器）</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="table-monthly">二、主流月付套餐同口径比价表</h2>
+  <div class="almanac-table-wrap">
+    <table class="almanac-table">
+      <thead>
+        <tr>
+          <th>品牌名称</th>
+          <th>套餐名称</th>
+          <th>月付金额</th>
+          <th>每月流量</th>
+          <th>理论每GB成本</th>
+          <th>档案入口</th>
+        </tr>
+      </thead>
+      <tbody>
+        {monthlySample.map((p) => (
+          <tr>
+            <td><strong>{p.brandName}</strong></td>
+            <td>{p.name}</td>
+            <td><strong class="price-val">¥{p.totalPrice}</strong> /月</td>
+            <td>{p.monthlyQuotaRaw}</td>
+            <td>{p.perGbRaw}</td>
+            <td><a href={`/brands/${p.brandId}/`}>查看档案 →</a></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="table-annual">三、主流年付套餐整期费用与折月对比表</h2>
+  <div class="almanac-table-wrap">
+    <table class="almanac-table">
+      <thead>
+        <tr>
+          <th>品牌名称</th>
+          <th>套餐名称</th>
+          <th>整年支付总价</th>
+          <th>折合月均</th>
+          <th>每月额度</th>
+          <th>档案入口</th>
+        </tr>
+      </thead>
+      <tbody>
+        {annualSample.map((p) => (
+          <tr>
+            <td><strong>{p.brandName}</strong></td>
+            <td>{p.name}</td>
+            <td>¥{p.totalPrice} /年</td>
+            <td><strong class="price-val">{p.monthlyAvgRaw}</strong></td>
+            <td>{p.monthlyQuotaRaw}</td>
+            <td><a href={`/brands/${p.brandId}/`}>查看档案 →</a></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="table-onetime">四、一次性不限时按量流量包横向对比表</h2>
+  <div class="almanac-table-wrap">
+    <table class="almanac-table">
+      <thead>
+        <tr>
+          <th>品牌名称</th>
+          <th>套餐名称</th>
+          <th>总价</th>
+          <th>总量额度</th>
+          <th>折算单价</th>
+          <th>档案入口</th>
+        </tr>
+      </thead>
+      <tbody>
+        {oneTimeSample.map((p) => (
+          <tr>
+            <td><strong>{p.brandName}</strong></td>
+            <td>{p.name}</td>
+            <td><strong class="price-val">¥{p.totalPrice}</strong></td>
+            <td>{p.totalQuotaRaw}</td>
+            <td>{p.perGbRaw}</td>
+            <td><a href={`/brands/${p.brandId}/`}>查看档案 →</a></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="compare-method">五、消费者比价三大核心计算法则</h2>
+  <ol>
+    <li><strong>真实使用成本法则：</strong>实际每 GB 成本 = 实际支付金额 ÷ 当期真实消耗掉的流量（而非套餐标称总流量）；</li>
+    <li><strong>资金安全系数法则：</strong>单次预付金额不建议超过个人月可支配收入的 1%，初次体验严格月付；</li>
+    <li><strong>优惠码结算验证法则：</strong>永远以提交订单最后一页实际扣款金额为准，避免被已过期的失效优惠码误导。</li>
+  </ol>
+</ArticleLayout>

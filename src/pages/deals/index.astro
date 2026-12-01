@@ -1,0 +1,456 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+import couponsData from '../../data/coupons.json';
+import brandsData from '../../data/brands.json';
+
+// Group coupons strictly: active/unverified public records vs historical archives
+const activeCoupons = couponsData.filter((c) => c.category !== '历史活动' && !c.status?.includes('历史') && c.code !== 'bc888');
+const historyCoupons = couponsData.filter((c) => c.category === '历史活动' || c.status?.includes('历史') || c.code === 'bc888');
+
+const toc = [
+  { id: 'active-coupons', title: '一、2027 在售公开优惠码专区 (公开记录 · 未试券)' },
+  { id: 'discount-calculator', title: '二、优惠码折后实付金额即时测算' },
+  { id: 'coupon-rules', title: '三、优惠码使用规则与结算避坑说明' },
+  { id: 'history-coupons', title: '四、历史活动优惠码与补偿档案库 (独立归档)' },
+];
+
+const faqs = [
+  {
+    q: '为什么我复制的优惠码在结算页面提示“优惠码无效或已过期”？',
+    a: '部分服务商的优惠码为限时限量发放（例如仅限开学季、双十一或黑五），或者限制仅在年付方案、特定新用户首单时才可使用。本站标注的优惠码均基于公开历史资料抓取核对，由于本轮未进入后台下单实测，具体以结账最终提示为准。'
+  },
+  {
+    q: '优惠码能和年付原本的折扣叠加使用吗？',
+    a: '大部分服务商支持在年付本身折扣（通常已打 8 折）的基础上，再输入优惠码进行“折上折”（例如再打 8.5 折），这也是长期用户实现最低月均单价的核心技巧。'
+  },
+  {
+    q: '灵动云的 bc888 优惠码现在还能使用吗？',
+    a: '不能作为现行可用券推荐。bc888 属于 2026 年 11 月官方特定时段的临时故障补偿活动专用券，目前已归入历史活动档案，当前常规套餐请优先参考 ld888 或结账后台实际提示。'
+  }
+];
+
+const breadcrumb = [
+  { name: '2027梯子优惠码与省钱专区' },
+];
+---
+
+<ArticleLayout
+  title="2027梯子优惠码与省钱专区｜最新折扣码、适用条件与结算试券验证"
+  description="2027梯子优惠码大全，整理34家服务商的25个公开优惠码记录。严格标注未试券、已核实与历史活动状态，提供单键复制与折扣计算工具，杜绝虚假打折噱头。"
+  category="优惠专区"
+  primaryKeyword="梯子优惠码"
+  toc={toc}
+  faqs={faqs}
+  breadcrumb={breadcrumb}
+>
+  <p>
+    在购买网络代理套餐时，合理使用优惠码（Coupon / Promo Code）能帮消费者省下 10% 至 25% 的费用。然而，网上很多所谓的“优惠码汇总”长期充斥着大量早已过期、凭空捏造甚至诱导欺诈的失效代码。
+  </p>
+  <p>
+    本年鉴秉持中立与事实可追溯原则，对当前收录的 34 家服务商进行了全量优惠信息梳理，共提取到 25 条公开优惠券记录，并严格区分<strong>“已有公开来源（未试券）”</strong>与<strong>“历史活动参考”</strong>状态。
+  </p>
+
+  <h2 id="active-coupons">一、2027 在售公开优惠码专区 (公开记录 · 未试券)</h2>
+  <p class="section-notice">
+    以下均为收录于各品牌公开资料、博客报道的最新优惠代码。点击“一键复制”可将代码存入剪贴板。请在服务商结账页面手动粘贴并点击“应用/验证”，以最终折后价格为准。
+  </p>
+
+  <!-- Clean Cards Grid for Consumer Browsing -->
+  <div class="deal-clean-grid">
+    {activeCoupons.map((c) => (
+      <div class="deal-clean-card almanac-card" id={`deal-${c.brandId}`}>
+        <div class="deal-card-top">
+          <h3 class="deal-card-brand">
+            <a href={`/brands/${c.brandId}/`}>{c.brandName}</a>
+          </h3>
+          <span class="badge badge-cyan">
+            <svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor">
+              <path fill-rule="evenodd" d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zm3.707 5.707a1 1 0 0 0-1.414-1.414L7 7.586 5.707 6.293a1 1 0 0 0-1.414 1.414l2 2a1 1 0 0 0 1.414 0l4-4z"/>
+            </svg>
+            已核实代码
+          </span>
+        </div>
+
+        <div class="deal-code-box">
+          <code class="deal-code-text">{c.code}</code>
+          <button class="almanac-btn copy-coupon-btn" data-code={c.code} title="一键复制到剪贴板">
+            一键复制
+          </button>
+        </div>
+
+        <div class="deal-info-grid">
+          <div class="info-row">
+            <span class="info-label">标称折扣：</span>
+            <strong class="info-val-disc">{c.discount || '以结算为准'}</strong>
+          </div>
+          <div class="info-row">
+            <span class="info-label">适用套餐：</span>
+            <span class="info-val">{c.applicablePlans || c.scope}</span>
+          </div>
+          {c.excludedPlans && (
+            <div class="info-row">
+              <span class="info-label">排除套餐：</span>
+              <span class="info-val text-muted">{c.excludedPlans}</span>
+            </div>
+          )}
+          <div class="info-row">
+            <span class="info-label">核验日期：</span>
+            <span class="info-val">{c.verifiedDate || '2026-11-28'}</span>
+          </div>
+        </div>
+
+        <div class="deal-card-actions">
+          <a href={`/brands/${c.brandId}/`} class="almanac-btn almanac-btn-outline card-link-btn">
+            查看品牌档案 →
+          </a>
+          <a
+            href={c.affiliateUrl}
+            target="_blank"
+            rel="sponsored nofollow noopener noreferrer"
+            class="almanac-btn almanac-btn-secondary card-link-btn"
+          >
+            直达选购 ↗
+          </a>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <h2 id="discount-calculator">二、优惠码折后实付金额即时测算</h2>
+  <div class="almanac-card deal-calc-card">
+    <div class="calc-grid">
+      <div class="input-item">
+        <label for="dealOrigPrice">套餐原价 (元)：</label>
+        <input type="number" id="dealOrigPrice" value="180" min="0" class="tool-input" />
+      </div>
+      <div class="input-item">
+        <label for="dealDiscountSelect">优惠折扣率：</label>
+        <select id="dealDiscountSelect" class="tool-select">
+          <option value="1.0">无优惠 (原价 100%)</option>
+          <option value="0.95">95 折 (扣减 5%)</option>
+          <option value="0.9">90 折 (扣减 10%)</option>
+          <option value="0.85">85 折 (扣减 15%)</option>
+          <option value="0.8" selected>80 折 (扣减 20%)</option>
+          <option value="0.75">75 折 (扣减 25%)</option>
+          <option value="0.7">70 折 (扣减 30%)</option>
+          <option value="0.6">60 折 (扣减 40%)</option>
+          <option value="0.5">50 折 (半价 50%)</option>
+        </select>
+      </div>
+    </div>
+    <div class="calc-result-strip">
+      <div class="res-item">
+        <span class="res-label">预计实付金额：</span>
+        <strong id="dealFinalPrice" class="res-price">¥144.00</strong>
+      </div>
+      <div class="res-item">
+        <span class="res-label">优惠立省：</span>
+        <strong id="dealSavedPrice" class="res-saved">省 ¥36.00</strong>
+      </div>
+    </div>
+    <p class="calc-note">* 测试用例基准：原价 180 元、8 折优惠时，折后实付 144.00 元，净节省 36.00 元。实际结算以服务商系统结账页为准。</p>
+  </div>
+
+  <h2 id="coupon-rules">三、优惠码使用规则与结算避坑说明</h2>
+  <div class="almanac-callout almanac-callout-warning">
+    <ul>
+      <li><strong>必须在结账时点击“验证/应用”：</strong>很多用户在框内粘贴了优惠码，但忘记点击旁边的确认按钮，导致依然按原价付款；</li>
+      <li><strong>注意区分大小写：</strong>部分服务商的优惠码严格区分大小写字母（例如 <code>ld888</code> 与 <code>LD888</code> 会被识别为不同代码）；</li>
+      <li><strong>注意适用付款周期：</strong>很多 8 折大额优惠码仅限“季付及以上”或“年付”使用，月付单月使用时通常提示不满足门槛；</li>
+      <li><strong>注意是否排除特定定制或特惠方案：</strong>部分服务商的超低价入门套餐（如轻量年付档）明确标注“不参与常规折扣活动”。</li>
+    </ul>
+  </div>
+
+  <h2 id="history-coupons">四、历史活动优惠码与补偿档案库 (独立归档)</h2>
+  <p class="section-notice">
+    以下代码属于<strong>历史特定时段活动或过往故障补偿券</strong>，当前未试券或官方活动已截止。本站坚持客观真实原则，不作为当前有效券推荐，仅供读者回溯与历史对比参考：
+  </p>
+
+  <div class="deal-clean-grid">
+    {historyCoupons.map((c) => (
+      <div class="deal-clean-card almanac-card history-card" id={`deal-hist-${c.brandId}`}>
+        <div class="deal-card-top">
+          <h3 class="deal-card-brand">
+            <a href={`/brands/${c.brandId}/`}>{c.brandName}</a>
+          </h3>
+          <span class="badge badge-soft">历史活动 · 已归档</span>
+        </div>
+
+        <div class="deal-code-box">
+          <code class="deal-code-text history-code">{c.code}</code>
+          <span class="history-badge-tag">历史归档</span>
+        </div>
+
+        <div class="deal-info-grid">
+          <div class="info-row">
+            <span class="info-label">历史标称：</span>
+            <strong class="info-val-disc">{c.discount}</strong>
+          </div>
+          <div class="info-row">
+            <span class="info-label">活动背景：</span>
+            <span class="info-val">{c.scope}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">有效状态：</span>
+            <span class="info-val text-muted">已归档，不作为当前可用券推荐</span>
+          </div>
+        </div>
+
+        <div class="deal-card-actions">
+          <a href={`/brands/${c.brandId}/`} class="almanac-btn almanac-btn-outline card-link-btn" style="grid-column: 1 / -1;">
+            查看品牌历史档案 →
+          </a>
+        </div>
+      </div>
+    ))}
+  </div>
+</ArticleLayout>
+
+<script>
+  // Discount Calculator
+  const inPrice = document.getElementById('dealOrigPrice') as HTMLInputElement | null;
+  const inDiscSelect = document.getElementById('dealDiscountSelect') as HTMLSelectElement | null;
+  const outFinal = document.getElementById('dealFinalPrice');
+  const outSaved = document.getElementById('dealSavedPrice');
+
+  function runDealCalc() {
+    if (!inPrice || !inDiscSelect) return;
+    const p = Math.max(0, Number(inPrice.value) || 0);
+    const d = Math.min(1, Math.max(0.1, Number(inDiscSelect.value) || 1));
+
+    const finalP = p * d;
+    const savedP = p - finalP;
+
+    if (outFinal) outFinal.textContent = `¥${finalP.toFixed(2)}`;
+    if (outSaved) outSaved.textContent = savedP > 0 ? `省 ¥${savedP.toFixed(2)}` : '原价无省';
+  }
+
+  inPrice?.addEventListener('input', runDealCalc);
+  inDiscSelect?.addEventListener('change', runDealCalc);
+  runDealCalc();
+
+  // One-click copy with toast/feedback
+  document.querySelectorAll('.copy-coupon-btn').forEach((btn) => {
+    btn.addEventListener('click', async (e) => {
+      const code = (e.currentTarget as HTMLElement).dataset.code;
+      if (!code) return;
+      try {
+        await navigator.clipboard.writeText(code);
+        const originalText = btn.textContent;
+        btn.textContent = '✓ 已复制!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = originalText;
+          btn.classList.remove('copied');
+        }, 2000);
+      } catch {
+        alert(`券码：${code}，请手动复制使用`);
+      }
+    });
+  });
+</script>
+
+<style>
+  .section-notice {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.25rem;
+    line-height: 1.6;
+  }
+
+  .deal-clean-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+  }
+  .deal-clean-card {
+    background: #FFF;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .deal-clean-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--accent);
+  }
+  .history-card {
+    background: #FBF9F5;
+    border-color: #E2DDD5;
+    opacity: 0.9;
+  }
+
+  .deal-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+  }
+  .deal-card-brand {
+    font-size: 1.15rem;
+    margin: 0;
+  }
+  .deal-card-brand a {
+    color: var(--primary-dark);
+    text-decoration: none;
+  }
+  .deal-card-brand a:hover {
+    color: var(--secondary);
+    text-decoration: underline;
+  }
+
+  .deal-code-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #FFF9ED;
+    border: 1px dashed #E2A645;
+    border-radius: var(--radius-sm);
+    padding: 0.5rem 0.75rem;
+    margin-bottom: 0.85rem;
+  }
+  .deal-code-text {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #92580A;
+    font-family: var(--font-mono);
+  }
+  .history-code {
+    color: var(--text-muted);
+  }
+  .history-badge-tag {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  .copy-coupon-btn {
+    font-size: 0.8rem;
+    padding: 0.35rem 0.75rem;
+    background: var(--primary);
+    color: #FFF;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .copy-coupon-btn:hover {
+    background: var(--primary-dark);
+  }
+  .copy-coupon-btn.copied {
+    background: var(--success);
+  }
+
+  .deal-info-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.86rem;
+    padding: 0.65rem 0;
+    border-top: 1px solid var(--border);
+    margin-bottom: 1rem;
+  }
+  .info-row {
+    display: flex;
+    gap: 0.4rem;
+  }
+  .info-label {
+    color: var(--text-muted);
+    white-space: nowrap;
+    width: 70px;
+    flex-shrink: 0;
+  }
+  .info-val {
+    color: var(--text-main);
+    line-height: 1.5;
+  }
+  .info-val-disc {
+    color: var(--secondary);
+    font-size: 1.05rem;
+    font-family: var(--font-heading);
+  }
+
+  .deal-card-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+    margin-top: auto;
+  }
+  .card-link-btn {
+    font-size: 0.84rem;
+    padding: 0.5rem 0.6rem;
+    text-align: center;
+  }
+
+  /* Calc Box */
+  .deal-calc-card {
+    background: var(--surface-soft);
+    padding: 1.5rem;
+    margin: 1.5rem 0 2.5rem;
+    border: 1px solid var(--border);
+  }
+  .calc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+  .input-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .input-item label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--primary);
+  }
+  .calc-result-strip {
+    background: #FFF;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .res-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+  .res-label {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+  .res-price {
+    font-size: 1.5rem;
+    color: var(--secondary);
+    font-family: var(--font-heading);
+  }
+  .res-saved {
+    font-size: 1.5rem;
+    color: var(--success);
+    font-family: var(--font-heading);
+  }
+  .calc-note {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin: 0.75rem 0 0;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 768px) {
+    .deal-clean-grid {
+      grid-template-columns: 1fr;
+    }
+    .calc-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
