@@ -2,6 +2,7 @@
 import brandsData from '../data/brands.json';
 import plansData from '../data/plans.json';
 import couponsData from '../data/coupons.json';
+import { renderPlanCard, sortRecommend, type PlanItem } from '../lib/plan-card';
 
 // Build unified plan search records with brand metadata
 const brandMap = new Map();
@@ -56,18 +57,35 @@ const searchPlans = plansData.map((p) => {
     affiliateUrl: p.affiliateUrl || b.affiliateUrl,
   };
 });
+
+// ---- Build-time (SSG) default results: crawlers see real plans without running JS ----
+const INITIAL_LIMIT = 12;
+const sortedDefault = sortRecommend(searchPlans as PlanItem[]);
+const initialPlans = sortedDefault.slice(0, INITIAL_LIMIT);
+const initialCardsHtml = initialPlans.map(renderPlanCard).join('');
+const totalPlanCount = searchPlans.length;
+const initialRemain = Math.max(0, totalPlanCount - INITIAL_LIMIT);
+const totalBrandCount = brandsData.length;
+
+// Plain-text recommendation explanation, derived from real data (no invented figures)
+const monthlyCheapest = [...searchPlans]
+  .filter((p) => p.cycle === '月付' && !p.hasConflict && p.totalPrice)
+  .sort((a, b) => a.totalPrice - b.totalPrice)[0];
+const annualCheapest = [...searchPlans]
+  .filter((p) => p.cycle === '年付' && !p.hasConflict && p.monthlyAvg)
+  .sort((a, b) => (a.monthlyAvg as number) - (b.monthlyAvg as number))[0];
 ---
 
 <section class="price-search-hub almanac-card" id="price-search-section">
   <div class="search-hub-header">
     <div class="hub-badge-row">
       <span class="badge badge-primary">CONSUMER PRICE SEARCH</span>
-      <span class="badge badge-gold">⚡ 全站 491 款真实套餐即时检索</span>
+      <span class="badge badge-gold">⚡ 全站 {totalPlanCount} 款真实套餐即时检索</span>
       <span class="badge badge-soft">统一数据中心 V2.0</span>
     </div>
-    <h2 class="search-hub-title">全站梯子价格搜索与套餐筛选中心</h2>
+    <h2 class="search-hub-title">2027 梯子套餐价格搜索与筛选中心</h2>
     <p class="search-hub-desc">
-      无需逐页翻阅品牌介绍。根据你的<strong>月度预算、付款周期、流量大小</strong>直接查找符合条件的真实套餐。支持价格升序、流量排序与每GB单价横向比对。
+      想知道哪款梯子更便宜、哪个套餐流量更够用？无需逐页翻阅品牌介绍，按你的<strong>月度预算、付款周期、流量大小</strong>直接查找符合条件的真实套餐，支持价格升序、流量排序与每 GB 单价横向比对。以下默认展示本站推荐顺序下的前 {INITIAL_LIMIT} 款套餐。
     </p>
   </div>
 
@@ -153,21 +171,39 @@ const searchPlans = plansData.map((p) => {
   <!-- Results Summary Toolbar -->
   <div class="results-toolbar">
     <div class="results-stat-text">
-      已为您检索到 <strong id="psTotalCount" class="count-highlight">0</strong> 款真实在售套餐
+      已为您检索到 <strong id="psTotalCount" class="count-highlight">{totalPlanCount}</strong> 款真实在售套餐
     </div>
     <button id="psResetAllBtn" class="reset-all-btn">↺ 重置所有条件</button>
   </div>
 
-  <!-- Dynamic Results Container -->
-  <div class="plans-results-grid" id="psResultsContainer">
-    <!-- Populated by JavaScript -->
-  </div>
+  <!-- Results Container: first 12 pre-rendered at build time; JS takes over on interaction -->
+  <div class="plans-results-grid" id="psResultsContainer" set:html={initialCardsHtml}></div>
 
   <!-- Pagination / Load More Button -->
-  <div class="load-more-wrap" id="psLoadMoreWrap" style="display: none;">
+  <div class="load-more-wrap" id="psLoadMoreWrap" style={initialRemain > 0 ? '' : 'display: none;'}>
     <button id="psLoadMoreBtn" class="almanac-btn almanac-btn-outline load-more-btn">
-      加载更多匹配套餐 (剩余 <span id="psRemainCount">0</span> 款) ↓
+      加载更多匹配套餐 (剩余 <span id="psRemainCount">{initialRemain}</span> 款) ↓
     </button>
+  </div>
+
+  <!-- Text-only recommendation notes: readable by crawlers and by users without JS -->
+  <div class="hub-notes">
+    <h3 class="hub-notes-title">怎么用这份套餐清单挑梯子</h3>
+    <p>
+      本站已收录 {totalBrandCount} 家梯子品牌、{totalPlanCount} 款公开套餐报价。
+      {monthlyCheapest ? `按公开记录，月付里价格最低的是${monthlyCheapest.brandName}的「${monthlyCheapest.planName}」（¥${monthlyCheapest.totalPrice}/月）` : ''}
+      {annualCheapest ? `；年付折算月均最低的是${annualCheapest.brandName}的「${annualCheapest.planName}」（折合约 ¥${(annualCheapest.monthlyAvg as number).toFixed(2)}/月，需一次性预付整年）。` : '。'}
+      价格低不等于适合你：先用月付试用，在晚高峰时段实际连一连，再决定要不要换长周期。
+    </p>
+    <p class="hub-notes-links">
+      继续阅读：
+      <a href="/budget/">按预算选梯子</a> ·
+      <a href="/compare/annual/">年付与月付怎么选</a> ·
+      <a href="/speed-tests/">梯子真实测速研究档案</a> ·
+      <a href="/deals/">优惠码整理</a> ·
+      <a href="/brands/">全部 {totalBrandCount} 家品牌档案</a> ·
+      <a href="#module-faqs">58 条选购常见问题</a>
+    </p>
   </div>
 </section>
 
@@ -177,30 +213,7 @@ const searchPlans = plansData.map((p) => {
 </script>
 
 <script>
-  interface PlanItem {
-    id: string;
-    brandId: string;
-    brandName: string;
-    brandNameEn: string;
-    order: number;
-    orderCode: string;
-    planName: string;
-    cycle: string;
-    totalPrice: number;
-    monthlyAvg: number | null;
-    effectiveMonthly: number;
-    monthlyQuotaRaw: string | null;
-    totalQuotaRaw: string | null;
-    effectiveQuota: number;
-    perGb: number | null;
-    perGbRaw: string;
-    isOneTime: boolean;
-    hasConflict: boolean;
-    couponDisplay: string | null;
-    brandCoupon: { code: string; discount: string } | null;
-    brandUrl: string;
-    affiliateUrl: string;
-  }
+  import { renderPlanCard, type PlanItem } from '../lib/plan-card';
 
   const allPlans: PlanItem[] = (window as any).__SEARCH_PLANS__ || [];
 
@@ -223,14 +236,6 @@ const searchPlans = plansData.map((p) => {
   const loadMoreWrap = document.getElementById('psLoadMoreWrap');
   const loadMoreBtn = document.getElementById('psLoadMoreBtn');
   const remainCountEl = document.getElementById('psRemainCount');
-
-  function getRankBadge(order: number, code: string) {
-    if (order === 1) return '🥇 TOP 01';
-    if (order === 2) return '🥈 TOP 02';
-    if (order === 3) return '🥉 TOP 03';
-    if (order <= 12) return `🎖️ TOP ${String(order).padStart(2, '0')}`;
-    return `#${code}`;
-  }
 
   function filterAndRender() {
     if (!resultsContainer) return;
@@ -323,84 +328,7 @@ const searchPlans = plansData.map((p) => {
     }
 
     const visibleItems = filtered.slice(0, displayLimit);
-    let html = '';
-
-    for (const p of visibleItems) {
-      const isAnnual = p.cycle === '年付';
-      const isQuarter = p.cycle === '季付';
-      const isOneTime = p.isOneTime;
-
-      let priceHtml = '';
-      if (p.cycle === '月付') {
-        priceHtml = `<strong class="card-price-num">¥${p.totalPrice}</strong><span class="card-price-unit">/月</span>`;
-      } else if (isAnnual) {
-        priceHtml = `
-          <strong class="card-price-num">¥${p.totalPrice}</strong><span class="card-price-unit">/年</span>
-          <span class="card-price-sub">折合月均 ¥${p.monthlyAvg ? p.monthlyAvg.toFixed(2) : ''}</span>
-        `;
-      } else if (isQuarter) {
-        priceHtml = `
-          <strong class="card-price-num">¥${p.totalPrice}</strong><span class="card-price-unit">/季</span>
-          <span class="card-price-sub">折合月均 ¥${p.monthlyAvg ? p.monthlyAvg.toFixed(2) : ''}</span>
-        `;
-      } else if (isOneTime) {
-        priceHtml = `
-          <strong class="card-price-num">¥${p.totalPrice}</strong><span class="card-price-unit">一次性</span>
-          <span class="card-price-sub">不限时长 · 按量扣费</span>
-        `;
-      } else {
-        priceHtml = `
-          <strong class="card-price-num">¥${p.totalPrice}</strong><span class="card-price-unit">/${p.cycle}</span>
-          ${p.monthlyAvg ? `<span class="card-price-sub">折合月均 ¥${p.monthlyAvg.toFixed(2)}</span>` : ''}
-        `;
-      }
-
-      const quotaText = p.monthlyQuotaRaw || p.totalQuotaRaw || '以价格表为准';
-      const couponSnippet = p.brandCoupon
-        ? `<span class="plan-coupon-badge" title="优惠券可用">🎟️ 券: ${p.brandCoupon.code} (${p.brandCoupon.discount || '常规'})</span>`
-        : '';
-
-      html += `
-        <div class="searched-plan-card">
-          <div class="card-top-strip">
-            <span class="plan-brand-order">${getRankBadge(p.order, p.orderCode)}</span>
-            <span class="plan-cycle-tag badge badge-soft">${p.cycle}</span>
-          </div>
-
-          <div class="card-names-block">
-            <h3 class="plan-brand-title">
-              <a href="${p.brandUrl}">${p.brandName}</a>
-              <span class="plan-brand-sub">${p.brandNameEn || ''}</span>
-            </h3>
-            <div class="plan-main-name">${p.planName}</div>
-          </div>
-
-          <div class="card-price-block">
-            ${priceHtml}
-          </div>
-
-          <div class="card-specs-row">
-            <div class="spec-cell">
-              <span class="cell-label">可用额度</span>
-              <strong class="cell-val">${quotaText}</strong>
-            </div>
-            <div class="spec-cell">
-              <span class="cell-label">理论单价</span>
-              <strong class="cell-val">${p.perGbRaw || '—'}</strong>
-            </div>
-          </div>
-
-          ${couponSnippet ? `<div class="card-coupon-row">${couponSnippet}</div>` : ''}
-
-          <div class="card-action-btns">
-            <a href="${p.brandUrl}" class="almanac-btn almanac-btn-outline plan-btn-detail">查看品牌档案 →</a>
-            <a href="${p.affiliateUrl}" target="_blank" rel="sponsored nofollow noopener noreferrer" class="almanac-btn almanac-btn-secondary plan-btn-buy">
-              官网选购 ↗
-            </a>
-          </div>
-        </div>
-      `;
-    }
+    const html = visibleItems.map(renderPlanCard).join('');
 
     resultsContainer.innerHTML = html;
 
@@ -503,6 +431,211 @@ const searchPlans = plansData.map((p) => {
   // Initial render
   filterAndRender();
 </script>
+
+<style is:global>
+  /* Plan cards: rendered both at build time and via innerHTML, so styles must be global */
+  .price-search-hub .plans-results-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  @media (max-width: 1024px) {
+    .price-search-hub .plans-results-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 768px) {
+    .price-search-hub .plans-results-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  #psResultsContainer .searched-plan-card {
+    background: #FFF;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  #psResultsContainer .searched-plan-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--accent);
+  }
+  #psResultsContainer .card-top-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.65rem;
+  }
+  #psResultsContainer .plan-brand-order {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--secondary);
+    background: #FDF4F4;
+    padding: 0.15rem 0.5rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid #F2D2D2;
+  }
+  #psResultsContainer .plan-cycle-tag {
+    font-size: 0.75rem;
+  }
+
+  #psResultsContainer .card-names-block {
+    margin-bottom: 0.75rem;
+  }
+  #psResultsContainer .plan-brand-title {
+    font-size: 1.1rem;
+    margin: 0;
+    font-weight: 700;
+  }
+  #psResultsContainer .plan-brand-title a {
+    color: var(--primary-dark);
+    text-decoration: none;
+  }
+  #psResultsContainer .plan-brand-title a:hover {
+    color: var(--secondary);
+  }
+  #psResultsContainer .plan-brand-sub {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    margin-left: 0.35rem;
+  }
+  #psResultsContainer .plan-main-name {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+    margin-top: 0.2rem;
+  }
+
+  #psResultsContainer .card-price-block {
+    margin: 0.5rem 0 0.85rem;
+    padding: 0.6rem 0.75rem;
+    background: #F8F5EE;
+    border-radius: var(--radius-sm);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.3rem;
+  }
+  #psResultsContainer .card-price-num {
+    font-size: 1.55rem;
+    color: var(--secondary);
+    font-family: var(--font-heading);
+    line-height: 1;
+  }
+  #psResultsContainer .card-price-unit {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+  #psResultsContainer .card-price-sub {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    margin-left: auto;
+    font-family: var(--font-mono);
+  }
+
+  #psResultsContainer .card-specs-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--border);
+    margin-bottom: 0.75rem;
+  }
+  #psResultsContainer .spec-cell {
+    display: flex;
+    flex-direction: column;
+  }
+  #psResultsContainer .cell-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  #psResultsContainer .cell-val {
+    font-size: 0.92rem;
+    color: var(--primary-dark);
+    font-family: var(--font-mono);
+  }
+
+  #psResultsContainer .card-coupon-row {
+    margin-bottom: 0.75rem;
+  }
+  #psResultsContainer .plan-coupon-badge {
+    display: inline-block;
+    font-size: 0.76rem;
+    background: #FFF8E7;
+    color: #946800;
+    border: 1px solid #FFE299;
+    padding: 0.15rem 0.5rem;
+    border-radius: var(--radius-sm);
+  }
+
+  #psResultsContainer .card-action-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-top: auto;
+  }
+  #psResultsContainer .plan-btn-detail {
+    font-size: 0.82rem;
+    padding: 0.45rem 0.6rem;
+    text-align: center;
+  }
+  #psResultsContainer .plan-btn-buy {
+    font-size: 0.82rem;
+    padding: 0.45rem 0.6rem;
+    text-align: center;
+  }
+
+  #psResultsContainer .no-results-box {
+    grid-column: 1 / -1;
+    background: #FFF;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-md);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+  #psResultsContainer .no-results-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.8rem;
+    opacity: 0.7;
+  }
+  #psResultsContainer .no-results-title {
+    font-size: 1.3rem;
+    color: var(--primary-dark);
+    margin: 0 0 0.5rem;
+  }
+  #psResultsContainer .no-results-text {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto 1.5rem;
+    line-height: 1.6;
+  }
+  #psResultsContainer .no-results-tips {
+    background: #F8F5EE;
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.5rem;
+    max-width: 500px;
+    margin: 0 auto 1.5rem;
+    text-align: left;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+  #psResultsContainer .no-results-tips ul {
+    margin: 0.4rem 0 0;
+    padding-left: 1.25rem;
+    line-height: 1.6;
+  }
+  #psResultsContainer .reset-now-btn {
+    display: inline-block;
+  }
+
+</style>
 
 <style>
   .price-search-hub {
@@ -696,197 +829,6 @@ const searchPlans = plansData.map((p) => {
     color: var(--secondary);
   }
 
-  .plans-results-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.25rem;
-  }
-
-  .searched-plan-card {
-    background: #FFF;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: 1.25rem;
-    display: flex;
-    flex-direction: column;
-    box-shadow: var(--shadow-sm);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-  .searched-plan-card:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
-    border-color: var(--accent);
-  }
-  .card-top-strip {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 0.65rem;
-  }
-  .plan-brand-order {
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--secondary);
-    background: #FDF4F4;
-    padding: 0.15rem 0.5rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid #F2D2D2;
-  }
-  .plan-cycle-tag {
-    font-size: 0.75rem;
-  }
-
-  .card-names-block {
-    margin-bottom: 0.75rem;
-  }
-  .plan-brand-title {
-    font-size: 1.1rem;
-    margin: 0;
-    font-weight: 700;
-  }
-  .plan-brand-title a {
-    color: var(--primary-dark);
-    text-decoration: none;
-  }
-  .plan-brand-title a:hover {
-    color: var(--secondary);
-  }
-  .plan-brand-sub {
-    font-size: 0.78rem;
-    color: var(--text-muted);
-    font-weight: 400;
-    margin-left: 0.35rem;
-  }
-  .plan-main-name {
-    font-size: 0.92rem;
-    color: var(--text-secondary);
-    font-weight: 600;
-    margin-top: 0.2rem;
-  }
-
-  .card-price-block {
-    margin: 0.5rem 0 0.85rem;
-    padding: 0.6rem 0.75rem;
-    background: #F8F5EE;
-    border-radius: var(--radius-sm);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.3rem;
-  }
-  .card-price-num {
-    font-size: 1.55rem;
-    color: var(--secondary);
-    font-family: var(--font-heading);
-    line-height: 1;
-  }
-  .card-price-unit {
-    font-size: 0.84rem;
-    color: var(--text-muted);
-  }
-  .card-price-sub {
-    font-size: 0.78rem;
-    color: var(--text-secondary);
-    margin-left: auto;
-    font-family: var(--font-mono);
-  }
-
-  .card-specs-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.5rem;
-    padding: 0.6rem 0;
-    border-top: 1px solid var(--border);
-    margin-bottom: 0.75rem;
-  }
-  .spec-cell {
-    display: flex;
-    flex-direction: column;
-  }
-  .cell-label {
-    font-size: 0.75rem;
-    color: var(--text-muted);
-  }
-  .cell-val {
-    font-size: 0.92rem;
-    color: var(--primary-dark);
-    font-family: var(--font-mono);
-  }
-
-  .card-coupon-row {
-    margin-bottom: 0.75rem;
-  }
-  .plan-coupon-badge {
-    display: inline-block;
-    font-size: 0.76rem;
-    background: #FFF8E7;
-    color: #946800;
-    border: 1px solid #FFE299;
-    padding: 0.15rem 0.5rem;
-    border-radius: var(--radius-sm);
-  }
-
-  .card-action-btns {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.5rem;
-    margin-top: auto;
-  }
-  .plan-btn-detail {
-    font-size: 0.82rem;
-    padding: 0.45rem 0.6rem;
-    text-align: center;
-  }
-  .plan-btn-buy {
-    font-size: 0.82rem;
-    padding: 0.45rem 0.6rem;
-    text-align: center;
-  }
-
-  .no-results-box {
-    grid-column: 1 / -1;
-    background: #FFF;
-    border: 1px dashed var(--border);
-    border-radius: var(--radius-md);
-    padding: 3rem 2rem;
-    text-align: center;
-  }
-  .no-results-icon {
-    font-size: 2.5rem;
-    margin-bottom: 0.8rem;
-    opacity: 0.7;
-  }
-  .no-results-title {
-    font-size: 1.3rem;
-    color: var(--primary-dark);
-    margin: 0 0 0.5rem;
-  }
-  .no-results-text {
-    font-size: 0.95rem;
-    color: var(--text-secondary);
-    max-width: 600px;
-    margin: 0 auto 1.5rem;
-    line-height: 1.6;
-  }
-  .no-results-tips {
-    background: #F8F5EE;
-    border-radius: var(--radius-sm);
-    padding: 1rem 1.5rem;
-    max-width: 500px;
-    margin: 0 auto 1.5rem;
-    text-align: left;
-    font-size: 0.88rem;
-    color: var(--text-secondary);
-  }
-  .no-results-tips ul {
-    margin: 0.4rem 0 0;
-    padding-left: 1.25rem;
-    line-height: 1.6;
-  }
-  .reset-now-btn {
-    display: inline-block;
-  }
-
   .load-more-wrap {
     display: flex;
     justify-content: center;
@@ -897,10 +839,27 @@ const searchPlans = plansData.map((p) => {
     font-size: 0.95rem;
   }
 
-  @media (max-width: 1024px) {
-    .plans-results-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
+  .hub-notes {
+    margin-top: 1.75rem;
+    padding: 1.1rem 1.25rem;
+    background: #FAF6ED;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius-sm);
+  }
+  .hub-notes-title {
+    font-size: 1.05rem;
+    margin: 0 0 0.5rem;
+    color: var(--primary-dark);
+  }
+  .hub-notes p {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin: 0 0 0.6rem;
+  }
+  .hub-notes p:last-child {
+    margin-bottom: 0;
   }
 
   @media (max-width: 768px) {
@@ -908,10 +867,13 @@ const searchPlans = plansData.map((p) => {
       padding: 1.25rem;
     }
     .control-row-main {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
-    .plans-results-grid {
-      grid-template-columns: 1fr;
+    .search-hub-controls {
+      padding: 1rem;
+    }
+    .search-hub-title {
+      font-size: 1.45rem;
     }
     .filter-label-strip {
       flex-direction: column;

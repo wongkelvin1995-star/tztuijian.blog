@@ -1,0 +1,638 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import sharp from 'sharp';
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import speedTests from '../../data/speed-tests.json';
+import brandsData from '../../data/brands.json';
+import plansData from '../../data/plans.json';
+
+export function getStaticPaths() {
+  return (speedTests as any[]).map((t) => ({ params: { slug: t.slug }, props: { test: t } }));
+}
+
+const { test } = Astro.props as { test: any };
+const s = test.stats;
+const brand: any = (brandsData as any[]).find((b) => b.brandId === test.brandId);
+const coupon = brand?.coupons?.items?.find((c: any) => c.category !== '历史活动') || null;
+const tests = speedTests as any[];
+const idx = tests.findIndex((t) => t.slug === test.slug);
+const others = tests.filter((t) => t.slug !== test.slug);
+
+// --- Evidence image: use it only if a real file exists (never invent one) ---
+let evidence: { src: string; alt: string; width?: number; height?: number } | null = null;
+for (const ext of ['webp', 'jpg', 'jpeg', 'png']) {
+  const rel = `/images/tests/speed/${test.slug}.${ext}`;
+  if (fs.existsSync(path.resolve('public' + rel))) {
+    evidence = { src: rel, alt: `${test.brandName} ${test.timeLabel} 宽带节点实测图：${test.stats.nodes} 个节点，平均延迟 ${test.stats.avg.toFixed(1)} ms，最低 ${test.stats.min} ms，最高 ${test.stats.max} ms` };
+    try {
+      const meta = await sharp(path.resolve('public' + rel)).metadata();
+      evidence.width = meta.width;
+      evidence.height = meta.height;
+    } catch {}
+    break;
+  }
+}
+// Brand-specific fallback for 灵动云 if the standard evidence image is missing
+if (!evidence && test.brandId === 'lingdongyun') {
+  evidence = {
+    src: '/images/tests/lingdongyun/lingdongyun-node-latency-2026-11-29.jpg',
+    alt: '灵动云 2026 年 11 月 29 日 20:00-21:00 五大地区 60 个节点延迟测速原图',
+  };
+}
+
+// --- Real plan data for the budget section ---
+const brandPlans = (plansData as any[]).filter((p) => p.brandId === test.brandId && p.totalPrice && !p.hasConflict);
+const cheapestMonthly = [...brandPlans].filter((p) => p.cycle === '月付').sort((a, b) => a.totalPrice - b.totalPrice)[0];
+const cheapestAnnual = [...brandPlans].filter((p) => p.cycle === '年付' && p.monthlyAvg).sort((a, b) => a.monthlyAvg - b.monthlyAvg)[0];
+const biggestQuota = [...brandPlans].filter((p) => (p.monthlyGb || p.totalGb)).sort((a, b) => (b.monthlyGb || b.totalGb) - (a.monthlyGb || a.totalGb))[0];
+const picks = [
+  cheapestMonthly && { label: '价格最低的月付套餐', p: cheapestMonthly },
+  cheapestAnnual && { label: '折合月均最低的年付套餐', p: cheapestAnnual },
+  biggestQuota && { label: '额度最大的套餐', p: biggestQuota },
+].filter(Boolean) as Array<{ label: string; p: any }>;
+const seen = new Set<string>();
+const planRows = picks.filter(({ p }) => {
+  const k = `${p.name}|${p.cycle}`;
+  if (seen.has(k)) return false;
+  seen.add(k);
+  return true;
+});
+
+// --- SEO strings ---
+const h1 = `${test.brandName} ${test.timeLabel} 梯子测速｜${s.nodes} 个节点延迟实测整理`;
+const title = `${test.brandName}梯子测速｜${test.timeLabel} 节点延迟实测与选购解读`;
+const description = `${test.brandName} ${test.period}时段（${test.timeLabel}）节点测速整理：${s.nodes} 个节点，平均延迟 ${s.avg.toFixed(1)} ms，最低 ${s.min} ms，最高 ${s.max} ms。含地区延迟表、适合与不适合人群、套餐预算建议。`;
+const canonical = `https://tztuijian.blog/speed-tests/${test.slug}/`;
+const published = '2026-12-06';
+const maxAvg = Math.max(...test.regions.filter((r: any) => r.avg != null).map((r: any) => r.avg), 1);
+const regionsAvg = test.regions.filter((r: any) => r.avg != null);
+const hasMinMax = test.regions.some((r: any) => r.min != null);
+const slowest = [...regionsAvg].sort((a: any, b: any) => b.avg - a.avg)[0];
+const fastest = [...regionsAvg].sort((a: any, b: any) => a.avg - b.avg)[0];
+
+const breadcrumb = [
+  { name: '梯子真实测速研究档案', url: '/speed-tests/' },
+  { name: `${test.brandName} ${test.timeLabel}` },
+];
+
+const articleMeta = {
+  publishedTime: `${published}T00:00:00Z`,
+  modifiedTime: `${published}T00:00:00Z`,
+  author: '梯子推荐年鉴评测组',
+  section: '梯子测速研究档案',
+};
+---
+
+<Layout
+  title={`${title}｜梯子推荐 2027`}
+  description={description}
+  canonical={canonical}
+  breadcrumb={breadcrumb}
+  articleMeta={articleMeta}
+  ogImage={evidence?.src}
+>
+  <div class="almanac-container">
+    <Breadcrumb items={breadcrumb} />
+
+    <div class="almanac-grid">
+      <article class="speed-article almanac-card">
+        <header class="speed-header">
+          <div class="speed-tags">
+            <span class="badge badge-secondary">梯子测速研究档案</span>
+            <span class="badge badge-soft">{test.period} · {test.timeLabel}</span>
+            {test.protocol ? <span class="badge badge-primary">协议 {test.protocol}</span> : null}
+            <span class="speed-updated">整理于 {published}</span>
+          </div>
+          <h1 class="speed-h1">{h1}</h1>
+          <div class="speed-lead">
+            <span class="lead-label">【导语】</span>
+            <p>
+              本页根据站长提供的{test.brandName}测速图整理，把图中的数字改写成可对照的表格和选购建议，属于消费参考资料，而不是对服务质量的保证。
+              {test.headline}。下面依次列出测试基础信息、核心数据、各地区延迟、低延迟与高延迟节点，再说明这组数据适合谁、不适合谁，以及套餐预算怎么选。
+            </p>
+          </div>
+        </header>
+
+        <nav class="speed-toc" aria-label="本页目录">
+          <strong>目录：</strong>
+          <a href="#info">基础信息</a>
+          <a href="#summary">核心数据</a>
+          <a href="#regions">地区延迟</a>
+          <a href="#nodes">节点参考</a>
+          <a href="#meaning">图说明了什么</a>
+          <a href="#who">适合人群</a>
+          <a href="#budget">套餐预算</a>
+          <a href="#risk">风险提示</a>
+        </nav>
+
+        <!-- 01 -->
+        <section id="info">
+          <h2>01. 测试基础信息</h2>
+          <div class="almanac-table-wrap">
+            <table class="almanac-table speed-info-table">
+              <tbody>
+                <tr><th scope="row">品牌</th><td><a href={`/brands/${test.brandId}/`}>{test.brandName}</a>{brand ? `（本站档案编号 #${brand.orderCode}）` : ''}</td></tr>
+                <tr><th scope="row">测试时间段</th><td>{test.timeLabel}（{test.period}）</td></tr>
+                <tr><th scope="row">测试日期</th><td>{test.date ? test.date : '原图未标注具体日期，仅记录时间段'}</td></tr>
+                {test.protocol ? <tr><th scope="row">协议</th><td>{test.protocol}</td></tr> : null}
+                <tr><th scope="row">{s.nodeLabel}</th><td>{s.nodes} 个{s.regionsCount ? `，覆盖 ${s.regionsCount} 个地区` : ''}</td></tr>
+                {test.aux.length > 0 ? <tr><th scope="row">辅助模式</th><td>{test.aux.map((a: any) => `${a[0]} ${a[1]} ms`).join('；')}</td></tr> : null}
+                <tr><th scope="row">数据性质</th><td>站长提供的延迟测试图，仅反映该时间段的延迟，不含下载速度、带宽与丢包率</td></tr>
+              </tbody>
+            </table>
+          </div>
+          {evidence && (
+            <figure class="speed-evidence">
+              <a href={evidence.src} target="_blank" rel="noopener" class="evidence-link" aria-label="在新窗口查看原图大图">
+                <img src={evidence.src} alt={evidence.alt} width={evidence.width} height={evidence.height} loading="lazy" decoding="async" />
+              </a>
+              <figcaption>原始测速图（证据图）：{test.brandName} {test.timeLabel}，点击可查看大图。下方表格为对图中数字的整理，未做修改。</figcaption>
+            </figure>
+          )}
+        </section>
+
+        <!-- 02 -->
+        <section id="summary">
+          <h2>02. 核心数据摘要</h2>
+          <div class="summary-cards">
+            <div class="s-card"><span class="s-label">{s.nodeLabel}</span><strong class="s-val">{s.nodes}</strong></div>
+            <div class="s-card"><span class="s-label">平均延迟{s.avgNote ? `（${s.avgNote}）` : ''}</span><strong class="s-val">{s.avg.toFixed(1)}<small> ms</small></strong></div>
+            <div class="s-card"><span class="s-label">最低延迟</span><strong class="s-val">{s.min}<small> ms</small></strong></div>
+            <div class="s-card"><span class="s-label">最高延迟</span><strong class="s-val">{s.max}<small> ms</small></strong></div>
+            {s.ok != null && <div class="s-card"><span class="s-label">正常返回</span><strong class="s-val">{s.ok}</strong></div>}
+            {s.timeout != null && <div class="s-card"><span class="s-label">超时节点</span><strong class="s-val">{s.timeout}</strong></div>}
+            {s.responseRate != null && <div class="s-card"><span class="s-label">响应率</span><strong class="s-val">{Number(s.responseRate).toFixed(1)}<small>%</small></strong></div>}
+            {s.auxModes != null && <div class="s-card"><span class="s-label">辅助模式</span><strong class="s-val">{s.auxModes}</strong></div>}
+          </div>
+          <p class="speed-note">延迟是请求发出到收到响应所花的时间，数值越小通常响应越快；它不等于下载速度。</p>
+        </section>
+
+        <!-- 03 -->
+        <section id="regions">
+          <h2>03. 地区节点延迟表</h2>
+          <div class="almanac-table-wrap">
+            <table class="almanac-table region-table">
+              <thead>
+                <tr>
+                  <th>地区</th>
+                  <th>节点数</th>
+                  <th>响应 / 超时</th>
+                  <th>平均延迟</th>
+                  {hasMinMax && <th>最低</th>}
+                  {hasMinMax && <th>最高</th>}
+                  <th>相对高低</th>
+                </tr>
+              </thead>
+              <tbody>
+                {test.regions.map((r: any) => (
+                  <tr>
+                    <td><strong>{r.name}</strong></td>
+                    <td>{r.count}</td>
+                    <td>
+                      {r.responded != null || r.timeout != null
+                        ? `${r.responded ?? r.count - (r.timeout || 0)} / ${r.timeout || 0}`
+                        : '全部返回'}
+                    </td>
+                    <td>{r.avg != null ? `${r.avg.toFixed(1)} ms` : '超时，无均值'}</td>
+                    {hasMinMax && <td>{r.min != null ? `${r.min} ms` : '—'}</td>}
+                    {hasMinMax && <td>{r.max != null ? `${r.max} ms` : '—'}</td>}
+                    <td class="bar-cell">
+                      {r.avg != null ? (
+                        <span class="lat-bar" style={`width:${Math.max(6, Math.round((r.avg / maxAvg) * 100))}%`}></span>
+                      ) : (
+                        <span class="lat-none">—</span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {test.imageNotes && test.imageNotes.length > 0 && (
+            <ul class="image-notes">
+              {test.imageNotes.map((n: string) => <li>{n}</li>)}
+            </ul>
+          )}
+          {fastest && slowest && fastest.name !== slowest.name && (
+            <p>
+              从地区平均值看，<strong>{fastest.name}</strong>最低（{fastest.avg.toFixed(1)} ms），<strong>{slowest.name}</strong>最高（{slowest.avg.toFixed(1)} ms），
+              两者相差约 {(slowest.avg - fastest.avg).toFixed(1)} ms。
+            </p>
+          )}
+        </section>
+
+        <!-- 04 -->
+        <section id="nodes">
+          <h2>04. 低延迟节点与高延迟、超时节点</h2>
+          <h3>低延迟节点参考</h3>
+          {test.lowNodes.length > 0 ? (
+            <div class="node-chips">
+              {test.lowNodes.map((n: any) => (
+                <span class="node-chip good"><b>{n[0]}</b> {n[1]} ms</span>
+              ))}
+            </div>
+          ) : (
+            <p>原图未单独列出低延迟节点名单。请以上方地区表中均值较低的地区为参考，并在实际使用时自行逐个节点试连。</p>
+          )}
+          <h3>高延迟或超时节点说明</h3>
+          {test.highNodes.length > 0 && (
+            <div class="node-chips">
+              {test.highNodes.map((n: any) => (
+                <span class="node-chip warn"><b>{n[0]}</b> {n[1]} ms</span>
+              ))}
+            </div>
+          )}
+          {test.timeoutNodes.length > 0 ? (
+            <p>
+              该时段超时的节点：{test.timeoutNodes.join('、')}。超时只代表这一小时内没有返回结果，可能与临时波动或维护有关，不能直接解读为长期不可用。
+            </p>
+          ) : (
+            <p>该时段没有记录到超时节点。</p>
+          )}
+          {test.highNodes.length === 0 && test.timeoutNodes.length === 0 && (
+            <p>原图没有单独标出高延迟节点，最高值为 {s.max} ms。</p>
+          )}
+        </section>
+
+        <!-- 05 -->
+        <section id="meaning">
+          <h2>05. 这张图说明了什么</h2>
+          {test.readout.map((para: string) => <p>{para}</p>)}
+          <div class="almanac-callout">
+            <strong>读图提醒：</strong>{test.limits}
+          </div>
+        </section>
+
+        <!-- 06 -->
+        <section id="who">
+          <h2>06. 适合什么人买，不适合什么人</h2>
+          <div class="who-grid">
+            <div class="who-box who-yes">
+              <h3>更适合</h3>
+              <ul>{test.suitable.map((x: string) => <li>{x}</li>)}</ul>
+            </div>
+            <div class="who-box who-no">
+              <h3>需要谨慎</h3>
+              <ul>{test.unsuitable.map((x: string) => <li>{x}</li>)}</ul>
+            </div>
+          </div>
+          <p class="who-tags">对应使用场景：{test.audience.join(' / ')}</p>
+        </section>
+
+        <!-- 07 -->
+        <section id="budget">
+          <h2>07. 对应套餐与预算怎么选</h2>
+          <p>{test.buyTip}下表为本站档案中{test.brandName}的代表性套餐，价格与额度取自公开价目整理，实际以官网结算页为准。</p>
+          {planRows.length > 0 ? (
+            <div class="almanac-table-wrap">
+              <table class="almanac-table">
+                <thead>
+                  <tr><th>类型</th><th>套餐</th><th>周期</th><th>价格</th><th>额度</th></tr>
+                </thead>
+                <tbody>
+                  {planRows.map(({ label, p }) => (
+                    <tr>
+                      <td>{label}</td>
+                      <td><strong>{p.name}</strong></td>
+                      <td>{p.cycle}</td>
+                      <td>{p.totalPriceRaw || `¥${p.totalPrice}`}{p.cycle === '年付' && p.monthlyAvg ? `（折合约 ¥${p.monthlyAvg.toFixed(2)}/月）` : ''}</td>
+                      <td>{p.monthlyQuotaRaw || p.totalQuotaRaw || '以官网为准'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <p>本站档案暂无可直接比较的无冲突价目，请前往品牌档案查看完整价目与说明。</p>
+          )}
+          {coupon && (
+            <p>
+              公开记录的优惠码：<code>{coupon.code}</code>（{coupon.status}）。该券码来自公开记录或站长提供，本站未在结算页试券，是否有效、折扣多少请在结算时核对。
+            </p>
+          )}
+          <p>
+            预算上建议先看自己每月真实用量：只查资料、刷网页的用户流量需求很低，经常看高清视频或多设备共用才需要更大额度。更多比较可参考
+            <a href="/budget/">按预算选梯子</a>、<a href="/compare/monthly/">月付梯子比较</a>、<a href="/compare/annual/">年付梯子比较</a>
+            与 <a href="/deals/">优惠码整理</a>。
+          </p>
+        </section>
+
+        <!-- 08 -->
+        <section id="risk">
+          <h2>08. 风险提示</h2>
+          <ul>
+            <li>本页不提供任何下载速度数据，也不虚构带宽、丢包率或节点数量。</li>
+            <li>测速只反映上述时间段的延迟，不承诺长期稳定，也不能代表其他时段、其他网络环境。</li>
+            <li>网络服务的价格、节点与规则可能随时变化，请以官网为准，并先购买月付试用。</li>
+            <li>购买与使用网络服务请遵守服务商条款及你所在地的法律法规。</li>
+          </ul>
+        </section>
+
+        <!-- Related -->
+        <section class="related-block">
+          <h2>相关阅读</h2>
+          <ul class="related-list">
+            <li><a href={`/brands/${test.brandId}/`}>{test.brandName}完整品牌档案（价目、优惠、风险与常见问题）</a></li>
+            <li><a href="/speed-tests/">梯子真实测速研究档案总入口（6 组测速对比）</a></li>
+            <li><a href="/ranking/">2027 梯子年度榜单</a> · <a href="/recommend/stable/">稳定梯子推荐</a> · <a href="/recommend/value/">高性价比梯子推荐</a></li>
+            <li><a href="/">返回 2027 梯子推荐首页与套餐价格搜索中心</a></li>
+          </ul>
+          <h3 class="other-title">其他测速时段</h3>
+          <div class="other-grid">
+            {others.map((o: any) => (
+              <a class="other-link" href={`/speed-tests/${o.slug}/`}>
+                <strong>{o.brandName}</strong>
+                <span>{o.timeLabel} · 平均 {o.stats.avg.toFixed(1)} ms</span>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="speed-cta">
+          <h2>下一步</h2>
+          <div class="cta-row">
+            <a class="almanac-btn almanac-btn-primary" href={`/brands/${test.brandId}/`}>查看{test.brandName}品牌档案</a>
+            {brand?.affiliateUrl && (
+              <a class="almanac-btn almanac-btn-secondary" href={brand.affiliateUrl} target="_blank" rel="sponsored nofollow noopener noreferrer">前往官网入口 ↗</a>
+            )}
+            <a class="almanac-btn almanac-btn-outline" href="/">返回梯子推荐首页</a>
+          </div>
+          <p class="aff-note">* 商业披露：官网入口为推广链接，通过其购买本站可能获得佣金，不增加你的支出。</p>
+        </section>
+      </article>
+
+      <div class="almanac-sidebar-col">
+        <Sidebar />
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .speed-article {
+    padding: 2.25rem;
+    border-top: 4px solid var(--primary);
+    min-width: 0;
+  }
+  .speed-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+  }
+  .speed-updated {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+  .speed-h1 {
+    font-size: 2rem;
+    line-height: 1.35;
+    margin: 0 0 1.1rem;
+  }
+  .speed-lead {
+    background: var(--surface-soft);
+    border-left: 4px solid var(--accent);
+    padding: 1rem 1.25rem;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    margin-bottom: 1.5rem;
+  }
+  .lead-label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--primary);
+    margin-bottom: 0.3rem;
+  }
+  .speed-lead p {
+    margin: 0;
+    font-size: 0.97rem;
+    line-height: 1.8;
+  }
+  .speed-toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.9rem;
+    align-items: center;
+    background: #FAF7F2;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.8rem 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+  }
+  .speed-toc a {
+    display: inline-block;
+    padding: 0.4rem 0.1rem;
+  }
+  .speed-article section {
+    scroll-margin-top: 5rem;
+  }
+  .speed-info-table th {
+    width: 8rem;
+    background: var(--surface-soft);
+    white-space: nowrap;
+  }
+  .speed-evidence {
+    margin: 1.25rem 0 0;
+    text-align: center;
+  }
+  .speed-evidence img {
+    margin: 0 auto;
+    max-height: 640px;
+    width: auto;
+    max-width: 100%;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+  .evidence-link {
+    display: inline-block;
+    max-width: 100%;
+  }
+  .image-notes {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    margin: 0.75rem 0;
+  }
+  .speed-evidence figcaption {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+  }
+  .summary-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .s-card {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+  .s-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  .s-val {
+    font-family: var(--font-heading);
+    font-size: 1.55rem;
+    color: var(--secondary);
+    line-height: 1.2;
+  }
+  .s-val small {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-family: var(--font-body);
+    font-weight: 400;
+  }
+  .speed-note {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    margin-top: 0.75rem;
+  }
+  .region-table td, .region-table th {
+    white-space: nowrap;
+  }
+  .bar-cell {
+    min-width: 120px;
+  }
+  .lat-bar {
+    display: block;
+    height: 10px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+  }
+  .lat-none {
+    color: var(--text-muted);
+  }
+  .node-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  .node-chip {
+    font-size: 0.86rem;
+    border-radius: var(--radius-sm);
+    padding: 0.25rem 0.65rem;
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .node-chip.good {
+    border-color: #c8e6c9;
+    background: #f1f8f2;
+    color: var(--success);
+  }
+  .node-chip.warn {
+    border-color: #f0d9d9;
+    background: #fdf5f5;
+    color: var(--danger);
+  }
+  .who-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .who-box {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.15rem;
+  }
+  .who-box h3 {
+    margin-top: 0;
+    font-size: 1.05rem;
+  }
+  .who-box ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    font-size: 0.93rem;
+  }
+  .who-yes {
+    background: #F4F8F4;
+    border-color: #D1E5D5;
+  }
+  .who-yes h3 {
+    color: #2F633E;
+  }
+  .who-no {
+    background: #FDF7F7;
+    border-color: #EEDADA;
+  }
+  .who-no h3 {
+    color: var(--secondary);
+  }
+  .who-tags {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    margin-top: 0.85rem;
+  }
+  .related-list {
+    font-size: 0.95rem;
+  }
+  .other-title {
+    font-size: 1.05rem;
+  }
+  .other-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 0.6rem;
+  }
+  .other-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    background: var(--surface-alt);
+    color: var(--primary-dark);
+    min-width: 0;
+  }
+  .other-link span {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+  .other-link:hover {
+    border-color: var(--accent);
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .aff-note {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.75rem;
+  }
+  @media (max-width: 768px) {
+    .speed-article {
+      padding: 1.25rem;
+    }
+    .speed-h1 {
+      font-size: 1.5rem;
+    }
+    .summary-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .who-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .speed-info-table th {
+      width: 5.5rem;
+    }
+    .cta-row .almanac-btn {
+      flex: 1 1 100%;
+    }
+  }
+</style>

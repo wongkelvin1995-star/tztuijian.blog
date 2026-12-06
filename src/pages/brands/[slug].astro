@@ -4,6 +4,7 @@ import Breadcrumb from '../../components/Breadcrumb.astro';
 import Sidebar from '../../components/Sidebar.astro';
 import LingdongyunNetworkReport from '../../components/LingdongyunNetworkReport.astro';
 import brandsData from '../../data/brands.json';
+import speedTests from '../../data/speed-tests.json';
 
 export async function getStaticPaths() {
   return brandsData.map((brand) => ({
@@ -13,6 +14,7 @@ export async function getStaticPaths() {
 }
 
 const { brand } = Astro.props;
+const brandSpeedTests = (speedTests as any[]).filter((t) => t.brandId === brand.brandId);
 const h = brand.highlights || {};
 const coupon = brand.coupons?.items?.[0];
 const couponCode = coupon?.code || '';
@@ -123,6 +125,24 @@ const articleMeta = {
         </section>
 
         {brand.brandId === 'lingdongyun' && <LingdongyunNetworkReport />}
+
+        {brandSpeedTests.length > 0 && (
+          <section class="dossier-section almanac-card speed-link-box">
+            <h2 class="section-title">本站测速研究档案收录</h2>
+            <p class="section-notice">
+              站长提供的真实测速图已整理为解读页，仅反映对应时间段的延迟，不含下载速度，也不代表长期稳定：
+            </p>
+            <ul>
+              {brandSpeedTests.map((t: any) => (
+                <li>
+                  <a href={`/speed-tests/${t.slug}/`}>{brand.brandName} {t.timeLabel} 梯子测速解读</a>
+                  （{t.stats.nodes} 个节点，平均 {t.stats.avg.toFixed(1)} ms，最低 {t.stats.min} ms，最高 {t.stats.max} ms）
+                </li>
+              ))}
+            </ul>
+            <p class="section-notice"><a href="/speed-tests/">查看全部 6 组测速对照 →</a></p>
+          </section>
+        )}
 
         <!-- Comprehensive Plans & Pricing Table -->
         <section class="dossier-section almanac-card" id="pricing-section">
@@ -643,7 +663,15 @@ const articleMeta = {
   }
   @media (max-width: 768px) {
     .pros-cons-grid, .price-summary-highlights, .tech-specs-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .cta-btn {
+      white-space: normal;
+      width: 100%;
+      text-align: center;
+    }
+    .dossier-aff-box {
+      padding: 0.85rem 1rem;
     }
     .dossier-title {
       font-size: 1.7rem;

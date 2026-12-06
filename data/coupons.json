@@ -75,6 +75,21 @@
     "rawNote": "从公开记录提取券码 flycat888"
   },
   {
+    "brandId": "dalaoyun",
+    "brandName": "大佬云",
+    "affiliateUrl": "https://a01vipaff.dalaoyunaff.com/#/?code=1NKFDD5G",
+    "code": "dly88",
+    "discount": "以结算实测为准",
+    "scope": "适用于常规在售套餐，结算后台输入校验生效",
+    "applicablePlans": "全场常规在售套餐",
+    "excludedPlans": "特殊活动或特价档位以结账为准",
+    "status": "公开记录 · 未试券",
+    "category": "公开记录，当前未试券",
+    "verifiedDate": "2026-11-28",
+    "verified": false,
+    "rawNote": "从公开记录提取券码 dly88"
+  },
+  {
     "brandId": "flyv",
     "brandName": "飞V",
     "affiliateUrl": "https://varnexa.flyvaff.com/#/?code=l1kLW8Sp",
@@ -118,6 +133,21 @@
     "verifiedDate": "2026-11-28",
     "verified": false,
     "rawNote": "从公开记录提取券码 yxr888"
+  },
+  {
+    "brandId": "laddercloud",
+    "brandName": "梯子云",
+    "affiliateUrl": "https://varnexa.ladderaff.com/#/?code=NSTRhs22",
+    "code": "tzy888",
+    "discount": "以结算实测为准",
+    "scope": "适用于常规在售套餐，结算后台输入校验生效",
+    "applicablePlans": "全场常规在售套餐",
+    "excludedPlans": "特殊活动或特价档位以结账为准",
+    "status": "公开记录 · 未试券",
+    "category": "公开记录，当前未试券",
+    "verifiedDate": "2026-11-28",
+    "verified": false,
+    "rawNote": "从公开记录提取券码 tzy888"
   },
   {
     "brandId": "firefly",
@@ -285,6 +315,21 @@
     "rawNote": "从公开记录提取券码 JLY888"
   },
   {
+    "brandId": "guangnianti",
+    "brandName": "光年梯",
+    "affiliateUrl": "https://ggmq.gntaff.com/#/?code=ntDL4Jt7",
+    "code": "GN888",
+    "discount": "以结算实测为准",
+    "scope": "适用于常规在售套餐，结算后台输入校验生效",
+    "applicablePlans": "全场常规在售套餐",
+    "excludedPlans": "特殊活动或特价档位以结账为准",
+    "status": "公开记录 · 未试券",
+    "category": "公开记录，当前未试券",
+    "verifiedDate": "2026-11-28",
+    "verified": false,
+    "rawNote": "从公开记录提取券码 GN888"
+  },
+  {
     "brandId": "yuzhouyun",
     "brandName": "宇宙云",
     "affiliateUrl": "https://wzjc.yuzoucloud.cc/#/?code=5LyV2wPs",
@@ -333,7 +378,7 @@
     "brandId": "edgenova",
     "brandName": "边缘节点",
     "affiliateUrl": "https://work.edgenovaaff.cc/#/?code=nkZgzbw6",
-    "code": "xk808",
+    "code": "VA888",
     "discount": "以结算实测为准",
     "scope": "适用于常规在售套餐，结算后台输入校验生效",
     "applicablePlans": "全场常规在售套餐",
@@ -342,7 +387,22 @@
     "category": "公开记录，当前未试券",
     "verifiedDate": "2026-11-28",
     "verified": false,
-    "rawNote": "从公开记录提取券码 xk808"
+    "rawNote": "从公开记录提取券码 VA888"
+  },
+  {
+    "brandId": "kexinyun",
+    "brandName": "可信云",
+    "affiliateUrl": "https://work.kosingaff.com/#/?code=Ho0l8Dcm",
+    "code": "kxy80",
+    "discount": "以结算实测为准",
+    "scope": "适用于常规在售套餐，结算后台输入校验生效",
+    "applicablePlans": "全场常规在售套餐",
+    "excludedPlans": "特殊活动或特价档位以结账为准",
+    "status": "公开记录 · 未试券",
+    "category": "公开记录，当前未试券",
+    "verifiedDate": "2026-11-28",
+    "verified": false,
+    "rawNote": "从公开记录提取券码 kxy80"
   },
   {
     "brandId": "sujie",
@@ -360,6 +420,66 @@
     "rawNote": "从公开记录提取券码 sujie888"
   },
   {
+    "brandId": "kuaili",
+    "brandName": "快狸",
+    "affiliateUrl": "https://work.kuailicloud.cc/#/?code=Tmt2KQBn",
+    "code": "kuaili996",
+    "discount": "以结算实测为准",
+    "scope": "适用于常规在售套餐，结算后台输入校验生效",
+    "applicablePlans": "全场常规在售套餐",
+    "excludedPlans": "特殊活动或特价档位以结账为准",
+    "status": "公开记录 · 未试券",
+    "category": "公开记录，当前未试券",
+    "verifiedDate": "2026-11-28",
+    "verified": false,
+    "rawNote": "从公开记录提取券码 kuaili996"
+  },
+  {
+    "brandId": "liulianyun",
+    "brandName": "榴莲云",
+    "affiliateUrl": "https://yicrjyds.liulianyunzxcz.sbs/#/?code=7JG5S0RH",
+    "code": "ll88",
+    "discount": "以结算实测为准",
+    "scope": "适用于常规在售套餐，结算后台输入校验生效",
+    "applicablePlans": "全场常规在售套餐",
+    "excludedPlans": "特殊活动或特价档位以结账为准",
+    "status": "公开记录 · 未试券",
+    "category": "公开记录，当前未试券",
+    "verifiedDate": "2026-11-28",
+    "verified": false,
+    "rawNote": "从公开记录提取券码 ll88"
+  },
+  {
+    "brandId": "shandianyun",
+    "brandName": "闪电云",
+    "affiliateUrl": "https://a01vipaff.shandianshuaff.com/#/?code=SEVGoCjd",
+    "code": "sd88",
+    "discount": "以结算实测为准",
+    "scope": "适用于常规在售套餐，结算后台输入校验生效",
+    "applicablePlans": "全场常规在售套餐",
+    "excludedPlans": "特殊活动或特价档位以结账为准",
+    "status": "公开记录 · 未试券",
+    "category": "公开记录，当前未试券",
+    "verifiedDate": "2026-11-28",
+    "verified": false,
+    "rawNote": "从公开记录提取券码 sd88"
+  },
+  {
+    "brandId": "huanqiuyun",
+    "brandName": "环球云",
+    "affiliateUrl": "https://a01vipaff.huanqiutiaff.com/#/?code=VC0t5blF",
+    "code": "HQ66",
+    "discount": "以结算实测为准",
+    "scope": "适用于常规在售套餐，结算后台输入校验生效",
+    "applicablePlans": "全场常规在售套餐",
+    "excludedPlans": "特殊活动或特价档位以结账为准",
+    "status": "公开记录 · 未试券",
+    "category": "公开记录，当前未试券",
+    "verifiedDate": "2026-11-28",
+    "verified": false,
+    "rawNote": "从公开记录提取券码 HQ66"
+  },
+  {
     "brandId": "shenxingyun",
     "brandName": "神行云",
     "affiliateUrl": "https://a01vipaff.shenxingaff.com/#/?code=jPcNagIs",
@@ -373,5 +493,20 @@
     "verifiedDate": "2026-11-28",
     "verified": false,
     "rawNote": "从公开记录提取券码 sx0077"
+  },
+  {
+    "brandId": "yunjieyun",
+    "brandName": "云界云",
+    "affiliateUrl": "https://a01vipaff.yunjiexianaff.com/#/?code=s8G5Saqx",
+    "code": "yjx888",
+    "discount": "以结算实测为准",
+    "scope": "适用于常规在售套餐，结算后台输入校验生效",
+    "applicablePlans": "全场常规在售套餐",
+    "excludedPlans": "特殊活动或特价档位以结账为准",
+    "status": "公开记录 · 未试券",
+    "category": "公开记录，当前未试券",
+    "verifiedDate": "2026-11-28",
+    "verified": false,
+    "rawNote": "从公开记录提取券码 yjx888"
   }
 ]

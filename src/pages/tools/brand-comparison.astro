@@ -267,7 +267,16 @@ const pageDesc = "自由选择 2 至 4 家收录品牌，在同一界面横向�
   }
   @media (max-width: 900px) {
     .picker-row {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+  }
+  @media (max-width: 560px) {
+    .picker-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .tool-select {
+    min-width: 0;
+    max-width: 100%;
   }
 </style>

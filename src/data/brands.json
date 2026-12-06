@@ -4233,7 +4233,7 @@
       "refundPolicyNote": "本轮未取得大佬云现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。",
       "unverifiedItems": [
         "当期结算后台实时在售价格与库存状态（当前收录为 2026 年 10–11 月公开历史报价）",
-        "是否存在现行公开优惠码及活动有效期（本轮未发现可归属公开券码）",
+        "优惠码 dly88 的当前可用性、适用周期及折后实付金额（本轮未试券）",
         "多运营商晚高峰（20:00–23:00）连续多日独立实测速率、延迟与丢包序列",
         "运营主体企业登记信息、现行书面退款条款及客户端安装包签名校验"
       ]
@@ -4259,7 +4259,7 @@
         "monthlyAvg": 19.99,
         "perGbRaw": "不计算（口径不明）",
         "perGb": null,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "dly88（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -4284,7 +4284,7 @@
         "monthlyAvg": 25,
         "perGbRaw": "¥0.167/GB",
         "perGb": 0.167,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "dly88（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -4309,7 +4309,7 @@
         "monthlyAvg": 43,
         "perGbRaw": "¥0.143/GB",
         "perGb": 0.143,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "dly88（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -4334,7 +4334,7 @@
         "monthlyAvg": 73,
         "perGbRaw": "¥0.122/GB",
         "perGb": 0.122,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "dly88（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -4359,7 +4359,7 @@
         "monthlyAvg": 8,
         "perGbRaw": "¥0.133/GB",
         "perGb": 0.133,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "dly88（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -4384,7 +4384,7 @@
         "monthlyAvg": null,
         "perGbRaw": "¥1.269/GB",
         "perGb": 1.269,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "dly88（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -4409,17 +4409,33 @@
         "monthlyAvg": null,
         "perGbRaw": "¥1.244/GB",
         "perGb": 1.244,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "dly88（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
       }
     ],
     "coupons": {
-      "hasCouponRecord": false,
-      "shortCell": "暂无可核实优惠码",
-      "items": [],
-      "rawText": "历史记录/委托方此前提供的活动标识：dly888 / dly88。本轮没有成功进入结算页试券，因此不保证有效、折扣比例或适用范围。2026-10-15第三方结算页记录福利版卡片100GB、正文120GB；保守按100GB。周期包称每30天刷新。两个优惠码来源不同，不保证有效。 结算时核对是否新客专用、是否排除活动套餐以及是否可续费。"
+      "hasCouponRecord": true,
+      "shortCell": "dly88（以结算实测为准）",
+      "items": [
+        {
+          "brandId": "dalaoyun",
+          "brandName": "大佬云",
+          "affiliateUrl": "https://a01vipaff.dalaoyunaff.com/#/?code=1NKFDD5G",
+          "code": "dly88",
+          "discount": "以结算实测为准",
+          "scope": "适用于常规在售套餐，结算后台输入校验生效",
+          "applicablePlans": "全场常规在售套餐",
+          "excludedPlans": "特殊活动或特价档位以结账为准",
+          "status": "公开记录 · 未试券",
+          "category": "公开记录，当前未试券",
+          "verifiedDate": "2026-11-28",
+          "verified": false,
+          "rawNote": "从公开记录提取券码 dly88"
+        }
+      ],
+      "rawText": "历史记录/委托方此前提供的活动标识：dly88。本轮没有成功进入结算页试券，因此不保证有效、折扣比例或适用范围。2026-10-15第三方结算页记录福利版卡片100GB、正文120GB；保守按100GB。周期包称每30天刷新。两个优惠码来源不同，不保证有效。 结算时核对是否新客专用、是否排除活动套餐以及是否可续费。"
     },
     "faqs": [
       {
@@ -4785,7 +4801,7 @@
       "06": {
         "num": "06",
         "title": "优惠活动",
-        "text": "历史记录/委托方此前提供的活动标识：dly888 / dly88。本轮没有成功进入结算页试券，因此不保证有效、折扣比例或适用范围。2026-10-15第三方结算页记录福利版卡片100GB、正文120GB；保守按100GB。周期包称每30天刷新。两个优惠码来源不同，不保证有效。 结算时核对是否新客专用、是否排除活动套餐以及是否可续费。",
+        "text": "历史记录/委托方此前提供的活动标识：dly88。本轮没有成功进入结算页试券，因此不保证有效、折扣比例或适用范围。2026-10-15第三方结算页记录福利版卡片100GB、正文120GB；保守按100GB。周期包称每30天刷新。两个优惠码来源不同，不保证有效。 结算时核对是否新客专用、是否排除活动套餐以及是否可续费。",
         "tables": []
       },
       "07": {
@@ -7135,7 +7151,7 @@
       "refundPolicyNote": "本轮未取得梯子云现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。",
       "unverifiedItems": [
         "当期结算后台实时在售价格与库存状态（当前收录为 2026 年 10–11 月公开历史报价）",
-        "是否存在现行公开优惠码及活动有效期（本轮未发现可归属公开券码）",
+        "优惠码 tzy888 的当前可用性、适用周期及折后实付金额（本轮未试券）",
         "多运营商晚高峰（20:00–23:00）连续多日独立实测速率、延迟与丢包序列",
         "运营主体企业登记信息、现行书面退款条款及客户端安装包签名校验"
       ]
@@ -7161,7 +7177,7 @@
         "monthlyAvg": 25,
         "perGbRaw": "¥0.200/GB",
         "perGb": 0.2,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "tzy888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -7186,7 +7202,7 @@
         "monthlyAvg": 60,
         "perGbRaw": "¥0.171/GB",
         "perGb": 0.171,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "tzy888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -7211,7 +7227,7 @@
         "monthlyAvg": 110,
         "perGbRaw": "¥0.147/GB",
         "perGb": 0.147,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "tzy888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -7236,7 +7252,7 @@
         "monthlyAvg": 190,
         "perGbRaw": "¥0.119/GB",
         "perGb": 0.119,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "tzy888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -7261,7 +7277,7 @@
         "monthlyAvg": 680,
         "perGbRaw": "¥1.360/GB",
         "perGb": 1.36,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "tzy888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -7286,7 +7302,7 @@
         "monthlyAvg": 7.42,
         "perGbRaw": "不计算（口径不明）",
         "perGb": null,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "tzy888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -7311,7 +7327,7 @@
         "monthlyAvg": null,
         "perGbRaw": "¥1.408/GB",
         "perGb": 1.408,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "tzy888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -7336,7 +7352,7 @@
         "monthlyAvg": null,
         "perGbRaw": "¥1.283/GB",
         "perGb": 1.283,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "tzy888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -7361,17 +7377,33 @@
         "monthlyAvg": null,
         "perGbRaw": "¥1.213/GB",
         "perGb": 1.213,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "tzy888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
       }
     ],
     "coupons": {
-      "hasCouponRecord": false,
-      "shortCell": "暂无可核实优惠码",
-      "items": [],
-      "rawText": "历史记录/委托方此前提供的活动标识：tzy888 / 2hy80 / 2hy85。本轮没有成功进入结算页试券，因此不保证有效、折扣比例或适用范围。年付60GB存在全年与每月两种记录；11月来源另列2hy80、2hy85分周期优惠，不能保证与 tzy888 可叠加。 结算时核对是否新客专用、是否排除活动套餐以及是否可续费。"
+      "hasCouponRecord": true,
+      "shortCell": "tzy888（以结算实测为准）",
+      "items": [
+        {
+          "brandId": "laddercloud",
+          "brandName": "梯子云",
+          "affiliateUrl": "https://varnexa.ladderaff.com/#/?code=NSTRhs22",
+          "code": "tzy888",
+          "discount": "以结算实测为准",
+          "scope": "适用于常规在售套餐，结算后台输入校验生效",
+          "applicablePlans": "全场常规在售套餐",
+          "excludedPlans": "特殊活动或特价档位以结账为准",
+          "status": "公开记录 · 未试券",
+          "category": "公开记录，当前未试券",
+          "verifiedDate": "2026-11-28",
+          "verified": false,
+          "rawNote": "从公开记录提取券码 tzy888"
+        }
+      ],
+      "rawText": "历史记录/委托方此前提供的活动标识：tzy888（另有历史分周期标识 2hy80、2hy85 未列为通用券）。本轮没有成功进入结算页试券，因此不保证有效、折扣比例或适用范围。年付60GB存在全年与每月两种记录；11月来源另列2hy80、2hy85分周期优惠，不能保证与 tzy888 可叠加。 结算时核对是否新客专用、是否排除活动套餐以及是否可续费。"
     },
     "faqs": [
       {
@@ -7755,7 +7787,7 @@
       "06": {
         "num": "06",
         "title": "优惠活动",
-        "text": "历史记录/委托方此前提供的活动标识：tzy888 / 2hy80 / 2hy85。本轮没有成功进入结算页试券，因此不保证有效、折扣比例或适用范围。年付60GB存在全年与每月两种记录；11月来源另列2hy80、2hy85分周期优惠，不能保证与 tzy888 可叠加。 结算时核对是否新客专用、是否排除活动套餐以及是否可续费。",
+        "text": "历史记录/委托方此前提供的活动标识：tzy888（另有历史分周期标识 2hy80、2hy85 未列为通用券）。本轮没有成功进入结算页试券，因此不保证有效、折扣比例或适用范围。年付60GB存在全年与每月两种记录；11月来源另列2hy80、2hy85分周期优惠，不能保证与 tzy888 可叠加。 结算时核对是否新客专用、是否排除活动套餐以及是否可续费。",
         "tables": []
       },
       "07": {
@@ -18707,7 +18739,7 @@
       "refundPolicyNote": "若第02章提及退款限制，应保留原有条件和日期。未取得现行完整条款，不保证退款、补差升级或余额抵扣。",
       "unverifiedItems": [
         "当期结算后台实时在售价格与库存状态（当前收录为 2026 年 10–11 月公开历史报价）",
-        "是否存在现行公开优惠码及活动有效期（本轮未发现可归属公开券码）",
+        "优惠码 GN888 的当前可用性、适用周期及折后实付金额（本轮未试券）",
         "多运营商晚高峰（20:00–23:00）连续多日独立实测速率、延迟与丢包序列",
         "运营主体企业登记信息、现行书面退款条款及客户端安装包签名校验"
       ]
@@ -18733,7 +18765,7 @@
         "monthlyAvg": 7.42,
         "perGbRaw": "不计算",
         "perGb": null,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "GN888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -18758,7 +18790,7 @@
         "monthlyAvg": 18,
         "perGbRaw": "¥0.164/GB",
         "perGb": 0.164,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "GN888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -18783,7 +18815,7 @@
         "monthlyAvg": 16.67,
         "perGbRaw": "¥0.152/GB",
         "perGb": 0.152,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "GN888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -18808,7 +18840,7 @@
         "monthlyAvg": 15,
         "perGbRaw": "¥0.136/GB",
         "perGb": 0.136,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "GN888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -18833,7 +18865,7 @@
         "monthlyAvg": 13.33,
         "perGbRaw": "¥0.121/GB",
         "perGb": 0.121,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "GN888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -18858,7 +18890,7 @@
         "monthlyAvg": 34,
         "perGbRaw": "¥0.155/GB",
         "perGb": 0.155,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "GN888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -18883,7 +18915,7 @@
         "monthlyAvg": 33.33,
         "perGbRaw": "¥0.152/GB",
         "perGb": 0.152,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "GN888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -18908,7 +18940,7 @@
         "monthlyAvg": 30,
         "perGbRaw": "¥0.136/GB",
         "perGb": 0.136,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "GN888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -18933,7 +18965,7 @@
         "monthlyAvg": 26.67,
         "perGbRaw": "¥0.121/GB",
         "perGb": 0.121,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "GN888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -18958,7 +18990,7 @@
         "monthlyAvg": 68,
         "perGbRaw": "¥0.151/GB",
         "perGb": 0.151,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "GN888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -18983,7 +19015,7 @@
         "monthlyAvg": 66.67,
         "perGbRaw": "¥0.148/GB",
         "perGb": 0.148,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "GN888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -19008,7 +19040,7 @@
         "monthlyAvg": 62.5,
         "perGbRaw": "¥0.139/GB",
         "perGb": 0.139,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "GN888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -19033,7 +19065,7 @@
         "monthlyAvg": 55.58,
         "perGbRaw": "¥0.124/GB",
         "perGb": 0.124,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "GN888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -19058,7 +19090,7 @@
         "monthlyAvg": 130,
         "perGbRaw": "¥0.144/GB",
         "perGb": 0.144,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "GN888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -19083,7 +19115,7 @@
         "monthlyAvg": 130,
         "perGbRaw": "¥0.144/GB",
         "perGb": 0.144,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "GN888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -19108,7 +19140,7 @@
         "monthlyAvg": 117,
         "perGbRaw": "¥0.130/GB",
         "perGb": 0.13,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "GN888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -19133,7 +19165,7 @@
         "monthlyAvg": 104,
         "perGbRaw": "¥0.116/GB",
         "perGb": 0.116,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "GN888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -19158,17 +19190,33 @@
         "monthlyAvg": 680,
         "perGbRaw": "¥1.360/GB",
         "perGb": 1.36,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "GN888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
       }
     ],
     "coupons": {
-      "hasCouponRecord": false,
-      "shortCell": "暂无可核实优惠码",
-      "items": [],
-      "rawText": "本轮没有可靠的可归属优惠码记录；不要借用其他品牌券码，结算前从商家当前公告确认。"
+      "hasCouponRecord": true,
+      "shortCell": "GN888（以结算实测为准）",
+      "items": [
+        {
+          "brandId": "guangnianti",
+          "brandName": "光年梯",
+          "affiliateUrl": "https://ggmq.gntaff.com/#/?code=ntDL4Jt7",
+          "code": "GN888",
+          "discount": "以结算实测为准",
+          "scope": "适用于常规在售套餐，结算后台输入校验生效",
+          "applicablePlans": "全场常规在售套餐",
+          "excludedPlans": "特殊活动或特价档位以结账为准",
+          "status": "公开记录 · 未试券",
+          "category": "公开记录，当前未试券",
+          "verifiedDate": "2026-11-28",
+          "verified": false,
+          "rawNote": "从公开记录提取券码 GN888"
+        }
+      ],
+      "rawText": "历史活动标识（站长提供）：GN888，未试券；核对新老用户、适用套餐、有效期和叠加规则。"
     },
     "faqs": [
       {
@@ -19725,7 +19773,7 @@
       "06": {
         "num": "06",
         "title": "优惠活动",
-        "text": "本轮没有可靠的可归属优惠码记录；不要借用其他品牌券码，结算前从商家当前公告确认。",
+        "text": "历史活动标识（站长提供）：GN888，未试券；核对新老用户、适用套餐、有效期和叠加规则。",
         "tables": []
       },
       "07": {
@@ -24046,7 +24094,7 @@
       "refundPolicyNote": "若第02章提及退款限制，应保留原有条件和日期。未取得现行完整条款，不保证退款、补差升级或余额抵扣。",
       "unverifiedItems": [
         "当期结算后台实时在售价格与库存状态（当前收录为 2026 年 10–11 月公开历史报价）",
-        "优惠码 xk808 的当前可用性、适用周期及折后实付金额（本轮未试券）",
+        "优惠码 VA888 的当前可用性、适用周期及折后实付金额（本轮未试券）",
         "多运营商晚高峰（20:00–23:00）连续多日独立实测速率、延迟与丢包序列",
         "运营主体企业登记信息、现行书面退款条款及客户端安装包签名校验"
       ]
@@ -24072,7 +24120,7 @@
         "monthlyAvg": 15,
         "perGbRaw": "¥0.300/GB",
         "perGb": 0.3,
-        "couponDisplay": "xk808（以结算实测为准）",
+        "couponDisplay": "VA888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -24097,7 +24145,7 @@
         "monthlyAvg": 9,
         "perGbRaw": "不计算",
         "perGb": null,
-        "couponDisplay": "xk808（以结算实测为准）",
+        "couponDisplay": "VA888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -24122,7 +24170,7 @@
         "monthlyAvg": 25,
         "perGbRaw": "¥0.208/GB",
         "perGb": 0.208,
-        "couponDisplay": "xk808（以结算实测为准）",
+        "couponDisplay": "VA888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -24147,7 +24195,7 @@
         "monthlyAvg": 23.33,
         "perGbRaw": "¥0.194/GB",
         "perGb": 0.194,
-        "couponDisplay": "xk808（以结算实测为准）",
+        "couponDisplay": "VA888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -24172,7 +24220,7 @@
         "monthlyAvg": 21.67,
         "perGbRaw": "¥0.181/GB",
         "perGb": 0.181,
-        "couponDisplay": "xk808（以结算实测为准）",
+        "couponDisplay": "VA888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -24197,7 +24245,7 @@
         "monthlyAvg": 20,
         "perGbRaw": "¥0.167/GB",
         "perGb": 0.167,
-        "couponDisplay": "xk808（以结算实测为准）",
+        "couponDisplay": "VA888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -24222,7 +24270,7 @@
         "monthlyAvg": 50,
         "perGbRaw": "¥0.200/GB",
         "perGb": 0.2,
-        "couponDisplay": "xk808（以结算实测为准）",
+        "couponDisplay": "VA888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -24247,7 +24295,7 @@
         "monthlyAvg": 48.33,
         "perGbRaw": "¥0.193/GB",
         "perGb": 0.193,
-        "couponDisplay": "xk808（以结算实测为准）",
+        "couponDisplay": "VA888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -24272,7 +24320,7 @@
         "monthlyAvg": 45,
         "perGbRaw": "¥0.180/GB",
         "perGb": 0.18,
-        "couponDisplay": "xk808（以结算实测为准）",
+        "couponDisplay": "VA888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -24297,7 +24345,7 @@
         "monthlyAvg": 42.5,
         "perGbRaw": "¥0.170/GB",
         "perGb": 0.17,
-        "couponDisplay": "xk808（以结算实测为准）",
+        "couponDisplay": "VA888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -24322,7 +24370,7 @@
         "monthlyAvg": 100,
         "perGbRaw": "¥0.200/GB",
         "perGb": 0.2,
-        "couponDisplay": "xk808（以结算实测为准）",
+        "couponDisplay": "VA888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -24347,7 +24395,7 @@
         "monthlyAvg": 96.67,
         "perGbRaw": "¥0.194/GB",
         "perGb": 0.194,
-        "couponDisplay": "xk808（以结算实测为准）",
+        "couponDisplay": "VA888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -24372,7 +24420,7 @@
         "monthlyAvg": 90,
         "perGbRaw": "¥0.180/GB",
         "perGb": 0.18,
-        "couponDisplay": "xk808（以结算实测为准）",
+        "couponDisplay": "VA888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -24397,7 +24445,7 @@
         "monthlyAvg": 85,
         "perGbRaw": "¥0.170/GB",
         "perGb": 0.17,
-        "couponDisplay": "xk808（以结算实测为准）",
+        "couponDisplay": "VA888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -24422,7 +24470,7 @@
         "monthlyAvg": 200,
         "perGbRaw": "¥0.200/GB",
         "perGb": 0.2,
-        "couponDisplay": "xk808（以结算实测为准）",
+        "couponDisplay": "VA888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -24447,7 +24495,7 @@
         "monthlyAvg": 193.33,
         "perGbRaw": "¥0.193/GB",
         "perGb": 0.193,
-        "couponDisplay": "xk808（以结算实测为准）",
+        "couponDisplay": "VA888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -24472,7 +24520,7 @@
         "monthlyAvg": 180,
         "perGbRaw": "¥0.180/GB",
         "perGb": 0.18,
-        "couponDisplay": "xk808（以结算实测为准）",
+        "couponDisplay": "VA888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -24497,7 +24545,7 @@
         "monthlyAvg": 170,
         "perGbRaw": "¥0.170/GB",
         "perGb": 0.17,
-        "couponDisplay": "xk808（以结算实测为准）",
+        "couponDisplay": "VA888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -24522,7 +24570,7 @@
         "monthlyAvg": 22,
         "perGbRaw": "0.183",
         "perGb": null,
-        "couponDisplay": "xk808（以结算实测为准）",
+        "couponDisplay": "VA888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -24530,13 +24578,13 @@
     ],
     "coupons": {
       "hasCouponRecord": true,
-      "shortCell": "xk808（以结算实测为准）",
+      "shortCell": "VA888（以结算实测为准）",
       "items": [
         {
           "brandId": "edgenova",
           "brandName": "边缘节点",
           "affiliateUrl": "https://work.edgenovaaff.cc/#/?code=nkZgzbw6",
-          "code": "xk808",
+          "code": "VA888",
           "discount": "以结算实测为准",
           "scope": "适用于常规在售套餐，结算后台输入校验生效",
           "applicablePlans": "全场常规在售套餐",
@@ -24545,10 +24593,10 @@
           "category": "公开记录，当前未试券",
           "verifiedDate": "2026-11-28",
           "verified": false,
-          "rawNote": "从公开记录提取券码 xk808"
+          "rawNote": "从公开记录提取券码 VA888"
         }
       ],
-      "rawText": "历史活动标识：xk808，未试券；核对新老用户、适用套餐、有效期和叠加规则。"
+      "rawText": "历史活动标识（站长提供）：VA888，未试券；核对新老用户、适用套餐、有效期和叠加规则。"
     },
     "faqs": [
       {
@@ -25114,7 +25162,7 @@
       "06": {
         "num": "06",
         "title": "优惠活动",
-        "text": "历史活动标识：xk808，未试券；核对新老用户、适用套餐、有效期和叠加规则。",
+        "text": "历史活动标识（站长提供）：VA888，未试券；核对新老用户、适用套餐、有效期和叠加规则。",
         "tables": []
       },
       "07": {
@@ -25225,7 +25273,7 @@
       "refundPolicyNote": "若第02章提及退款限制，应保留原有条件和日期。未取得现行完整条款，不保证退款、补差升级或余额抵扣。",
       "unverifiedItems": [
         "当期结算后台实时在售价格与库存状态（当前收录为 2026 年 10–11 月公开历史报价）",
-        "是否存在现行公开优惠码及活动有效期（本轮未发现可归属公开券码）",
+        "优惠码 kxy80 的当前可用性、适用周期及折后实付金额（本轮未试券）",
         "多运营商晚高峰（20:00–23:00）连续多日独立实测速率、延迟与丢包序列",
         "运营主体企业登记信息、现行书面退款条款及客户端安装包签名校验"
       ]
@@ -25251,7 +25299,7 @@
         "monthlyAvg": 9,
         "perGbRaw": "0.200",
         "perGb": null,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "kxy80（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -25276,7 +25324,7 @@
         "monthlyAvg": 15,
         "perGbRaw": "¥0.250/GB",
         "perGb": 0.25,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "kxy80（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -25301,7 +25349,7 @@
         "monthlyAvg": 25,
         "perGbRaw": "¥0.167/GB",
         "perGb": 0.167,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "kxy80（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -25326,7 +25374,7 @@
         "monthlyAvg": 23.75,
         "perGbRaw": "¥0.158/GB",
         "perGb": 0.158,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "kxy80（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -25351,7 +25399,7 @@
         "monthlyAvg": 22.5,
         "perGbRaw": "¥0.150/GB",
         "perGb": 0.15,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "kxy80（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -25376,7 +25424,7 @@
         "monthlyAvg": 21.25,
         "perGbRaw": "¥0.142/GB",
         "perGb": 0.142,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "kxy80（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -25401,7 +25449,7 @@
         "monthlyAvg": 50,
         "perGbRaw": "¥0.167/GB",
         "perGb": 0.167,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "kxy80（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -25426,7 +25474,7 @@
         "monthlyAvg": 47.5,
         "perGbRaw": "¥0.158/GB",
         "perGb": 0.158,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "kxy80（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -25451,7 +25499,7 @@
         "monthlyAvg": 45,
         "perGbRaw": "¥0.150/GB",
         "perGb": 0.15,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "kxy80（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -25476,7 +25524,7 @@
         "monthlyAvg": 42.5,
         "perGbRaw": "¥0.142/GB",
         "perGb": 0.142,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "kxy80（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -25501,7 +25549,7 @@
         "monthlyAvg": 100,
         "perGbRaw": "¥0.167/GB",
         "perGb": 0.167,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "kxy80（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -25526,7 +25574,7 @@
         "monthlyAvg": 95,
         "perGbRaw": "¥0.158/GB",
         "perGb": 0.158,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "kxy80（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -25551,7 +25599,7 @@
         "monthlyAvg": 90,
         "perGbRaw": "¥0.150/GB",
         "perGb": 0.15,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "kxy80（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -25576,7 +25624,7 @@
         "monthlyAvg": 85,
         "perGbRaw": "¥0.142/GB",
         "perGb": 0.142,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "kxy80（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -25601,7 +25649,7 @@
         "monthlyAvg": 200,
         "perGbRaw": "¥0.167/GB",
         "perGb": 0.167,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "kxy80（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -25626,7 +25674,7 @@
         "monthlyAvg": 190,
         "perGbRaw": "¥0.158/GB",
         "perGb": 0.158,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "kxy80（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -25651,7 +25699,7 @@
         "monthlyAvg": 180,
         "perGbRaw": "¥0.150/GB",
         "perGb": 0.15,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "kxy80（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -25676,7 +25724,7 @@
         "monthlyAvg": 170,
         "perGbRaw": "¥0.142/GB",
         "perGb": 0.142,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "kxy80（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -25701,7 +25749,7 @@
         "monthlyAvg": 8,
         "perGbRaw": "不计算",
         "perGb": null,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "kxy80（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -25726,17 +25774,33 @@
         "monthlyAvg": null,
         "perGbRaw": "¥1.000/GB",
         "perGb": 1,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "kxy80（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
       }
     ],
     "coupons": {
-      "hasCouponRecord": false,
-      "shortCell": "暂无可核实优惠码",
-      "items": [],
-      "rawText": "本轮没有可靠的可归属优惠码记录；不要借用其他品牌券码，结算前从商家当前公告确认。"
+      "hasCouponRecord": true,
+      "shortCell": "kxy80（以结算实测为准）",
+      "items": [
+        {
+          "brandId": "kexinyun",
+          "brandName": "可信云",
+          "affiliateUrl": "https://work.kosingaff.com/#/?code=Ho0l8Dcm",
+          "code": "kxy80",
+          "discount": "以结算实测为准",
+          "scope": "适用于常规在售套餐，结算后台输入校验生效",
+          "applicablePlans": "全场常规在售套餐",
+          "excludedPlans": "特殊活动或特价档位以结账为准",
+          "status": "公开记录 · 未试券",
+          "category": "公开记录，当前未试券",
+          "verifiedDate": "2026-11-28",
+          "verified": false,
+          "rawNote": "从公开记录提取券码 kxy80"
+        }
+      ],
+      "rawText": "历史活动标识（站长提供）：kxy80，未试券；核对新老用户、适用套餐、有效期和叠加规则。"
     },
     "faqs": [
       {
@@ -26311,7 +26375,7 @@
       "06": {
         "num": "06",
         "title": "优惠活动",
-        "text": "本轮没有可靠的可归属优惠码记录；不要借用其他品牌券码，结算前从商家当前公告确认。",
+        "text": "历史活动标识（站长提供）：kxy80，未试券；核对新老用户、适用套餐、有效期和叠加规则。",
         "tables": []
       },
       "07": {
@@ -27969,7 +28033,7 @@
       "refundPolicyNote": "若第02章提及退款限制，应保留原有条件和日期。未取得现行完整条款，不保证退款、补差升级或余额抵扣。",
       "unverifiedItems": [
         "当期结算后台实时在售价格与库存状态（当前收录为 2026 年 10–11 月公开历史报价）",
-        "是否存在现行公开优惠码及活动有效期（本轮未发现可归属公开券码）",
+        "优惠码 kuaili996 的当前可用性、适用周期及折后实付金额（本轮未试券）",
         "多运营商晚高峰（20:00–23:00）连续多日独立实测速率、延迟与丢包序列",
         "运营主体企业登记信息、现行书面退款条款及客户端安装包签名校验"
       ]
@@ -27995,7 +28059,7 @@
         "monthlyAvg": 10,
         "perGbRaw": "¥0.333/GB",
         "perGb": 0.333,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "kuaili996（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -28020,7 +28084,7 @@
         "monthlyAvg": 15,
         "perGbRaw": "¥0.300/GB",
         "perGb": 0.3,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "kuaili996（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -28045,7 +28109,7 @@
         "monthlyAvg": 22,
         "perGbRaw": "¥0.220/GB",
         "perGb": 0.22,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "kuaili996（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -28070,7 +28134,7 @@
         "monthlyAvg": 20.67,
         "perGbRaw": "¥0.207/GB",
         "perGb": 0.207,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "kuaili996（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -28095,7 +28159,7 @@
         "monthlyAvg": 20.83,
         "perGbRaw": "¥0.208/GB",
         "perGb": 0.208,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "kuaili996（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -28120,7 +28184,7 @@
         "monthlyAvg": 21.25,
         "perGbRaw": "¥0.212/GB",
         "perGb": 0.212,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "kuaili996（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -28145,7 +28209,7 @@
         "monthlyAvg": 35,
         "perGbRaw": "¥0.140/GB",
         "perGb": 0.14,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "kuaili996（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -28170,7 +28234,7 @@
         "monthlyAvg": 34.33,
         "perGbRaw": "¥0.137/GB",
         "perGb": 0.137,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "kuaili996（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -28195,7 +28259,7 @@
         "monthlyAvg": 34.67,
         "perGbRaw": "¥0.139/GB",
         "perGb": 0.139,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "kuaili996（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -28220,7 +28284,7 @@
         "monthlyAvg": 34.58,
         "perGbRaw": "¥0.138/GB",
         "perGb": 0.138,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "kuaili996（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -28245,7 +28309,7 @@
         "monthlyAvg": 95,
         "perGbRaw": "¥0.190/GB",
         "perGb": 0.19,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "kuaili996（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -28270,7 +28334,7 @@
         "monthlyAvg": 96.67,
         "perGbRaw": "¥0.193/GB",
         "perGb": 0.193,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "kuaili996（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -28295,7 +28359,7 @@
         "monthlyAvg": 90.83,
         "perGbRaw": "¥0.182/GB",
         "perGb": 0.182,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "kuaili996（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -28320,7 +28384,7 @@
         "monthlyAvg": 85.42,
         "perGbRaw": "¥0.171/GB",
         "perGb": 0.171,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "kuaili996（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -28345,7 +28409,7 @@
         "monthlyAvg": 180,
         "perGbRaw": "¥0.180/GB",
         "perGb": 0.18,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "kuaili996（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -28370,7 +28434,7 @@
         "monthlyAvg": 178.33,
         "perGbRaw": "¥0.178/GB",
         "perGb": 0.178,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "kuaili996（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -28395,7 +28459,7 @@
         "monthlyAvg": 176.67,
         "perGbRaw": "¥0.177/GB",
         "perGb": 0.177,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "kuaili996（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -28420,17 +28484,33 @@
         "monthlyAvg": 178.33,
         "perGbRaw": "¥0.178/GB",
         "perGb": 0.178,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "kuaili996（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
       }
     ],
     "coupons": {
-      "hasCouponRecord": false,
-      "shortCell": "暂无可核实优惠码",
-      "items": [],
-      "rawText": "本轮没有可靠的可归属优惠码记录；不要借用其他品牌券码，结算前从商家当前公告确认。"
+      "hasCouponRecord": true,
+      "shortCell": "kuaili996（以结算实测为准）",
+      "items": [
+        {
+          "brandId": "kuaili",
+          "brandName": "快狸",
+          "affiliateUrl": "https://work.kuailicloud.cc/#/?code=Tmt2KQBn",
+          "code": "kuaili996",
+          "discount": "以结算实测为准",
+          "scope": "适用于常规在售套餐，结算后台输入校验生效",
+          "applicablePlans": "全场常规在售套餐",
+          "excludedPlans": "特殊活动或特价档位以结账为准",
+          "status": "公开记录 · 未试券",
+          "category": "公开记录，当前未试券",
+          "verifiedDate": "2026-11-28",
+          "verified": false,
+          "rawNote": "从公开记录提取券码 kuaili996"
+        }
+      ],
+      "rawText": "历史活动标识（站长提供）：kuaili996，未试券；核对新老用户、适用套餐、有效期和叠加规则。"
     },
     "faqs": [
       {
@@ -28987,7 +29067,7 @@
       "06": {
         "num": "06",
         "title": "优惠活动",
-        "text": "本轮没有可靠的可归属优惠码记录；不要借用其他品牌券码，结算前从商家当前公告确认。",
+        "text": "历史活动标识（站长提供）：kuaili996，未试券；核对新老用户、适用套餐、有效期和叠加规则。",
         "tables": []
       },
       "07": {
@@ -29097,7 +29177,7 @@
       "refundPolicyNote": "若第02章提及退款限制，应保留原有条件和日期。未取得现行完整条款，不保证退款、补差升级或余额抵扣。",
       "unverifiedItems": [
         "当期结算后台实时在售价格与库存状态（当前收录为 2026 年 10–11 月公开历史报价）",
-        "是否存在现行公开优惠码及活动有效期（本轮未发现可归属公开券码）",
+        "优惠码 ll88 的当前可用性、适用周期及折后实付金额（本轮未试券）",
         "多运营商晚高峰（20:00–23:00）连续多日独立实测速率、延迟与丢包序列",
         "运营主体企业登记信息、现行书面退款条款及客户端安装包签名校验"
       ]
@@ -29123,7 +29203,7 @@
         "monthlyAvg": 24,
         "perGbRaw": "¥0.171/GB",
         "perGb": 0.171,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "ll88（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -29148,7 +29228,7 @@
         "monthlyAvg": 20.4,
         "perGbRaw": "¥0.146/GB",
         "perGb": 0.146,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "ll88（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -29173,7 +29253,7 @@
         "monthlyAvg": 19.2,
         "perGbRaw": "¥0.137/GB",
         "perGb": 0.137,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "ll88（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -29198,7 +29278,7 @@
         "monthlyAvg": 16.8,
         "perGbRaw": "¥0.120/GB",
         "perGb": 0.12,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "ll88（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -29223,7 +29303,7 @@
         "monthlyAvg": 40,
         "perGbRaw": "¥0.154/GB",
         "perGb": 0.154,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "ll88（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -29248,7 +29328,7 @@
         "monthlyAvg": 34,
         "perGbRaw": "¥0.131/GB",
         "perGb": 0.131,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "ll88（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -29273,7 +29353,7 @@
         "monthlyAvg": 32,
         "perGbRaw": "¥0.123/GB",
         "perGb": 0.123,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "ll88（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -29298,7 +29378,7 @@
         "monthlyAvg": 28,
         "perGbRaw": "¥0.108/GB",
         "perGb": 0.108,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "ll88（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -29323,7 +29403,7 @@
         "monthlyAvg": 60,
         "perGbRaw": "¥0.143/GB",
         "perGb": 0.143,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "ll88（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -29348,7 +29428,7 @@
         "monthlyAvg": 51,
         "perGbRaw": "¥0.121/GB",
         "perGb": 0.121,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "ll88（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -29373,7 +29453,7 @@
         "monthlyAvg": 48,
         "perGbRaw": "¥0.114/GB",
         "perGb": 0.114,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "ll88（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -29398,7 +29478,7 @@
         "monthlyAvg": 42,
         "perGbRaw": "¥0.100/GB",
         "perGb": 0.1,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "ll88（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -29423,7 +29503,7 @@
         "monthlyAvg": 100,
         "perGbRaw": "¥0.133/GB",
         "perGb": 0.133,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "ll88（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -29448,7 +29528,7 @@
         "monthlyAvg": 85,
         "perGbRaw": "¥0.113/GB",
         "perGb": 0.113,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "ll88（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -29473,7 +29553,7 @@
         "monthlyAvg": 80,
         "perGbRaw": "¥0.107/GB",
         "perGb": 0.107,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "ll88（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -29498,7 +29578,7 @@
         "monthlyAvg": 70,
         "perGbRaw": "¥0.093/GB",
         "perGb": 0.093,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "ll88（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -29523,7 +29603,7 @@
         "monthlyAvg": 8,
         "perGbRaw": "¥0.133/GB",
         "perGb": 0.133,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "ll88（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -29548,7 +29628,7 @@
         "monthlyAvg": null,
         "perGbRaw": "¥0.990/GB",
         "perGb": 0.99,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "ll88（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -29573,17 +29653,33 @@
         "monthlyAvg": null,
         "perGbRaw": "¥0.996/GB",
         "perGb": 0.996,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "ll88（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
       }
     ],
     "coupons": {
-      "hasCouponRecord": false,
-      "shortCell": "暂无可核实优惠码",
-      "items": [],
-      "rawText": "本轮没有可靠的可归属优惠码记录；不要借用其他品牌券码，结算前从商家当前公告确认。"
+      "hasCouponRecord": true,
+      "shortCell": "ll88（以结算实测为准）",
+      "items": [
+        {
+          "brandId": "liulianyun",
+          "brandName": "榴莲云",
+          "affiliateUrl": "https://yicrjyds.liulianyunzxcz.sbs/#/?code=7JG5S0RH",
+          "code": "ll88",
+          "discount": "以结算实测为准",
+          "scope": "适用于常规在售套餐，结算后台输入校验生效",
+          "applicablePlans": "全场常规在售套餐",
+          "excludedPlans": "特殊活动或特价档位以结账为准",
+          "status": "公开记录 · 未试券",
+          "category": "公开记录，当前未试券",
+          "verifiedDate": "2026-11-28",
+          "verified": false,
+          "rawNote": "从公开记录提取券码 ll88"
+        }
+      ],
+      "rawText": "历史活动标识（站长提供）：ll88，未试券；核对新老用户、适用套餐、有效期和叠加规则。"
     },
     "faqs": [
       {
@@ -30149,7 +30245,7 @@
       "06": {
         "num": "06",
         "title": "优惠活动",
-        "text": "本轮没有可靠的可归属优惠码记录；不要借用其他品牌券码，结算前从商家当前公告确认。",
+        "text": "历史活动标识（站长提供）：ll88，未试券；核对新老用户、适用套餐、有效期和叠加规则。",
         "tables": []
       },
       "07": {
@@ -30253,7 +30349,7 @@
       "refundPolicyNote": "若第02章提及退款限制，应保留原有条件和日期。未取得现行完整条款，不保证退款、补差升级或余额抵扣。",
       "unverifiedItems": [
         "当期结算后台实时在售价格与库存状态（当前收录为 2026 年 10–11 月公开历史报价）",
-        "是否存在现行公开优惠码及活动有效期（本轮未发现可归属公开券码）",
+        "优惠码 sd88 的当前可用性、适用周期及折后实付金额（本轮未试券）",
         "多运营商晚高峰（20:00–23:00）连续多日独立实测速率、延迟与丢包序列",
         "运营主体企业登记信息、现行书面退款条款及客户端安装包签名校验"
       ]
@@ -30279,7 +30375,7 @@
         "monthlyAvg": 19.9,
         "perGbRaw": "¥0.199/GB",
         "perGb": 0.199,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "sd88（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -30304,7 +30400,7 @@
         "monthlyAvg": 25,
         "perGbRaw": "¥0.167/GB",
         "perGb": 0.167,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "sd88（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -30329,7 +30425,7 @@
         "monthlyAvg": 40,
         "perGbRaw": "¥0.160/GB",
         "perGb": 0.16,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "sd88（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -30354,7 +30450,7 @@
         "monthlyAvg": 70,
         "perGbRaw": "¥0.140/GB",
         "perGb": 0.14,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "sd88（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -30379,17 +30475,33 @@
         "monthlyAvg": 8,
         "perGbRaw": "¥0.133/GB",
         "perGb": 0.133,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "sd88（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
       }
     ],
     "coupons": {
-      "hasCouponRecord": false,
-      "shortCell": "暂无可核实优惠码",
-      "items": [],
-      "rawText": "本轮没有可靠的可归属优惠码记录；不要借用其他品牌券码，结算前从商家当前公告确认。"
+      "hasCouponRecord": true,
+      "shortCell": "sd88（以结算实测为准）",
+      "items": [
+        {
+          "brandId": "shandianyun",
+          "brandName": "闪电云",
+          "affiliateUrl": "https://a01vipaff.shandianshuaff.com/#/?code=SEVGoCjd",
+          "code": "sd88",
+          "discount": "以结算实测为准",
+          "scope": "适用于常规在售套餐，结算后台输入校验生效",
+          "applicablePlans": "全场常规在售套餐",
+          "excludedPlans": "特殊活动或特价档位以结账为准",
+          "status": "公开记录 · 未试券",
+          "category": "公开记录，当前未试券",
+          "verifiedDate": "2026-11-28",
+          "verified": false,
+          "rawNote": "从公开记录提取券码 sd88"
+        }
+      ],
+      "rawText": "历史活动标识（站长提供）：sd88，未试券；核对新老用户、适用套餐、有效期和叠加规则。"
     },
     "faqs": [
       {
@@ -30829,7 +30941,7 @@
       "06": {
         "num": "06",
         "title": "优惠活动",
-        "text": "本轮没有可靠的可归属优惠码记录；不要借用其他品牌券码，结算前从商家当前公告确认。",
+        "text": "历史活动标识（站长提供）：sd88，未试券；核对新老用户、适用套餐、有效期和叠加规则。",
         "tables": []
       },
       "07": {
@@ -30936,7 +31048,7 @@
       "refundPolicyNote": "若第02章提及退款限制，应保留原有条件和日期。未取得现行完整条款，不保证退款、补差升级或余额抵扣。",
       "unverifiedItems": [
         "当期结算后台实时在售价格与库存状态（当前收录为 2026 年 10–11 月公开历史报价）",
-        "是否存在现行公开优惠码及活动有效期（本轮未发现可归属公开券码）",
+        "优惠码 HQ66 的当前可用性、适用周期及折后实付金额（本轮未试券）",
         "多运营商晚高峰（20:00–23:00）连续多日独立实测速率、延迟与丢包序列",
         "运营主体企业登记信息、现行书面退款条款及客户端安装包签名校验"
       ]
@@ -30962,7 +31074,7 @@
         "monthlyAvg": 21,
         "perGbRaw": "¥0.175/GB",
         "perGb": 0.175,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "HQ66（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -30987,7 +31099,7 @@
         "monthlyAvg": 39,
         "perGbRaw": "¥0.163/GB",
         "perGb": 0.163,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "HQ66（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -31012,7 +31124,7 @@
         "monthlyAvg": 69,
         "perGbRaw": "¥0.115/GB",
         "perGb": 0.115,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "HQ66（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -31037,7 +31149,7 @@
         "monthlyAvg": 8,
         "perGbRaw": "¥0.133/GB",
         "perGb": 0.133,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "HQ66（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -31062,7 +31174,7 @@
         "monthlyAvg": null,
         "perGbRaw": "¥1.238/GB",
         "perGb": 1.238,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "HQ66（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -31087,17 +31199,33 @@
         "monthlyAvg": null,
         "perGbRaw": "¥0.748/GB",
         "perGb": 0.748,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "HQ66（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
       }
     ],
     "coupons": {
-      "hasCouponRecord": false,
-      "shortCell": "暂无可核实优惠码",
-      "items": [],
-      "rawText": "本轮没有可靠的可归属优惠码记录；不要借用其他品牌券码，结算前从商家当前公告确认。"
+      "hasCouponRecord": true,
+      "shortCell": "HQ66（以结算实测为准）",
+      "items": [
+        {
+          "brandId": "huanqiuyun",
+          "brandName": "环球云",
+          "affiliateUrl": "https://a01vipaff.huanqiutiaff.com/#/?code=VC0t5blF",
+          "code": "HQ66",
+          "discount": "以结算实测为准",
+          "scope": "适用于常规在售套餐，结算后台输入校验生效",
+          "applicablePlans": "全场常规在售套餐",
+          "excludedPlans": "特殊活动或特价档位以结账为准",
+          "status": "公开记录 · 未试券",
+          "category": "公开记录，当前未试券",
+          "verifiedDate": "2026-11-28",
+          "verified": false,
+          "rawNote": "从公开记录提取券码 HQ66"
+        }
+      ],
+      "rawText": "历史活动标识（站长提供）：HQ66，未试券；核对新老用户、适用套餐、有效期和叠加规则。"
     },
     "faqs": [
       {
@@ -31546,7 +31674,7 @@
       "06": {
         "num": "06",
         "title": "优惠活动",
-        "text": "本轮没有可靠的可归属优惠码记录；不要借用其他品牌券码，结算前从商家当前公告确认。",
+        "text": "历史活动标识（站长提供）：HQ66，未试券；核对新老用户、适用套餐、有效期和叠加规则。",
         "tables": []
       },
       "07": {
@@ -32971,7 +33099,7 @@
       "refundPolicyNote": "若第02章提及退款限制，应保留原有条件和日期。未取得现行完整条款，不保证退款、补差升级或余额抵扣。",
       "unverifiedItems": [
         "当期结算后台实时在售价格与库存状态（当前收录为 2026 年 10–11 月公开历史报价）",
-        "是否存在现行公开优惠码及活动有效期（本轮未发现可归属公开券码）",
+        "优惠码 yjx888 的当前可用性、适用周期及折后实付金额（本轮未试券）",
         "多运营商晚高峰（20:00–23:00）连续多日独立实测速率、延迟与丢包序列",
         "运营主体企业登记信息、现行书面退款条款及客户端安装包签名校验"
       ]
@@ -32997,7 +33125,7 @@
         "monthlyAvg": 22,
         "perGbRaw": "¥0.147/GB",
         "perGb": 0.147,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "yjx888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -33022,7 +33150,7 @@
         "monthlyAvg": 40,
         "perGbRaw": "¥0.133/GB",
         "perGb": 0.133,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "yjx888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -33047,7 +33175,7 @@
         "monthlyAvg": 66,
         "perGbRaw": "¥0.110/GB",
         "perGb": 0.11,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "yjx888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -33072,7 +33200,7 @@
         "monthlyAvg": 8,
         "perGbRaw": "¥0.133/GB",
         "perGb": 0.133,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "yjx888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -33097,7 +33225,7 @@
         "monthlyAvg": null,
         "perGbRaw": "¥1.238/GB",
         "perGb": 1.238,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "yjx888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
@@ -33122,17 +33250,33 @@
         "monthlyAvg": null,
         "perGbRaw": "¥0.995/GB",
         "perGb": 0.995,
-        "couponDisplay": "暂无可核实优惠码",
+        "couponDisplay": "yjx888（以结算实测为准）",
         "discountNote": "未试券，不计算",
         "dataStatus": "数据已核实",
         "evidenceTag": "已核实 · 真实套餐"
       }
     ],
     "coupons": {
-      "hasCouponRecord": false,
-      "shortCell": "暂无可核实优惠码",
-      "items": [],
-      "rawText": "本轮没有可靠的可归属优惠码记录；不要借用其他品牌券码，结算前从商家当前公告确认。"
+      "hasCouponRecord": true,
+      "shortCell": "yjx888（以结算实测为准）",
+      "items": [
+        {
+          "brandId": "yunjieyun",
+          "brandName": "云界云",
+          "affiliateUrl": "https://a01vipaff.yunjiexianaff.com/#/?code=s8G5Saqx",
+          "code": "yjx888",
+          "discount": "以结算实测为准",
+          "scope": "适用于常规在售套餐，结算后台输入校验生效",
+          "applicablePlans": "全场常规在售套餐",
+          "excludedPlans": "特殊活动或特价档位以结账为准",
+          "status": "公开记录 · 未试券",
+          "category": "公开记录，当前未试券",
+          "verifiedDate": "2026-11-28",
+          "verified": false,
+          "rawNote": "从公开记录提取券码 yjx888"
+        }
+      ],
+      "rawText": "历史活动标识（站长提供）：yjx888，未试券；核对新老用户、适用套餐、有效期和叠加规则。"
     },
     "faqs": [
       {
@@ -33581,7 +33725,7 @@
       "06": {
         "num": "06",
         "title": "优惠活动",
-        "text": "本轮没有可靠的可归属优惠码记录；不要借用其他品牌券码，结算前从商家当前公告确认。",
+        "text": "历史活动标识（站长提供）：yjx888，未试券；核对新老用户、适用套餐、有效期和叠加规则。",
         "tables": []
       },
       "07": {

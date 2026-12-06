@@ -9,10 +9,12 @@ const DIST_DIR = path.resolve('dist');
 
 const brands = JSON.parse(fs.readFileSync(BRANDS_FILE, 'utf8'));
 const articles = JSON.parse(fs.readFileSync(ARTICLES_FILE, 'utf8'));
+const speedTests = JSON.parse(fs.readFileSync(path.resolve('src/data/speed-tests.json'), 'utf8'));
 
 // Static core sections and tools
 const staticPages = [
-  { url: '/', prio: '1.0', changefreq: 'daily', lastmod: '2026-11-28' },
+  { url: '/', prio: '1.0', changefreq: 'daily', lastmod: '2026-12-06' },
+  { url: '/speed-tests/', prio: '0.9', changefreq: 'weekly', lastmod: '2026-12-06' },
   { url: '/recommend/', prio: '0.9', changefreq: 'weekly', lastmod: '2026-11-28' },
   { url: '/ranking/', prio: '0.9', changefreq: 'weekly', lastmod: '2026-11-28' },
   { url: '/budget/', prio: '0.9', changefreq: 'weekly', lastmod: '2026-11-28' },
@@ -78,7 +80,14 @@ const brandPages = brands.map((b) => ({
   lastmod: b.updatedAt || '2026-11-28'
 }));
 
-const allUrls = [...staticPages, ...brandPages];
+const speedPages = speedTests.map((t) => ({
+  url: `/speed-tests/${t.slug}/`,
+  prio: '0.8',
+  changefreq: 'monthly',
+  lastmod: '2026-12-06'
+}));
+
+const allUrls = [...staticPages, ...speedPages, ...brandPages];
 
 let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
 xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
@@ -108,6 +117,25 @@ const robotsTxt = `User-agent: *\nAllow: /\n\nSitemap: https://tztuijian.blog/si
 fs.writeFileSync(path.join(PUBLIC_DIR, 'robots.txt'), robotsTxt, 'utf8');
 if (fs.existsSync(DIST_DIR)) {
   fs.writeFileSync(path.join(DIST_DIR, 'robots.txt'), robotsTxt, 'utf8');
+}
+
+// Sanity check: every built page should be listed in the sitemap
+if (fs.existsSync(DIST_DIR)) {
+  const listed = new Set(allUrls.map((u) => (u.url.endsWith('/') ? u.url : u.url + '/')));
+  const missing = [];
+  const walk = (dir) => {
+    for (const f of fs.readdirSync(dir)) {
+      const full = path.join(dir, f);
+      if (fs.statSync(full).isDirectory()) walk(full);
+      else if (f === 'index.html') {
+        let rel = '/' + path.relative(DIST_DIR, dir).split(path.sep).join('/');
+        rel = rel === '/' ? '/' : rel + '/';
+        if (!listed.has(rel)) missing.push(rel);
+      }
+    }
+  };
+  walk(DIST_DIR);
+  if (missing.length) console.warn('WARNING: built pages missing from sitemap:\n' + missing.join('\n'));
 }
 
 console.log(`Generated sitemap.xml with ${allUrls.length} valid canonical URLs.`);

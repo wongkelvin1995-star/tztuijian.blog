@@ -15,6 +15,10 @@ interface Props {
     section?: string;
   };
   breadcrumb?: Array<{ name: string; url?: string }>;
+  /** Extra JSON-LD objects (e.g. FAQPage, ItemList) appended to the page schema */
+  extraSchema?: any[];
+  /** Absolute or root-relative image used for og:image / twitter:image */
+  ogImage?: string;
 }
 
 const {
@@ -23,6 +27,8 @@ const {
   canonical,
   articleMeta,
   breadcrumb = [],
+  extraSchema = [],
+  ogImage,
 } = Astro.props;
 
 const siteUrl = 'https://tztuijian.blog';
@@ -61,6 +67,10 @@ if (breadcrumb && breadcrumb.length > 0) {
     ],
   });
 }
+
+for (const extra of extraSchema) schemaData.push(extra);
+
+const ogImageUrl = ogImage ? (ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`) : '';
 
 if (articleMeta) {
   schemaData.push({
@@ -104,9 +114,11 @@ if (articleMeta) {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content="zh_CN" />
+    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
 
     <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content={ogImageUrl ? 'summary_large_image' : 'summary'} />
+    {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
 

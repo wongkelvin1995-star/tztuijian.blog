@@ -1,0 +1,257 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import SpeedTestCard from '../../components/SpeedTestCard.astro';
+import speedTests from '../../data/speed-tests.json';
+
+const tests = speedTests as any[];
+const siteUrl = 'https://tztuijian.blog';
+const breadcrumb = [{ name: '梯子真实测速研究档案' }];
+
+const title = '2027梯子真实测速研究档案｜6 组时段节点延迟实测对比';
+const description = '2027 梯子真实测速研究档案：按凌晨、清晨、午间、午后、傍晚、晚高峰 6 个时间段，整理暮光加速、隐形人、飞猫云、梯子云、FLYV、灵动云的节点延迟，含地区延迟表与选购解读。';
+
+const faqs = [
+  {
+    q: '这些测速数据是实时的吗？',
+    a: '不是。每一组都是站长在某个固定时间段截取的延迟记录，只反映那一小时的情况，不代表当前状态，也不代表全天或长期表现。',
+  },
+  {
+    q: '延迟低是不是代表下载速度快？',
+    a: '不是。延迟衡量的是响应快慢，下载速度取决于带宽、线路与服务器负载等因素。本档案没有收录下载速度数据，也不会用延迟去推算速度。',
+  },
+  {
+    q: '为什么每家的节点数量不一样？',
+    a: '不同品牌提供的节点列表本来就不同。例如飞猫云这组只有 19 个节点，其余多为 49 到 60 个。节点数量不同，样本就不具备严格的可比性，对比时要留意这一点。',
+  },
+  {
+    q: '怎样用这份档案挑梯子？',
+    a: '先看你常用的时间段，再看对应品牌在你常用地区的平均延迟，然后进入品牌档案核对价格，最后用月付在自己的网络环境里试用，不要仅凭单次测速直接买年付。',
+  },
+];
+
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '2027 梯子真实测速研究档案',
+  itemListElement: tests.map((t, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: `${t.brandName} ${t.timeLabel} 梯子测速`,
+    url: `${siteUrl}/speed-tests/${t.slug}/`,
+  })),
+};
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonical={`${siteUrl}/speed-tests/`}
+  breadcrumb={breadcrumb}
+  extraSchema={[itemList, faqSchema]}
+>
+  <div class="almanac-container">
+    <Breadcrumb items={breadcrumb} />
+
+    <div class="almanac-grid">
+      <div class="hub-main">
+        <header class="hub-header almanac-card">
+          <div class="hub-tags">
+            <span class="badge badge-primary">SPEED TEST ARCHIVE</span>
+            <span class="badge badge-soft">6 组真实测速记录</span>
+          </div>
+          <h1 class="hub-h1">2027 梯子真实测速研究档案</h1>
+          <p class="hub-lead">
+            基于站长真实测试图整理，按时间段、品牌、节点地区与延迟表现，为读者提供更具参考价值的选购依据。
+            这里把 6 张测速图逐一改写成可阅读的解读页：每一页都有地区延迟表、低延迟与高延迟节点、适合与不适合的人群，以及对应套餐的预算建议。
+          </p>
+          <p class="hub-lead">
+            想先看结论？下方对照表按时间段排列，一眼可以比较各品牌在对应时段的平均延迟、最低值与最高值；想了解某一家的细节，点进对应解读页即可。
+          </p>
+        </header>
+
+        <section class="almanac-card hub-section" id="compare-table">
+          <h2>6 组测速数据总览对照</h2>
+          <div class="almanac-table-wrap">
+            <table class="almanac-table">
+              <thead>
+                <tr>
+                  <th>品牌</th>
+                  <th>时段</th>
+                  <th>节点数</th>
+                  <th>平均延迟</th>
+                  <th>最低</th>
+                  <th>最高</th>
+                  <th>响应率</th>
+                  <th>解读</th>
+                </tr>
+              </thead>
+              <tbody>
+                {tests.map((t) => (
+                  <tr>
+                    <td><a href={`/brands/${t.brandId}/`}><strong>{t.brandName}</strong></a></td>
+                    <td>{t.period} {t.timeLabel}</td>
+                    <td>{t.stats.nodes}</td>
+                    <td>{t.stats.avg.toFixed(1)} ms{t.stats.avgNote ? `（${t.stats.avgNote}）` : ''}</td>
+                    <td>{t.stats.min} ms</td>
+                    <td>{t.stats.max} ms</td>
+                    <td>{t.stats.responseRate != null ? `${Number(t.stats.responseRate).toFixed(1)}%` : '—'}</td>
+                    <td><a href={`/speed-tests/${t.slug}/`}>查看 →</a></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="hub-note">
+            各组样本的时间段、节点数量和协议并不相同，表中数字适合用来了解每一家在对应时段的大致水平，不适合当作严格的横向排名。
+            FLYV 与灵动云的平均延迟较低，暮光加速、隐形人、飞猫云与梯子云则在 70 ms 到 82 ms 之间。
+          </p>
+        </section>
+
+        <section class="hub-section" id="cards">
+          <h2 class="hub-h2">按时段浏览测速解读</h2>
+          <div class="speed-grid">
+            {tests.map((t) => <SpeedTestCard test={t} />)}
+          </div>
+        </section>
+
+        <section class="almanac-card hub-section" id="method">
+          <h2>怎么读这份测速档案</h2>
+          <h3>延迟是什么，不是什么</h3>
+          <p>
+            延迟（毫秒，ms）表示请求发出到收到回应所需的时间。数值越小，网页打开、语音通话和在线游戏的响应通常越灵敏；但延迟低并不意味着下载快，也不能说明带宽大。本档案只整理延迟，不提供任何下载速度或带宽数据。
+          </p>
+          <h3>辅助模式与 DIRECT</h3>
+          <p>
+            部分图里除节点外还有「自动选择」「故障转移」和 DIRECT。前两者是客户端的自动切换模式，它们的延迟高于全部节点平均值，说明自动模式不一定选中最快的节点；DIRECT 通常是不经代理的直连延迟，可作为测试者本地网络的基线参考。
+          </p>
+          <h3>超时节点怎么看</h3>
+          <p>
+            超时表示在测试时段内没有返回结果。它可能是节点临时波动、维护或线路问题，单次记录无法判断原因，也不应被解读为这个节点长期不可用。
+          </p>
+          <h3>为什么要按时间段看</h3>
+          <p>
+            同一家服务在凌晨和晚高峰的表现可能不同。这 6 组数据分别覆盖凌晨、清晨、午间、午后、傍晚与晚高峰，你可以根据自己的使用习惯，挑选对应时段的记录作为参考。
+          </p>
+        </section>
+
+        <section class="almanac-card hub-section" id="faq">
+          <h2>测速档案常见问题</h2>
+          <div class="hub-faq">
+            {faqs.map((f, i) => (
+              <div class="hub-faq-item">
+                <h3>Q{i + 1}：{f.q}</h3>
+                <p>{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section class="almanac-card hub-section" id="next">
+          <h2>继续选购</h2>
+          <ul class="hub-links">
+            <li><a href="/">回到首页：套餐价格搜索与 2027 梯子推荐</a></li>
+            <li><a href="/ranking/">年度榜单：Top 12 梯子推荐顺序</a></li>
+            <li><a href="/recommend/stable/">稳定梯子推荐：如何评估晚高峰稳定性</a></li>
+            <li><a href="/budget/">按预算选择：10 元以下到 50 元以上</a></li>
+            <li><a href="/brands/">34 家品牌完整档案</a></li>
+            <li><a href="/deals/">优惠码整理</a></li>
+          </ul>
+          <div class="almanac-callout almanac-callout-warning">
+            <strong>风险提示：</strong>本档案不虚构下载速度，不承诺长期稳定，只反映各测试时间段下的延迟表现。购买前请先用月付试用，并遵守服务条款与当地法规。
+          </div>
+        </section>
+      </div>
+
+      <div class="almanac-sidebar-col">
+        <Sidebar />
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .hub-main {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-width: 0;
+  }
+  .hub-header {
+    border-top: 4px solid var(--primary);
+  }
+  .hub-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.8rem;
+  }
+  .hub-h1 {
+    font-size: 2.1rem;
+    margin: 0 0 0.9rem;
+  }
+  .hub-lead {
+    font-size: 0.98rem;
+    color: var(--text-secondary);
+    line-height: 1.85;
+    margin-bottom: 0.8rem;
+  }
+  .hub-section h2 {
+    margin-top: 0;
+  }
+  .hub-h2 {
+    font-size: 1.6rem;
+    margin: 0 0 1rem;
+  }
+  .hub-note {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin: 0.75rem 0 0;
+  }
+  .speed-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .hub-faq {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .hub-faq-item {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.15rem;
+  }
+  .hub-faq-item h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.05rem;
+  }
+  .hub-faq-item p {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--text-secondary);
+  }
+  .hub-links {
+    font-size: 0.95rem;
+  }
+  @media (max-width: 768px) {
+    .hub-h1 {
+      font-size: 1.6rem;
+    }
+    .speed-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

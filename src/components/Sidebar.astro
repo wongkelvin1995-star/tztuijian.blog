@@ -1,5 +1,6 @@
 ---
 import brandsData from '../../data/brands.json';
+import speedTests from '../data/speed-tests.json';
 
 const topBrands = brandsData.slice(0, 12);
 ---
@@ -59,6 +60,28 @@ const topBrands = brandsData.slice(0, 12);
           </a>
         </li>
       </ul>
+    </div>
+  </div>
+
+  <!-- Speed Test Archive -->
+  <div class="sidebar-widget">
+    <div class="widget-header">
+      <h3 class="widget-title">梯子真实测速研究档案</h3>
+    </div>
+    <div class="widget-body">
+      <ul class="budget-nav-list">
+        {speedTests.map((t: any) => (
+          <li>
+            <a href={`/speed-tests/${t.slug}/`}>
+              <span class="budget-range">{t.brandName}</span>
+              <span class="budget-badge">{t.timeLabel}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="sidebar-more-link">
+        <a href="/speed-tests/">查看 6 组测速对照表 →</a>
+      </div>
     </div>
   </div>
 

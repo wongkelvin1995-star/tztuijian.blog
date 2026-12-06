@@ -2110,12 +2110,26 @@
     "monthlyAvg": 19.99,
     "perGbRaw": "不计算（口径不明）",
     "perGb": null,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "dly88（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "Dalao Cloud",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "dalaoyun",
+      "brandName": "大佬云",
+      "affiliateUrl": "https://a01vipaff.dalaoyunaff.com/#/?code=1NKFDD5G",
+      "code": "dly88",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 dly88"
+    }
   },
   {
     "id": "dalaoyun-初云·进阶版-月付",
@@ -2137,12 +2151,26 @@
     "monthlyAvg": 25,
     "perGbRaw": "¥0.167/GB",
     "perGb": 0.167,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "dly88（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "Dalao Cloud",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "dalaoyun",
+      "brandName": "大佬云",
+      "affiliateUrl": "https://a01vipaff.dalaoyunaff.com/#/?code=1NKFDD5G",
+      "code": "dly88",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 dly88"
+    }
   },
   {
     "id": "dalaoyun-凌云·基础版-月付",
@@ -2164,12 +2192,26 @@
     "monthlyAvg": 43,
     "perGbRaw": "¥0.143/GB",
     "perGb": 0.143,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "dly88（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "Dalao Cloud",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "dalaoyun",
+      "brandName": "大佬云",
+      "affiliateUrl": "https://a01vipaff.dalaoyunaff.com/#/?code=1NKFDD5G",
+      "code": "dly88",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 dly88"
+    }
   },
   {
     "id": "dalaoyun-御云·高级版-月付",
@@ -2191,12 +2233,26 @@
     "monthlyAvg": 73,
     "perGbRaw": "¥0.122/GB",
     "perGb": 0.122,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "dly88（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "Dalao Cloud",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "dalaoyun",
+      "brandName": "大佬云",
+      "affiliateUrl": "https://a01vipaff.dalaoyunaff.com/#/?code=1NKFDD5G",
+      "code": "dly88",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 dly88"
+    }
   },
   {
     "id": "dalaoyun-年付活动包-年付",
@@ -2218,12 +2274,26 @@
     "monthlyAvg": 8,
     "perGbRaw": "¥0.133/GB",
     "perGb": 0.133,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "dly88（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "Dalao Cloud",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "dalaoyun",
+      "brandName": "大佬云",
+      "affiliateUrl": "https://a01vipaff.dalaoyunaff.com/#/?code=1NKFDD5G",
+      "code": "dly88",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 dly88"
+    }
   },
   {
     "id": "dalaoyun-闲云·随心包-一次性",
@@ -2245,12 +2315,26 @@
     "monthlyAvg": null,
     "perGbRaw": "¥1.269/GB",
     "perGb": 1.269,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "dly88（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "Dalao Cloud",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "dalaoyun",
+      "brandName": "大佬云",
+      "affiliateUrl": "https://a01vipaff.dalaoyunaff.com/#/?code=1NKFDD5G",
+      "code": "dly88",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 dly88"
+    }
   },
   {
     "id": "dalaoyun-悠云·长享包-一次性",
@@ -2272,12 +2356,26 @@
     "monthlyAvg": null,
     "perGbRaw": "¥1.244/GB",
     "perGb": 1.244,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "dly88（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "Dalao Cloud",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "dalaoyun",
+      "brandName": "大佬云",
+      "affiliateUrl": "https://a01vipaff.dalaoyunaff.com/#/?code=1NKFDD5G",
+      "code": "dly88",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 dly88"
+    }
   },
   {
     "id": "flyv-入门方案-月付",
@@ -3406,12 +3504,26 @@
     "monthlyAvg": 25,
     "perGbRaw": "¥0.200/GB",
     "perGb": 0.2,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "tzy888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "LadderCloud",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "laddercloud",
+      "brandName": "梯子云",
+      "affiliateUrl": "https://varnexa.ladderaff.com/#/?code=NSTRhs22",
+      "code": "tzy888",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 tzy888"
+    }
   },
   {
     "id": "laddercloud-中阶加速·极清多线-月付",
@@ -3433,12 +3545,26 @@
     "monthlyAvg": 60,
     "perGbRaw": "¥0.171/GB",
     "perGb": 0.171,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "tzy888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "LadderCloud",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "laddercloud",
+      "brandName": "梯子云",
+      "affiliateUrl": "https://varnexa.ladderaff.com/#/?code=NSTRhs22",
+      "code": "tzy888",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 tzy888"
+    }
   },
   {
     "id": "laddercloud-高阶专线·全球智联-月付",
@@ -3460,12 +3586,26 @@
     "monthlyAvg": 110,
     "perGbRaw": "¥0.147/GB",
     "perGb": 0.147,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "tzy888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "LadderCloud",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "laddercloud",
+      "brandName": "梯子云",
+      "affiliateUrl": "https://varnexa.ladderaff.com/#/?code=NSTRhs22",
+      "code": "tzy888",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 tzy888"
+    }
   },
   {
     "id": "laddercloud-顶阶商业·全球骨干-月付",
@@ -3487,12 +3627,26 @@
     "monthlyAvg": 190,
     "perGbRaw": "¥0.119/GB",
     "perGb": 0.119,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "tzy888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "LadderCloud",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "laddercloud",
+      "brandName": "梯子云",
+      "affiliateUrl": "https://varnexa.ladderaff.com/#/?code=NSTRhs22",
+      "code": "tzy888",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 tzy888"
+    }
   },
   {
     "id": "laddercloud-私人定制专线-月付",
@@ -3514,12 +3668,26 @@
     "monthlyAvg": 680,
     "perGbRaw": "¥1.360/GB",
     "perGb": 1.36,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "tzy888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "LadderCloud",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "laddercloud",
+      "brandName": "梯子云",
+      "affiliateUrl": "https://varnexa.ladderaff.com/#/?code=NSTRhs22",
+      "code": "tzy888",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 tzy888"
+    }
   },
   {
     "id": "laddercloud-天梯随行·年度保活-年付",
@@ -3541,12 +3709,26 @@
     "monthlyAvg": 7.42,
     "perGbRaw": "不计算（口径不明）",
     "perGb": null,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "tzy888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "LadderCloud",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "laddercloud",
+      "brandName": "梯子云",
+      "affiliateUrl": "https://varnexa.ladderaff.com/#/?code=NSTRhs22",
+      "code": "tzy888",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 tzy888"
+    }
   },
   {
     "id": "laddercloud-永不限时轻量包-一次性",
@@ -3568,12 +3750,26 @@
     "monthlyAvg": null,
     "perGbRaw": "¥1.408/GB",
     "perGb": 1.408,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "tzy888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "LadderCloud",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "laddercloud",
+      "brandName": "梯子云",
+      "affiliateUrl": "https://varnexa.ladderaff.com/#/?code=NSTRhs22",
+      "code": "tzy888",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 tzy888"
+    }
   },
   {
     "id": "laddercloud-永不限时标准包-一次性",
@@ -3595,12 +3791,26 @@
     "monthlyAvg": null,
     "perGbRaw": "¥1.283/GB",
     "perGb": 1.283,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "tzy888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "LadderCloud",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "laddercloud",
+      "brandName": "梯子云",
+      "affiliateUrl": "https://varnexa.ladderaff.com/#/?code=NSTRhs22",
+      "code": "tzy888",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 tzy888"
+    }
   },
   {
     "id": "laddercloud-永不限时精英包-一次性",
@@ -3622,12 +3832,26 @@
     "monthlyAvg": null,
     "perGbRaw": "¥1.213/GB",
     "perGb": 1.213,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "tzy888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "LadderCloud",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "laddercloud",
+      "brandName": "梯子云",
+      "affiliateUrl": "https://varnexa.ladderaff.com/#/?code=NSTRhs22",
+      "code": "tzy888",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 tzy888"
+    }
   },
   {
     "id": "worryfree-舒心链接-月付",
@@ -9933,12 +10157,26 @@
     "monthlyAvg": 7.42,
     "perGbRaw": "不计算",
     "perGb": null,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "GN888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "光年梯",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "guangnianti",
+      "brandName": "光年梯",
+      "affiliateUrl": "https://ggmq.gntaff.com/#/?code=ntDL4Jt7",
+      "code": "GN888",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 GN888"
+    }
   },
   {
     "id": "guangnianti-入门版-月付",
@@ -9960,12 +10198,26 @@
     "monthlyAvg": 18,
     "perGbRaw": "¥0.164/GB",
     "perGb": 0.164,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "GN888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "光年梯",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "guangnianti",
+      "brandName": "光年梯",
+      "affiliateUrl": "https://ggmq.gntaff.com/#/?code=ntDL4Jt7",
+      "code": "GN888",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 GN888"
+    }
   },
   {
     "id": "guangnianti-入门版-季付",
@@ -9987,12 +10239,26 @@
     "monthlyAvg": 16.67,
     "perGbRaw": "¥0.152/GB",
     "perGb": 0.152,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "GN888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "光年梯",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "guangnianti",
+      "brandName": "光年梯",
+      "affiliateUrl": "https://ggmq.gntaff.com/#/?code=ntDL4Jt7",
+      "code": "GN888",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 GN888"
+    }
   },
   {
     "id": "guangnianti-入门版-半年付",
@@ -10014,12 +10280,26 @@
     "monthlyAvg": 15,
     "perGbRaw": "¥0.136/GB",
     "perGb": 0.136,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "GN888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "光年梯",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "guangnianti",
+      "brandName": "光年梯",
+      "affiliateUrl": "https://ggmq.gntaff.com/#/?code=ntDL4Jt7",
+      "code": "GN888",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 GN888"
+    }
   },
   {
     "id": "guangnianti-入门版-年付",
@@ -10041,12 +10321,26 @@
     "monthlyAvg": 13.33,
     "perGbRaw": "¥0.121/GB",
     "perGb": 0.121,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "GN888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "光年梯",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "guangnianti",
+      "brandName": "光年梯",
+      "affiliateUrl": "https://ggmq.gntaff.com/#/?code=ntDL4Jt7",
+      "code": "GN888",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 GN888"
+    }
   },
   {
     "id": "guangnianti-晋级版-月付",
@@ -10068,12 +10362,26 @@
     "monthlyAvg": 34,
     "perGbRaw": "¥0.155/GB",
     "perGb": 0.155,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "GN888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "光年梯",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "guangnianti",
+      "brandName": "光年梯",
+      "affiliateUrl": "https://ggmq.gntaff.com/#/?code=ntDL4Jt7",
+      "code": "GN888",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 GN888"
+    }
   },
   {
     "id": "guangnianti-晋级版-季付",
@@ -10095,12 +10403,26 @@
     "monthlyAvg": 33.33,
     "perGbRaw": "¥0.152/GB",
     "perGb": 0.152,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "GN888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "光年梯",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "guangnianti",
+      "brandName": "光年梯",
+      "affiliateUrl": "https://ggmq.gntaff.com/#/?code=ntDL4Jt7",
+      "code": "GN888",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 GN888"
+    }
   },
   {
     "id": "guangnianti-晋级版-半年付",
@@ -10122,12 +10444,26 @@
     "monthlyAvg": 30,
     "perGbRaw": "¥0.136/GB",
     "perGb": 0.136,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "GN888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "光年梯",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "guangnianti",
+      "brandName": "光年梯",
+      "affiliateUrl": "https://ggmq.gntaff.com/#/?code=ntDL4Jt7",
+      "code": "GN888",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 GN888"
+    }
   },
   {
     "id": "guangnianti-晋级版-年付",
@@ -10149,12 +10485,26 @@
     "monthlyAvg": 26.67,
     "perGbRaw": "¥0.121/GB",
     "perGb": 0.121,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "GN888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "光年梯",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "guangnianti",
+      "brandName": "光年梯",
+      "affiliateUrl": "https://ggmq.gntaff.com/#/?code=ntDL4Jt7",
+      "code": "GN888",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 GN888"
+    }
   },
   {
     "id": "guangnianti-专业版-月付",
@@ -10176,12 +10526,26 @@
     "monthlyAvg": 68,
     "perGbRaw": "¥0.151/GB",
     "perGb": 0.151,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "GN888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "光年梯",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "guangnianti",
+      "brandName": "光年梯",
+      "affiliateUrl": "https://ggmq.gntaff.com/#/?code=ntDL4Jt7",
+      "code": "GN888",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 GN888"
+    }
   },
   {
     "id": "guangnianti-专业版-季付",
@@ -10203,12 +10567,26 @@
     "monthlyAvg": 66.67,
     "perGbRaw": "¥0.148/GB",
     "perGb": 0.148,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "GN888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "光年梯",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "guangnianti",
+      "brandName": "光年梯",
+      "affiliateUrl": "https://ggmq.gntaff.com/#/?code=ntDL4Jt7",
+      "code": "GN888",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 GN888"
+    }
   },
   {
     "id": "guangnianti-专业版-半年付",
@@ -10230,12 +10608,26 @@
     "monthlyAvg": 62.5,
     "perGbRaw": "¥0.139/GB",
     "perGb": 0.139,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "GN888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "光年梯",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "guangnianti",
+      "brandName": "光年梯",
+      "affiliateUrl": "https://ggmq.gntaff.com/#/?code=ntDL4Jt7",
+      "code": "GN888",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 GN888"
+    }
   },
   {
     "id": "guangnianti-专业版-年付",
@@ -10257,12 +10649,26 @@
     "monthlyAvg": 55.58,
     "perGbRaw": "¥0.124/GB",
     "perGb": 0.124,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "GN888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "光年梯",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "guangnianti",
+      "brandName": "光年梯",
+      "affiliateUrl": "https://ggmq.gntaff.com/#/?code=ntDL4Jt7",
+      "code": "GN888",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 GN888"
+    }
   },
   {
     "id": "guangnianti-至尊版-月付",
@@ -10284,12 +10690,26 @@
     "monthlyAvg": 130,
     "perGbRaw": "¥0.144/GB",
     "perGb": 0.144,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "GN888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "光年梯",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "guangnianti",
+      "brandName": "光年梯",
+      "affiliateUrl": "https://ggmq.gntaff.com/#/?code=ntDL4Jt7",
+      "code": "GN888",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 GN888"
+    }
   },
   {
     "id": "guangnianti-至尊版-季付",
@@ -10311,12 +10731,26 @@
     "monthlyAvg": 130,
     "perGbRaw": "¥0.144/GB",
     "perGb": 0.144,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "GN888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "光年梯",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "guangnianti",
+      "brandName": "光年梯",
+      "affiliateUrl": "https://ggmq.gntaff.com/#/?code=ntDL4Jt7",
+      "code": "GN888",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 GN888"
+    }
   },
   {
     "id": "guangnianti-至尊版-半年付",
@@ -10338,12 +10772,26 @@
     "monthlyAvg": 117,
     "perGbRaw": "¥0.130/GB",
     "perGb": 0.13,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "GN888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "光年梯",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "guangnianti",
+      "brandName": "光年梯",
+      "affiliateUrl": "https://ggmq.gntaff.com/#/?code=ntDL4Jt7",
+      "code": "GN888",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 GN888"
+    }
   },
   {
     "id": "guangnianti-至尊版-年付",
@@ -10365,12 +10813,26 @@
     "monthlyAvg": 104,
     "perGbRaw": "¥0.116/GB",
     "perGb": 0.116,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "GN888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "光年梯",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "guangnianti",
+      "brandName": "光年梯",
+      "affiliateUrl": "https://ggmq.gntaff.com/#/?code=ntDL4Jt7",
+      "code": "GN888",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 GN888"
+    }
   },
   {
     "id": "guangnianti-独享私人专线节点-月付",
@@ -10392,12 +10854,26 @@
     "monthlyAvg": 680,
     "perGbRaw": "¥1.360/GB",
     "perGb": 1.36,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "GN888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "光年梯",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "guangnianti",
+      "brandName": "光年梯",
+      "affiliateUrl": "https://ggmq.gntaff.com/#/?code=ntDL4Jt7",
+      "code": "GN888",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 GN888"
+    }
   },
   {
     "id": "yuzhouyun-星云年付小包-年付",
@@ -13576,7 +14052,7 @@
     "monthlyAvg": 15,
     "perGbRaw": "¥0.300/GB",
     "perGb": 0.3,
-    "couponDisplay": "xk808（以结算实测为准）",
+    "couponDisplay": "VA888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
@@ -13585,7 +14061,7 @@
       "brandId": "edgenova",
       "brandName": "边缘节点",
       "affiliateUrl": "https://work.edgenovaaff.cc/#/?code=nkZgzbw6",
-      "code": "xk808",
+      "code": "VA888",
       "discount": "以结算实测为准",
       "scope": "适用于常规在售套餐，结算后台输入校验生效",
       "applicablePlans": "全场常规在售套餐",
@@ -13594,7 +14070,7 @@
       "category": "公开记录，当前未试券",
       "verifiedDate": "2026-11-28",
       "verified": false,
-      "rawNote": "从公开记录提取券码 xk808"
+      "rawNote": "从公开记录提取券码 VA888"
     }
   },
   {
@@ -13617,7 +14093,7 @@
     "monthlyAvg": 9,
     "perGbRaw": "不计算",
     "perGb": null,
-    "couponDisplay": "xk808（以结算实测为准）",
+    "couponDisplay": "VA888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
@@ -13626,7 +14102,7 @@
       "brandId": "edgenova",
       "brandName": "边缘节点",
       "affiliateUrl": "https://work.edgenovaaff.cc/#/?code=nkZgzbw6",
-      "code": "xk808",
+      "code": "VA888",
       "discount": "以结算实测为准",
       "scope": "适用于常规在售套餐，结算后台输入校验生效",
       "applicablePlans": "全场常规在售套餐",
@@ -13635,7 +14111,7 @@
       "category": "公开记录，当前未试券",
       "verifiedDate": "2026-11-28",
       "verified": false,
-      "rawNote": "从公开记录提取券码 xk808"
+      "rawNote": "从公开记录提取券码 VA888"
     }
   },
   {
@@ -13658,7 +14134,7 @@
     "monthlyAvg": 25,
     "perGbRaw": "¥0.208/GB",
     "perGb": 0.208,
-    "couponDisplay": "xk808（以结算实测为准）",
+    "couponDisplay": "VA888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
@@ -13667,7 +14143,7 @@
       "brandId": "edgenova",
       "brandName": "边缘节点",
       "affiliateUrl": "https://work.edgenovaaff.cc/#/?code=nkZgzbw6",
-      "code": "xk808",
+      "code": "VA888",
       "discount": "以结算实测为准",
       "scope": "适用于常规在售套餐，结算后台输入校验生效",
       "applicablePlans": "全场常规在售套餐",
@@ -13676,7 +14152,7 @@
       "category": "公开记录，当前未试券",
       "verifiedDate": "2026-11-28",
       "verified": false,
-      "rawNote": "从公开记录提取券码 xk808"
+      "rawNote": "从公开记录提取券码 VA888"
     }
   },
   {
@@ -13699,7 +14175,7 @@
     "monthlyAvg": 23.33,
     "perGbRaw": "¥0.194/GB",
     "perGb": 0.194,
-    "couponDisplay": "xk808（以结算实测为准）",
+    "couponDisplay": "VA888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
@@ -13708,7 +14184,7 @@
       "brandId": "edgenova",
       "brandName": "边缘节点",
       "affiliateUrl": "https://work.edgenovaaff.cc/#/?code=nkZgzbw6",
-      "code": "xk808",
+      "code": "VA888",
       "discount": "以结算实测为准",
       "scope": "适用于常规在售套餐，结算后台输入校验生效",
       "applicablePlans": "全场常规在售套餐",
@@ -13717,7 +14193,7 @@
       "category": "公开记录，当前未试券",
       "verifiedDate": "2026-11-28",
       "verified": false,
-      "rawNote": "从公开记录提取券码 xk808"
+      "rawNote": "从公开记录提取券码 VA888"
     }
   },
   {
@@ -13740,7 +14216,7 @@
     "monthlyAvg": 21.67,
     "perGbRaw": "¥0.181/GB",
     "perGb": 0.181,
-    "couponDisplay": "xk808（以结算实测为准）",
+    "couponDisplay": "VA888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
@@ -13749,7 +14225,7 @@
       "brandId": "edgenova",
       "brandName": "边缘节点",
       "affiliateUrl": "https://work.edgenovaaff.cc/#/?code=nkZgzbw6",
-      "code": "xk808",
+      "code": "VA888",
       "discount": "以结算实测为准",
       "scope": "适用于常规在售套餐，结算后台输入校验生效",
       "applicablePlans": "全场常规在售套餐",
@@ -13758,7 +14234,7 @@
       "category": "公开记录，当前未试券",
       "verifiedDate": "2026-11-28",
       "verified": false,
-      "rawNote": "从公开记录提取券码 xk808"
+      "rawNote": "从公开记录提取券码 VA888"
     }
   },
   {
@@ -13781,7 +14257,7 @@
     "monthlyAvg": 20,
     "perGbRaw": "¥0.167/GB",
     "perGb": 0.167,
-    "couponDisplay": "xk808（以结算实测为准）",
+    "couponDisplay": "VA888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
@@ -13790,7 +14266,7 @@
       "brandId": "edgenova",
       "brandName": "边缘节点",
       "affiliateUrl": "https://work.edgenovaaff.cc/#/?code=nkZgzbw6",
-      "code": "xk808",
+      "code": "VA888",
       "discount": "以结算实测为准",
       "scope": "适用于常规在售套餐，结算后台输入校验生效",
       "applicablePlans": "全场常规在售套餐",
@@ -13799,7 +14275,7 @@
       "category": "公开记录，当前未试券",
       "verifiedDate": "2026-11-28",
       "verified": false,
-      "rawNote": "从公开记录提取券码 xk808"
+      "rawNote": "从公开记录提取券码 VA888"
     }
   },
   {
@@ -13822,7 +14298,7 @@
     "monthlyAvg": 50,
     "perGbRaw": "¥0.200/GB",
     "perGb": 0.2,
-    "couponDisplay": "xk808（以结算实测为准）",
+    "couponDisplay": "VA888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
@@ -13831,7 +14307,7 @@
       "brandId": "edgenova",
       "brandName": "边缘节点",
       "affiliateUrl": "https://work.edgenovaaff.cc/#/?code=nkZgzbw6",
-      "code": "xk808",
+      "code": "VA888",
       "discount": "以结算实测为准",
       "scope": "适用于常规在售套餐，结算后台输入校验生效",
       "applicablePlans": "全场常规在售套餐",
@@ -13840,7 +14316,7 @@
       "category": "公开记录，当前未试券",
       "verifiedDate": "2026-11-28",
       "verified": false,
-      "rawNote": "从公开记录提取券码 xk808"
+      "rawNote": "从公开记录提取券码 VA888"
     }
   },
   {
@@ -13863,7 +14339,7 @@
     "monthlyAvg": 48.33,
     "perGbRaw": "¥0.193/GB",
     "perGb": 0.193,
-    "couponDisplay": "xk808（以结算实测为准）",
+    "couponDisplay": "VA888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
@@ -13872,7 +14348,7 @@
       "brandId": "edgenova",
       "brandName": "边缘节点",
       "affiliateUrl": "https://work.edgenovaaff.cc/#/?code=nkZgzbw6",
-      "code": "xk808",
+      "code": "VA888",
       "discount": "以结算实测为准",
       "scope": "适用于常规在售套餐，结算后台输入校验生效",
       "applicablePlans": "全场常规在售套餐",
@@ -13881,7 +14357,7 @@
       "category": "公开记录，当前未试券",
       "verifiedDate": "2026-11-28",
       "verified": false,
-      "rawNote": "从公开记录提取券码 xk808"
+      "rawNote": "从公开记录提取券码 VA888"
     }
   },
   {
@@ -13904,7 +14380,7 @@
     "monthlyAvg": 45,
     "perGbRaw": "¥0.180/GB",
     "perGb": 0.18,
-    "couponDisplay": "xk808（以结算实测为准）",
+    "couponDisplay": "VA888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
@@ -13913,7 +14389,7 @@
       "brandId": "edgenova",
       "brandName": "边缘节点",
       "affiliateUrl": "https://work.edgenovaaff.cc/#/?code=nkZgzbw6",
-      "code": "xk808",
+      "code": "VA888",
       "discount": "以结算实测为准",
       "scope": "适用于常规在售套餐，结算后台输入校验生效",
       "applicablePlans": "全场常规在售套餐",
@@ -13922,7 +14398,7 @@
       "category": "公开记录，当前未试券",
       "verifiedDate": "2026-11-28",
       "verified": false,
-      "rawNote": "从公开记录提取券码 xk808"
+      "rawNote": "从公开记录提取券码 VA888"
     }
   },
   {
@@ -13945,7 +14421,7 @@
     "monthlyAvg": 42.5,
     "perGbRaw": "¥0.170/GB",
     "perGb": 0.17,
-    "couponDisplay": "xk808（以结算实测为准）",
+    "couponDisplay": "VA888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
@@ -13954,7 +14430,7 @@
       "brandId": "edgenova",
       "brandName": "边缘节点",
       "affiliateUrl": "https://work.edgenovaaff.cc/#/?code=nkZgzbw6",
-      "code": "xk808",
+      "code": "VA888",
       "discount": "以结算实测为准",
       "scope": "适用于常规在售套餐，结算后台输入校验生效",
       "applicablePlans": "全场常规在售套餐",
@@ -13963,7 +14439,7 @@
       "category": "公开记录，当前未试券",
       "verifiedDate": "2026-11-28",
       "verified": false,
-      "rawNote": "从公开记录提取券码 xk808"
+      "rawNote": "从公开记录提取券码 VA888"
     }
   },
   {
@@ -13986,7 +14462,7 @@
     "monthlyAvg": 100,
     "perGbRaw": "¥0.200/GB",
     "perGb": 0.2,
-    "couponDisplay": "xk808（以结算实测为准）",
+    "couponDisplay": "VA888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
@@ -13995,7 +14471,7 @@
       "brandId": "edgenova",
       "brandName": "边缘节点",
       "affiliateUrl": "https://work.edgenovaaff.cc/#/?code=nkZgzbw6",
-      "code": "xk808",
+      "code": "VA888",
       "discount": "以结算实测为准",
       "scope": "适用于常规在售套餐，结算后台输入校验生效",
       "applicablePlans": "全场常规在售套餐",
@@ -14004,7 +14480,7 @@
       "category": "公开记录，当前未试券",
       "verifiedDate": "2026-11-28",
       "verified": false,
-      "rawNote": "从公开记录提取券码 xk808"
+      "rawNote": "从公开记录提取券码 VA888"
     }
   },
   {
@@ -14027,7 +14503,7 @@
     "monthlyAvg": 96.67,
     "perGbRaw": "¥0.194/GB",
     "perGb": 0.194,
-    "couponDisplay": "xk808（以结算实测为准）",
+    "couponDisplay": "VA888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
@@ -14036,7 +14512,7 @@
       "brandId": "edgenova",
       "brandName": "边缘节点",
       "affiliateUrl": "https://work.edgenovaaff.cc/#/?code=nkZgzbw6",
-      "code": "xk808",
+      "code": "VA888",
       "discount": "以结算实测为准",
       "scope": "适用于常规在售套餐，结算后台输入校验生效",
       "applicablePlans": "全场常规在售套餐",
@@ -14045,7 +14521,7 @@
       "category": "公开记录，当前未试券",
       "verifiedDate": "2026-11-28",
       "verified": false,
-      "rawNote": "从公开记录提取券码 xk808"
+      "rawNote": "从公开记录提取券码 VA888"
     }
   },
   {
@@ -14068,7 +14544,7 @@
     "monthlyAvg": 90,
     "perGbRaw": "¥0.180/GB",
     "perGb": 0.18,
-    "couponDisplay": "xk808（以结算实测为准）",
+    "couponDisplay": "VA888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
@@ -14077,7 +14553,7 @@
       "brandId": "edgenova",
       "brandName": "边缘节点",
       "affiliateUrl": "https://work.edgenovaaff.cc/#/?code=nkZgzbw6",
-      "code": "xk808",
+      "code": "VA888",
       "discount": "以结算实测为准",
       "scope": "适用于常规在售套餐，结算后台输入校验生效",
       "applicablePlans": "全场常规在售套餐",
@@ -14086,7 +14562,7 @@
       "category": "公开记录，当前未试券",
       "verifiedDate": "2026-11-28",
       "verified": false,
-      "rawNote": "从公开记录提取券码 xk808"
+      "rawNote": "从公开记录提取券码 VA888"
     }
   },
   {
@@ -14109,7 +14585,7 @@
     "monthlyAvg": 85,
     "perGbRaw": "¥0.170/GB",
     "perGb": 0.17,
-    "couponDisplay": "xk808（以结算实测为准）",
+    "couponDisplay": "VA888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
@@ -14118,7 +14594,7 @@
       "brandId": "edgenova",
       "brandName": "边缘节点",
       "affiliateUrl": "https://work.edgenovaaff.cc/#/?code=nkZgzbw6",
-      "code": "xk808",
+      "code": "VA888",
       "discount": "以结算实测为准",
       "scope": "适用于常规在售套餐，结算后台输入校验生效",
       "applicablePlans": "全场常规在售套餐",
@@ -14127,7 +14603,7 @@
       "category": "公开记录，当前未试券",
       "verifiedDate": "2026-11-28",
       "verified": false,
-      "rawNote": "从公开记录提取券码 xk808"
+      "rawNote": "从公开记录提取券码 VA888"
     }
   },
   {
@@ -14150,7 +14626,7 @@
     "monthlyAvg": 200,
     "perGbRaw": "¥0.200/GB",
     "perGb": 0.2,
-    "couponDisplay": "xk808（以结算实测为准）",
+    "couponDisplay": "VA888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
@@ -14159,7 +14635,7 @@
       "brandId": "edgenova",
       "brandName": "边缘节点",
       "affiliateUrl": "https://work.edgenovaaff.cc/#/?code=nkZgzbw6",
-      "code": "xk808",
+      "code": "VA888",
       "discount": "以结算实测为准",
       "scope": "适用于常规在售套餐，结算后台输入校验生效",
       "applicablePlans": "全场常规在售套餐",
@@ -14168,7 +14644,7 @@
       "category": "公开记录，当前未试券",
       "verifiedDate": "2026-11-28",
       "verified": false,
-      "rawNote": "从公开记录提取券码 xk808"
+      "rawNote": "从公开记录提取券码 VA888"
     }
   },
   {
@@ -14191,7 +14667,7 @@
     "monthlyAvg": 193.33,
     "perGbRaw": "¥0.193/GB",
     "perGb": 0.193,
-    "couponDisplay": "xk808（以结算实测为准）",
+    "couponDisplay": "VA888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
@@ -14200,7 +14676,7 @@
       "brandId": "edgenova",
       "brandName": "边缘节点",
       "affiliateUrl": "https://work.edgenovaaff.cc/#/?code=nkZgzbw6",
-      "code": "xk808",
+      "code": "VA888",
       "discount": "以结算实测为准",
       "scope": "适用于常规在售套餐，结算后台输入校验生效",
       "applicablePlans": "全场常规在售套餐",
@@ -14209,7 +14685,7 @@
       "category": "公开记录，当前未试券",
       "verifiedDate": "2026-11-28",
       "verified": false,
-      "rawNote": "从公开记录提取券码 xk808"
+      "rawNote": "从公开记录提取券码 VA888"
     }
   },
   {
@@ -14232,7 +14708,7 @@
     "monthlyAvg": 180,
     "perGbRaw": "¥0.180/GB",
     "perGb": 0.18,
-    "couponDisplay": "xk808（以结算实测为准）",
+    "couponDisplay": "VA888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
@@ -14241,7 +14717,7 @@
       "brandId": "edgenova",
       "brandName": "边缘节点",
       "affiliateUrl": "https://work.edgenovaaff.cc/#/?code=nkZgzbw6",
-      "code": "xk808",
+      "code": "VA888",
       "discount": "以结算实测为准",
       "scope": "适用于常规在售套餐，结算后台输入校验生效",
       "applicablePlans": "全场常规在售套餐",
@@ -14250,7 +14726,7 @@
       "category": "公开记录，当前未试券",
       "verifiedDate": "2026-11-28",
       "verified": false,
-      "rawNote": "从公开记录提取券码 xk808"
+      "rawNote": "从公开记录提取券码 VA888"
     }
   },
   {
@@ -14273,7 +14749,7 @@
     "monthlyAvg": 170,
     "perGbRaw": "¥0.170/GB",
     "perGb": 0.17,
-    "couponDisplay": "xk808（以结算实测为准）",
+    "couponDisplay": "VA888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
@@ -14282,7 +14758,7 @@
       "brandId": "edgenova",
       "brandName": "边缘节点",
       "affiliateUrl": "https://work.edgenovaaff.cc/#/?code=nkZgzbw6",
-      "code": "xk808",
+      "code": "VA888",
       "discount": "以结算实测为准",
       "scope": "适用于常规在售套餐，结算后台输入校验生效",
       "applicablePlans": "全场常规在售套餐",
@@ -14291,7 +14767,7 @@
       "category": "公开记录，当前未试券",
       "verifiedDate": "2026-11-28",
       "verified": false,
-      "rawNote": "从公开记录提取券码 xk808"
+      "rawNote": "从公开记录提取券码 VA888"
     }
   },
   {
@@ -14314,7 +14790,7 @@
     "monthlyAvg": 22,
     "perGbRaw": "0.183",
     "perGb": null,
-    "couponDisplay": "xk808（以结算实测为准）",
+    "couponDisplay": "VA888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
@@ -14323,7 +14799,7 @@
       "brandId": "edgenova",
       "brandName": "边缘节点",
       "affiliateUrl": "https://work.edgenovaaff.cc/#/?code=nkZgzbw6",
-      "code": "xk808",
+      "code": "VA888",
       "discount": "以结算实测为准",
       "scope": "适用于常规在售套餐，结算后台输入校验生效",
       "applicablePlans": "全场常规在售套餐",
@@ -14332,7 +14808,7 @@
       "category": "公开记录，当前未试券",
       "verifiedDate": "2026-11-28",
       "verified": false,
-      "rawNote": "从公开记录提取券码 xk808"
+      "rawNote": "从公开记录提取券码 VA888"
     }
   },
   {
@@ -14355,12 +14831,26 @@
     "monthlyAvg": 9,
     "perGbRaw": "0.200",
     "perGb": null,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "kxy80（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "Kosing",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "kexinyun",
+      "brandName": "可信云",
+      "affiliateUrl": "https://work.kosingaff.com/#/?code=Ho0l8Dcm",
+      "code": "kxy80",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 kxy80"
+    }
   },
   {
     "id": "kexinyun-可信云月付小包-月付",
@@ -14382,12 +14872,26 @@
     "monthlyAvg": 15,
     "perGbRaw": "¥0.250/GB",
     "perGb": 0.25,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "kxy80（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "Kosing",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "kexinyun",
+      "brandName": "可信云",
+      "affiliateUrl": "https://work.kosingaff.com/#/?code=Ho0l8Dcm",
+      "code": "kxy80",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 kxy80"
+    }
   },
   {
     "id": "kexinyun-基础版-月付",
@@ -14409,12 +14913,26 @@
     "monthlyAvg": 25,
     "perGbRaw": "¥0.167/GB",
     "perGb": 0.167,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "kxy80（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "Kosing",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "kexinyun",
+      "brandName": "可信云",
+      "affiliateUrl": "https://work.kosingaff.com/#/?code=Ho0l8Dcm",
+      "code": "kxy80",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 kxy80"
+    }
   },
   {
     "id": "kexinyun-基础版-季付",
@@ -14436,12 +14954,26 @@
     "monthlyAvg": 23.75,
     "perGbRaw": "¥0.158/GB",
     "perGb": 0.158,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "kxy80（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "Kosing",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "kexinyun",
+      "brandName": "可信云",
+      "affiliateUrl": "https://work.kosingaff.com/#/?code=Ho0l8Dcm",
+      "code": "kxy80",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 kxy80"
+    }
   },
   {
     "id": "kexinyun-基础版-半年付",
@@ -14463,12 +14995,26 @@
     "monthlyAvg": 22.5,
     "perGbRaw": "¥0.150/GB",
     "perGb": 0.15,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "kxy80（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "Kosing",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "kexinyun",
+      "brandName": "可信云",
+      "affiliateUrl": "https://work.kosingaff.com/#/?code=Ho0l8Dcm",
+      "code": "kxy80",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 kxy80"
+    }
   },
   {
     "id": "kexinyun-基础版-年付",
@@ -14490,12 +15036,26 @@
     "monthlyAvg": 21.25,
     "perGbRaw": "¥0.142/GB",
     "perGb": 0.142,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "kxy80（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "Kosing",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "kexinyun",
+      "brandName": "可信云",
+      "affiliateUrl": "https://work.kosingaff.com/#/?code=Ho0l8Dcm",
+      "code": "kxy80",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 kxy80"
+    }
   },
   {
     "id": "kexinyun-标准版-月付",
@@ -14517,12 +15077,26 @@
     "monthlyAvg": 50,
     "perGbRaw": "¥0.167/GB",
     "perGb": 0.167,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "kxy80（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "Kosing",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "kexinyun",
+      "brandName": "可信云",
+      "affiliateUrl": "https://work.kosingaff.com/#/?code=Ho0l8Dcm",
+      "code": "kxy80",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 kxy80"
+    }
   },
   {
     "id": "kexinyun-标准版-季付",
@@ -14544,12 +15118,26 @@
     "monthlyAvg": 47.5,
     "perGbRaw": "¥0.158/GB",
     "perGb": 0.158,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "kxy80（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "Kosing",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "kexinyun",
+      "brandName": "可信云",
+      "affiliateUrl": "https://work.kosingaff.com/#/?code=Ho0l8Dcm",
+      "code": "kxy80",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 kxy80"
+    }
   },
   {
     "id": "kexinyun-标准版-半年付",
@@ -14571,12 +15159,26 @@
     "monthlyAvg": 45,
     "perGbRaw": "¥0.150/GB",
     "perGb": 0.15,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "kxy80（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "Kosing",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "kexinyun",
+      "brandName": "可信云",
+      "affiliateUrl": "https://work.kosingaff.com/#/?code=Ho0l8Dcm",
+      "code": "kxy80",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 kxy80"
+    }
   },
   {
     "id": "kexinyun-标准版-年付",
@@ -14598,12 +15200,26 @@
     "monthlyAvg": 42.5,
     "perGbRaw": "¥0.142/GB",
     "perGb": 0.142,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "kxy80（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "Kosing",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "kexinyun",
+      "brandName": "可信云",
+      "affiliateUrl": "https://work.kosingaff.com/#/?code=Ho0l8Dcm",
+      "code": "kxy80",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 kxy80"
+    }
   },
   {
     "id": "kexinyun-专业版-月付",
@@ -14625,12 +15241,26 @@
     "monthlyAvg": 100,
     "perGbRaw": "¥0.167/GB",
     "perGb": 0.167,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "kxy80（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "Kosing",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "kexinyun",
+      "brandName": "可信云",
+      "affiliateUrl": "https://work.kosingaff.com/#/?code=Ho0l8Dcm",
+      "code": "kxy80",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 kxy80"
+    }
   },
   {
     "id": "kexinyun-专业版-季付",
@@ -14652,12 +15282,26 @@
     "monthlyAvg": 95,
     "perGbRaw": "¥0.158/GB",
     "perGb": 0.158,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "kxy80（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "Kosing",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "kexinyun",
+      "brandName": "可信云",
+      "affiliateUrl": "https://work.kosingaff.com/#/?code=Ho0l8Dcm",
+      "code": "kxy80",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 kxy80"
+    }
   },
   {
     "id": "kexinyun-专业版-半年付",
@@ -14679,12 +15323,26 @@
     "monthlyAvg": 90,
     "perGbRaw": "¥0.150/GB",
     "perGb": 0.15,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "kxy80（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "Kosing",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "kexinyun",
+      "brandName": "可信云",
+      "affiliateUrl": "https://work.kosingaff.com/#/?code=Ho0l8Dcm",
+      "code": "kxy80",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 kxy80"
+    }
   },
   {
     "id": "kexinyun-专业版-年付",
@@ -14706,12 +15364,26 @@
     "monthlyAvg": 85,
     "perGbRaw": "¥0.142/GB",
     "perGb": 0.142,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "kxy80（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "Kosing",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "kexinyun",
+      "brandName": "可信云",
+      "affiliateUrl": "https://work.kosingaff.com/#/?code=Ho0l8Dcm",
+      "code": "kxy80",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 kxy80"
+    }
   },
   {
     "id": "kexinyun-旗舰版-月付",
@@ -14733,12 +15405,26 @@
     "monthlyAvg": 200,
     "perGbRaw": "¥0.167/GB",
     "perGb": 0.167,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "kxy80（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "Kosing",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "kexinyun",
+      "brandName": "可信云",
+      "affiliateUrl": "https://work.kosingaff.com/#/?code=Ho0l8Dcm",
+      "code": "kxy80",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 kxy80"
+    }
   },
   {
     "id": "kexinyun-旗舰版-季付",
@@ -14760,12 +15446,26 @@
     "monthlyAvg": 190,
     "perGbRaw": "¥0.158/GB",
     "perGb": 0.158,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "kxy80（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "Kosing",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "kexinyun",
+      "brandName": "可信云",
+      "affiliateUrl": "https://work.kosingaff.com/#/?code=Ho0l8Dcm",
+      "code": "kxy80",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 kxy80"
+    }
   },
   {
     "id": "kexinyun-旗舰版-半年付",
@@ -14787,12 +15487,26 @@
     "monthlyAvg": 180,
     "perGbRaw": "¥0.150/GB",
     "perGb": 0.15,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "kxy80（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "Kosing",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "kexinyun",
+      "brandName": "可信云",
+      "affiliateUrl": "https://work.kosingaff.com/#/?code=Ho0l8Dcm",
+      "code": "kxy80",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 kxy80"
+    }
   },
   {
     "id": "kexinyun-旗舰版-年付",
@@ -14814,12 +15528,26 @@
     "monthlyAvg": 170,
     "perGbRaw": "¥0.142/GB",
     "perGb": 0.142,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "kxy80（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "Kosing",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "kexinyun",
+      "brandName": "可信云",
+      "affiliateUrl": "https://work.kosingaff.com/#/?code=Ho0l8Dcm",
+      "code": "kxy80",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 kxy80"
+    }
   },
   {
     "id": "kexinyun-年费小礼包-年付",
@@ -14841,12 +15569,26 @@
     "monthlyAvg": 8,
     "perGbRaw": "不计算",
     "perGb": null,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "kxy80（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "Kosing",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "kexinyun",
+      "brandName": "可信云",
+      "affiliateUrl": "https://work.kosingaff.com/#/?code=Ho0l8Dcm",
+      "code": "kxy80",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 kxy80"
+    }
   },
   {
     "id": "kexinyun-轻量不限时-一次性",
@@ -14868,12 +15610,26 @@
     "monthlyAvg": null,
     "perGbRaw": "¥1.000/GB",
     "perGb": 1,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "kxy80（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "Kosing",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "kexinyun",
+      "brandName": "可信云",
+      "affiliateUrl": "https://work.kosingaff.com/#/?code=Ho0l8Dcm",
+      "code": "kxy80",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 kxy80"
+    }
   },
   {
     "id": "sujie-单月试用-月付",
@@ -16125,12 +16881,26 @@
     "monthlyAvg": 10,
     "perGbRaw": "¥0.333/GB",
     "perGb": 0.333,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "kuaili996（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "KuaiLi",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "kuaili",
+      "brandName": "快狸",
+      "affiliateUrl": "https://work.kuailicloud.cc/#/?code=Tmt2KQBn",
+      "code": "kuaili996",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 kuaili996"
+    }
   },
   {
     "id": "kuaili-月狸月付小套餐-月付",
@@ -16152,12 +16922,26 @@
     "monthlyAvg": 15,
     "perGbRaw": "¥0.300/GB",
     "perGb": 0.3,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "kuaili996（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "KuaiLi",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "kuaili",
+      "brandName": "快狸",
+      "affiliateUrl": "https://work.kuailicloud.cc/#/?code=Tmt2KQBn",
+      "code": "kuaili996",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 kuaili996"
+    }
   },
   {
     "id": "kuaili-小狸基础版-月付",
@@ -16179,12 +16963,26 @@
     "monthlyAvg": 22,
     "perGbRaw": "¥0.220/GB",
     "perGb": 0.22,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "kuaili996（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "KuaiLi",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "kuaili",
+      "brandName": "快狸",
+      "affiliateUrl": "https://work.kuailicloud.cc/#/?code=Tmt2KQBn",
+      "code": "kuaili996",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 kuaili996"
+    }
   },
   {
     "id": "kuaili-小狸基础版-季付",
@@ -16206,12 +17004,26 @@
     "monthlyAvg": 20.67,
     "perGbRaw": "¥0.207/GB",
     "perGb": 0.207,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "kuaili996（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "KuaiLi",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "kuaili",
+      "brandName": "快狸",
+      "affiliateUrl": "https://work.kuailicloud.cc/#/?code=Tmt2KQBn",
+      "code": "kuaili996",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 kuaili996"
+    }
   },
   {
     "id": "kuaili-小狸基础版-半年付",
@@ -16233,12 +17045,26 @@
     "monthlyAvg": 20.83,
     "perGbRaw": "¥0.208/GB",
     "perGb": 0.208,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "kuaili996（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "KuaiLi",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "kuaili",
+      "brandName": "快狸",
+      "affiliateUrl": "https://work.kuailicloud.cc/#/?code=Tmt2KQBn",
+      "code": "kuaili996",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 kuaili996"
+    }
   },
   {
     "id": "kuaili-小狸基础版-年付",
@@ -16260,12 +17086,26 @@
     "monthlyAvg": 21.25,
     "perGbRaw": "¥0.212/GB",
     "perGb": 0.212,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "kuaili996（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "KuaiLi",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "kuaili",
+      "brandName": "快狸",
+      "affiliateUrl": "https://work.kuailicloud.cc/#/?code=Tmt2KQBn",
+      "code": "kuaili996",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 kuaili996"
+    }
   },
   {
     "id": "kuaili-灵狸标准版-月付",
@@ -16287,12 +17127,26 @@
     "monthlyAvg": 35,
     "perGbRaw": "¥0.140/GB",
     "perGb": 0.14,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "kuaili996（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "KuaiLi",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "kuaili",
+      "brandName": "快狸",
+      "affiliateUrl": "https://work.kuailicloud.cc/#/?code=Tmt2KQBn",
+      "code": "kuaili996",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 kuaili996"
+    }
   },
   {
     "id": "kuaili-灵狸标准版-季付",
@@ -16314,12 +17168,26 @@
     "monthlyAvg": 34.33,
     "perGbRaw": "¥0.137/GB",
     "perGb": 0.137,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "kuaili996（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "KuaiLi",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "kuaili",
+      "brandName": "快狸",
+      "affiliateUrl": "https://work.kuailicloud.cc/#/?code=Tmt2KQBn",
+      "code": "kuaili996",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 kuaili996"
+    }
   },
   {
     "id": "kuaili-灵狸标准版-半年付",
@@ -16341,12 +17209,26 @@
     "monthlyAvg": 34.67,
     "perGbRaw": "¥0.139/GB",
     "perGb": 0.139,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "kuaili996（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "KuaiLi",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "kuaili",
+      "brandName": "快狸",
+      "affiliateUrl": "https://work.kuailicloud.cc/#/?code=Tmt2KQBn",
+      "code": "kuaili996",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 kuaili996"
+    }
   },
   {
     "id": "kuaili-灵狸标准版-年付",
@@ -16368,12 +17250,26 @@
     "monthlyAvg": 34.58,
     "perGbRaw": "¥0.138/GB",
     "perGb": 0.138,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "kuaili996（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "KuaiLi",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "kuaili",
+      "brandName": "快狸",
+      "affiliateUrl": "https://work.kuailicloud.cc/#/?code=Tmt2KQBn",
+      "code": "kuaili996",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 kuaili996"
+    }
   },
   {
     "id": "kuaili-夜狸强化版-月付",
@@ -16395,12 +17291,26 @@
     "monthlyAvg": 95,
     "perGbRaw": "¥0.190/GB",
     "perGb": 0.19,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "kuaili996（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "KuaiLi",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "kuaili",
+      "brandName": "快狸",
+      "affiliateUrl": "https://work.kuailicloud.cc/#/?code=Tmt2KQBn",
+      "code": "kuaili996",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 kuaili996"
+    }
   },
   {
     "id": "kuaili-夜狸强化版-季付",
@@ -16422,12 +17332,26 @@
     "monthlyAvg": 96.67,
     "perGbRaw": "¥0.193/GB",
     "perGb": 0.193,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "kuaili996（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "KuaiLi",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "kuaili",
+      "brandName": "快狸",
+      "affiliateUrl": "https://work.kuailicloud.cc/#/?code=Tmt2KQBn",
+      "code": "kuaili996",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 kuaili996"
+    }
   },
   {
     "id": "kuaili-夜狸强化版-半年付",
@@ -16449,12 +17373,26 @@
     "monthlyAvg": 90.83,
     "perGbRaw": "¥0.182/GB",
     "perGb": 0.182,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "kuaili996（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "KuaiLi",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "kuaili",
+      "brandName": "快狸",
+      "affiliateUrl": "https://work.kuailicloud.cc/#/?code=Tmt2KQBn",
+      "code": "kuaili996",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 kuaili996"
+    }
   },
   {
     "id": "kuaili-夜狸强化版-年付",
@@ -16476,12 +17414,26 @@
     "monthlyAvg": 85.42,
     "perGbRaw": "¥0.171/GB",
     "perGb": 0.171,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "kuaili996（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "KuaiLi",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "kuaili",
+      "brandName": "快狸",
+      "affiliateUrl": "https://work.kuailicloud.cc/#/?code=Tmt2KQBn",
+      "code": "kuaili996",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 kuaili996"
+    }
   },
   {
     "id": "kuaili-天狸顶配版-月付",
@@ -16503,12 +17455,26 @@
     "monthlyAvg": 180,
     "perGbRaw": "¥0.180/GB",
     "perGb": 0.18,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "kuaili996（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "KuaiLi",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "kuaili",
+      "brandName": "快狸",
+      "affiliateUrl": "https://work.kuailicloud.cc/#/?code=Tmt2KQBn",
+      "code": "kuaili996",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 kuaili996"
+    }
   },
   {
     "id": "kuaili-天狸顶配版-季付",
@@ -16530,12 +17496,26 @@
     "monthlyAvg": 178.33,
     "perGbRaw": "¥0.178/GB",
     "perGb": 0.178,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "kuaili996（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "KuaiLi",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "kuaili",
+      "brandName": "快狸",
+      "affiliateUrl": "https://work.kuailicloud.cc/#/?code=Tmt2KQBn",
+      "code": "kuaili996",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 kuaili996"
+    }
   },
   {
     "id": "kuaili-天狸顶配版-半年付",
@@ -16557,12 +17537,26 @@
     "monthlyAvg": 176.67,
     "perGbRaw": "¥0.177/GB",
     "perGb": 0.177,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "kuaili996（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "KuaiLi",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "kuaili",
+      "brandName": "快狸",
+      "affiliateUrl": "https://work.kuailicloud.cc/#/?code=Tmt2KQBn",
+      "code": "kuaili996",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 kuaili996"
+    }
   },
   {
     "id": "kuaili-天狸顶配版-年付",
@@ -16584,12 +17578,26 @@
     "monthlyAvg": 178.33,
     "perGbRaw": "¥0.178/GB",
     "perGb": 0.178,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "kuaili996（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "KuaiLi",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "kuaili",
+      "brandName": "快狸",
+      "affiliateUrl": "https://work.kuailicloud.cc/#/?code=Tmt2KQBn",
+      "code": "kuaili996",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 kuaili996"
+    }
   },
   {
     "id": "liulianyun-轻享包-月付",
@@ -16611,12 +17619,26 @@
     "monthlyAvg": 24,
     "perGbRaw": "¥0.171/GB",
     "perGb": 0.171,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "ll88（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "榴莲云",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "liulianyun",
+      "brandName": "榴莲云",
+      "affiliateUrl": "https://yicrjyds.liulianyunzxcz.sbs/#/?code=7JG5S0RH",
+      "code": "ll88",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 ll88"
+    }
   },
   {
     "id": "liulianyun-轻享包-半年付",
@@ -16638,12 +17660,26 @@
     "monthlyAvg": 20.4,
     "perGbRaw": "¥0.146/GB",
     "perGb": 0.146,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "ll88（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "榴莲云",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "liulianyun",
+      "brandName": "榴莲云",
+      "affiliateUrl": "https://yicrjyds.liulianyunzxcz.sbs/#/?code=7JG5S0RH",
+      "code": "ll88",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 ll88"
+    }
   },
   {
     "id": "liulianyun-轻享包-年付",
@@ -16665,12 +17701,26 @@
     "monthlyAvg": 19.2,
     "perGbRaw": "¥0.137/GB",
     "perGb": 0.137,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "ll88（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "榴莲云",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "liulianyun",
+      "brandName": "榴莲云",
+      "affiliateUrl": "https://yicrjyds.liulianyunzxcz.sbs/#/?code=7JG5S0RH",
+      "code": "ll88",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 ll88"
+    }
   },
   {
     "id": "liulianyun-轻享包-两年付",
@@ -16692,12 +17742,26 @@
     "monthlyAvg": 16.8,
     "perGbRaw": "¥0.120/GB",
     "perGb": 0.12,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "ll88（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "榴莲云",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "liulianyun",
+      "brandName": "榴莲云",
+      "affiliateUrl": "https://yicrjyds.liulianyunzxcz.sbs/#/?code=7JG5S0RH",
+      "code": "ll88",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 ll88"
+    }
   },
   {
     "id": "liulianyun-畅享包-月付",
@@ -16719,12 +17783,26 @@
     "monthlyAvg": 40,
     "perGbRaw": "¥0.154/GB",
     "perGb": 0.154,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "ll88（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "榴莲云",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "liulianyun",
+      "brandName": "榴莲云",
+      "affiliateUrl": "https://yicrjyds.liulianyunzxcz.sbs/#/?code=7JG5S0RH",
+      "code": "ll88",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 ll88"
+    }
   },
   {
     "id": "liulianyun-畅享包-半年付",
@@ -16746,12 +17824,26 @@
     "monthlyAvg": 34,
     "perGbRaw": "¥0.131/GB",
     "perGb": 0.131,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "ll88（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "榴莲云",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "liulianyun",
+      "brandName": "榴莲云",
+      "affiliateUrl": "https://yicrjyds.liulianyunzxcz.sbs/#/?code=7JG5S0RH",
+      "code": "ll88",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 ll88"
+    }
   },
   {
     "id": "liulianyun-畅享包-年付",
@@ -16773,12 +17865,26 @@
     "monthlyAvg": 32,
     "perGbRaw": "¥0.123/GB",
     "perGb": 0.123,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "ll88（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "榴莲云",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "liulianyun",
+      "brandName": "榴莲云",
+      "affiliateUrl": "https://yicrjyds.liulianyunzxcz.sbs/#/?code=7JG5S0RH",
+      "code": "ll88",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 ll88"
+    }
   },
   {
     "id": "liulianyun-畅享包-两年付",
@@ -16800,12 +17906,26 @@
     "monthlyAvg": 28,
     "perGbRaw": "¥0.108/GB",
     "perGb": 0.108,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "ll88（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "榴莲云",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "liulianyun",
+      "brandName": "榴莲云",
+      "affiliateUrl": "https://yicrjyds.liulianyunzxcz.sbs/#/?code=7JG5S0RH",
+      "code": "ll88",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 ll88"
+    }
   },
   {
     "id": "liulianyun-猫山王-月付",
@@ -16827,12 +17947,26 @@
     "monthlyAvg": 60,
     "perGbRaw": "¥0.143/GB",
     "perGb": 0.143,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "ll88（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "榴莲云",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "liulianyun",
+      "brandName": "榴莲云",
+      "affiliateUrl": "https://yicrjyds.liulianyunzxcz.sbs/#/?code=7JG5S0RH",
+      "code": "ll88",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 ll88"
+    }
   },
   {
     "id": "liulianyun-猫山王-半年付",
@@ -16854,12 +17988,26 @@
     "monthlyAvg": 51,
     "perGbRaw": "¥0.121/GB",
     "perGb": 0.121,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "ll88（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "榴莲云",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "liulianyun",
+      "brandName": "榴莲云",
+      "affiliateUrl": "https://yicrjyds.liulianyunzxcz.sbs/#/?code=7JG5S0RH",
+      "code": "ll88",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 ll88"
+    }
   },
   {
     "id": "liulianyun-猫山王-年付",
@@ -16881,12 +18029,26 @@
     "monthlyAvg": 48,
     "perGbRaw": "¥0.114/GB",
     "perGb": 0.114,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "ll88（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "榴莲云",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "liulianyun",
+      "brandName": "榴莲云",
+      "affiliateUrl": "https://yicrjyds.liulianyunzxcz.sbs/#/?code=7JG5S0RH",
+      "code": "ll88",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 ll88"
+    }
   },
   {
     "id": "liulianyun-猫山王-两年付",
@@ -16908,12 +18070,26 @@
     "monthlyAvg": 42,
     "perGbRaw": "¥0.100/GB",
     "perGb": 0.1,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "ll88（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "榴莲云",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "liulianyun",
+      "brandName": "榴莲云",
+      "affiliateUrl": "https://yicrjyds.liulianyunzxcz.sbs/#/?code=7JG5S0RH",
+      "code": "ll88",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 ll88"
+    }
   },
   {
     "id": "liulianyun-大黑刺-月付",
@@ -16935,12 +18111,26 @@
     "monthlyAvg": 100,
     "perGbRaw": "¥0.133/GB",
     "perGb": 0.133,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "ll88（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "榴莲云",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "liulianyun",
+      "brandName": "榴莲云",
+      "affiliateUrl": "https://yicrjyds.liulianyunzxcz.sbs/#/?code=7JG5S0RH",
+      "code": "ll88",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 ll88"
+    }
   },
   {
     "id": "liulianyun-大黑刺-半年付",
@@ -16962,12 +18152,26 @@
     "monthlyAvg": 85,
     "perGbRaw": "¥0.113/GB",
     "perGb": 0.113,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "ll88（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "榴莲云",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "liulianyun",
+      "brandName": "榴莲云",
+      "affiliateUrl": "https://yicrjyds.liulianyunzxcz.sbs/#/?code=7JG5S0RH",
+      "code": "ll88",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 ll88"
+    }
   },
   {
     "id": "liulianyun-大黑刺-年付",
@@ -16989,12 +18193,26 @@
     "monthlyAvg": 80,
     "perGbRaw": "¥0.107/GB",
     "perGb": 0.107,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "ll88（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "榴莲云",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "liulianyun",
+      "brandName": "榴莲云",
+      "affiliateUrl": "https://yicrjyds.liulianyunzxcz.sbs/#/?code=7JG5S0RH",
+      "code": "ll88",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 ll88"
+    }
   },
   {
     "id": "liulianyun-大黑刺-两年付",
@@ -17016,12 +18234,26 @@
     "monthlyAvg": 70,
     "perGbRaw": "¥0.093/GB",
     "perGb": 0.093,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "ll88（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "榴莲云",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "liulianyun",
+      "brandName": "榴莲云",
+      "affiliateUrl": "https://yicrjyds.liulianyunzxcz.sbs/#/?code=7JG5S0RH",
+      "code": "ll88",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 ll88"
+    }
   },
   {
     "id": "liulianyun-金枕小包-年付",
@@ -17043,12 +18275,26 @@
     "monthlyAvg": 8,
     "perGbRaw": "¥0.133/GB",
     "perGb": 0.133,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "ll88（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "榴莲云",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "liulianyun",
+      "brandName": "榴莲云",
+      "affiliateUrl": "https://yicrjyds.liulianyunzxcz.sbs/#/?code=7JG5S0RH",
+      "code": "ll88",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 ll88"
+    }
   },
   {
     "id": "liulianyun-防腐小榴莲-一次性",
@@ -17070,12 +18316,26 @@
     "monthlyAvg": null,
     "perGbRaw": "¥0.990/GB",
     "perGb": 0.99,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "ll88（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "榴莲云",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "liulianyun",
+      "brandName": "榴莲云",
+      "affiliateUrl": "https://yicrjyds.liulianyunzxcz.sbs/#/?code=7JG5S0RH",
+      "code": "ll88",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 ll88"
+    }
   },
   {
     "id": "liulianyun-防腐大榴莲-一次性",
@@ -17097,12 +18357,26 @@
     "monthlyAvg": null,
     "perGbRaw": "¥0.996/GB",
     "perGb": 0.996,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "ll88（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "榴莲云",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "liulianyun",
+      "brandName": "榴莲云",
+      "affiliateUrl": "https://yicrjyds.liulianyunzxcz.sbs/#/?code=7JG5S0RH",
+      "code": "ll88",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 ll88"
+    }
   },
   {
     "id": "shandianyun-性价版-月付",
@@ -17124,12 +18398,26 @@
     "monthlyAvg": 19.9,
     "perGbRaw": "¥0.199/GB",
     "perGb": 0.199,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "sd88（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "闪电鼠（面板别名）",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "shandianyun",
+      "brandName": "闪电云",
+      "affiliateUrl": "https://a01vipaff.shandianshuaff.com/#/?code=SEVGoCjd",
+      "code": "sd88",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 sd88"
+    }
   },
   {
     "id": "shandianyun-轻快版-月付",
@@ -17151,12 +18439,26 @@
     "monthlyAvg": 25,
     "perGbRaw": "¥0.167/GB",
     "perGb": 0.167,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "sd88（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "闪电鼠（面板别名）",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "shandianyun",
+      "brandName": "闪电云",
+      "affiliateUrl": "https://a01vipaff.shandianshuaff.com/#/?code=SEVGoCjd",
+      "code": "sd88",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 sd88"
+    }
   },
   {
     "id": "shandianyun-疾速版-月付",
@@ -17178,12 +18480,26 @@
     "monthlyAvg": 40,
     "perGbRaw": "¥0.160/GB",
     "perGb": 0.16,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "sd88（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "闪电鼠（面板别名）",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "shandianyun",
+      "brandName": "闪电云",
+      "affiliateUrl": "https://a01vipaff.shandianshuaff.com/#/?code=SEVGoCjd",
+      "code": "sd88",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 sd88"
+    }
   },
   {
     "id": "shandianyun-雷霆版-月付",
@@ -17205,12 +18521,26 @@
     "monthlyAvg": 70,
     "perGbRaw": "¥0.140/GB",
     "perGb": 0.14,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "sd88（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "闪电鼠（面板别名）",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "shandianyun",
+      "brandName": "闪电云",
+      "affiliateUrl": "https://a01vipaff.shandianshuaff.com/#/?code=SEVGoCjd",
+      "code": "sd88",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 sd88"
+    }
   },
   {
     "id": "shandianyun-限时钜惠小包-年付",
@@ -17232,12 +18562,26 @@
     "monthlyAvg": 8,
     "perGbRaw": "¥0.133/GB",
     "perGb": 0.133,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "sd88（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "闪电鼠（面板别名）",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "shandianyun",
+      "brandName": "闪电云",
+      "affiliateUrl": "https://a01vipaff.shandianshuaff.com/#/?code=SEVGoCjd",
+      "code": "sd88",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 sd88"
+    }
   },
   {
     "id": "huanqiuyun-轻享-月付",
@@ -17259,12 +18603,26 @@
     "monthlyAvg": 21,
     "perGbRaw": "¥0.175/GB",
     "perGb": 0.175,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "HQ66（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "环球梯（面板别名）",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "huanqiuyun",
+      "brandName": "环球云",
+      "affiliateUrl": "https://a01vipaff.huanqiutiaff.com/#/?code=VC0t5blF",
+      "code": "HQ66",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 HQ66"
+    }
   },
   {
     "id": "huanqiuyun-畅游-月付",
@@ -17286,12 +18644,26 @@
     "monthlyAvg": 39,
     "perGbRaw": "¥0.163/GB",
     "perGb": 0.163,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "HQ66（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "环球梯（面板别名）",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "huanqiuyun",
+      "brandName": "环球云",
+      "affiliateUrl": "https://a01vipaff.huanqiutiaff.com/#/?code=VC0t5blF",
+      "code": "HQ66",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 HQ66"
+    }
   },
   {
     "id": "huanqiuyun-尊享-月付",
@@ -17313,12 +18685,26 @@
     "monthlyAvg": 69,
     "perGbRaw": "¥0.115/GB",
     "perGb": 0.115,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "HQ66（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "环球梯（面板别名）",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "huanqiuyun",
+      "brandName": "环球云",
+      "affiliateUrl": "https://a01vipaff.huanqiutiaff.com/#/?code=VC0t5blF",
+      "code": "HQ66",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 HQ66"
+    }
   },
   {
     "id": "huanqiuyun-学生套餐-年付",
@@ -17340,12 +18726,26 @@
     "monthlyAvg": 8,
     "perGbRaw": "¥0.133/GB",
     "perGb": 0.133,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "HQ66（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "环球梯（面板别名）",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "huanqiuyun",
+      "brandName": "环球云",
+      "affiliateUrl": "https://a01vipaff.huanqiutiaff.com/#/?code=VC0t5blF",
+      "code": "HQ66",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 HQ66"
+    }
   },
   {
     "id": "huanqiuyun-随行包365天-一次性",
@@ -17367,12 +18767,26 @@
     "monthlyAvg": null,
     "perGbRaw": "¥1.238/GB",
     "perGb": 1.238,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "HQ66（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "环球梯（面板别名）",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "huanqiuyun",
+      "brandName": "环球云",
+      "affiliateUrl": "https://a01vipaff.huanqiutiaff.com/#/?code=VC0t5blF",
+      "code": "HQ66",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 HQ66"
+    }
   },
   {
     "id": "huanqiuyun-灵活包365天-一次性",
@@ -17394,12 +18808,26 @@
     "monthlyAvg": null,
     "perGbRaw": "¥0.748/GB",
     "perGb": 0.748,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "HQ66（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "环球梯（面板别名）",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "huanqiuyun",
+      "brandName": "环球云",
+      "affiliateUrl": "https://a01vipaff.huanqiutiaff.com/#/?code=VC0t5blF",
+      "code": "HQ66",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 HQ66"
+    }
   },
   {
     "id": "shenxingyun-尝鲜包10月-月付",
@@ -18364,12 +19792,26 @@
     "monthlyAvg": 22,
     "perGbRaw": "¥0.147/GB",
     "perGb": 0.147,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "yjx888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "云界线（相关公开名称）",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "yunjieyun",
+      "brandName": "云界云",
+      "affiliateUrl": "https://a01vipaff.yunjiexianaff.com/#/?code=s8G5Saqx",
+      "code": "yjx888",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 yjx888"
+    }
   },
   {
     "id": "yunjieyun-凌云进阶版-月付",
@@ -18391,12 +19833,26 @@
     "monthlyAvg": 40,
     "perGbRaw": "¥0.133/GB",
     "perGb": 0.133,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "yjx888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "云界线（相关公开名称）",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "yunjieyun",
+      "brandName": "云界云",
+      "affiliateUrl": "https://a01vipaff.yunjiexianaff.com/#/?code=s8G5Saqx",
+      "code": "yjx888",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 yjx888"
+    }
   },
   {
     "id": "yunjieyun-御云高级版-月付",
@@ -18418,12 +19874,26 @@
     "monthlyAvg": 66,
     "perGbRaw": "¥0.110/GB",
     "perGb": 0.11,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "yjx888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "云界线（相关公开名称）",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "yunjieyun",
+      "brandName": "云界云",
+      "affiliateUrl": "https://a01vipaff.yunjiexianaff.com/#/?code=s8G5Saqx",
+      "code": "yjx888",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 yjx888"
+    }
   },
   {
     "id": "yunjieyun-云界年付小包-年付",
@@ -18445,12 +19915,26 @@
     "monthlyAvg": 8,
     "perGbRaw": "¥0.133/GB",
     "perGb": 0.133,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "yjx888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "云界线（相关公开名称）",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "yunjieyun",
+      "brandName": "云界云",
+      "affiliateUrl": "https://a01vipaff.yunjiexianaff.com/#/?code=s8G5Saqx",
+      "code": "yjx888",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 yjx888"
+    }
   },
   {
     "id": "yunjieyun-闲云随心包-一次性",
@@ -18472,12 +19956,26 @@
     "monthlyAvg": null,
     "perGbRaw": "¥1.238/GB",
     "perGb": 1.238,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "yjx888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "云界线（相关公开名称）",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "yunjieyun",
+      "brandName": "云界云",
+      "affiliateUrl": "https://a01vipaff.yunjiexianaff.com/#/?code=s8G5Saqx",
+      "code": "yjx888",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 yjx888"
+    }
   },
   {
     "id": "yunjieyun-悠云长享包-一次性",
@@ -18499,11 +19997,25 @@
     "monthlyAvg": null,
     "perGbRaw": "¥0.995/GB",
     "perGb": 0.995,
-    "couponDisplay": "暂无可核实优惠码",
+    "couponDisplay": "yjx888（以结算实测为准）",
     "discountNote": "未试券，不计算",
     "dataStatus": "数据已核实",
     "evidenceTag": "已核实 · 真实套餐",
     "brandNameEn": "云界线（相关公开名称）",
-    "brandCoupon": null
+    "brandCoupon": {
+      "brandId": "yunjieyun",
+      "brandName": "云界云",
+      "affiliateUrl": "https://a01vipaff.yunjiexianaff.com/#/?code=s8G5Saqx",
+      "code": "yjx888",
+      "discount": "以结算实测为准",
+      "scope": "适用于常规在售套餐，结算后台输入校验生效",
+      "applicablePlans": "全场常规在售套餐",
+      "excludedPlans": "特殊活动或特价档位以结账为准",
+      "status": "公开记录 · 未试券",
+      "category": "公开记录，当前未试券",
+      "verifiedDate": "2026-11-28",
+      "verified": false,
+      "rawNote": "从公开记录提取券码 yjx888"
+    }
   }
 ]

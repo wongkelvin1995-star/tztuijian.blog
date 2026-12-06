@@ -1,0 +1,174 @@
+---
+interface Props {
+  test: any;
+}
+const { test } = Astro.props;
+
+const s = test.stats;
+const regionsWithAvg = test.regions.filter((r: any) => r.avg != null);
+const bestRegion = [...regionsWithAvg].sort((a: any, b: any) => a.avg - b.avg)[0];
+const url = `/speed-tests/${test.slug}/`;
+const rateText = s.responseRate != null ? `${Number(s.responseRate).toFixed(1)}%` : null;
+---
+
+<article class="speed-card">
+  <div class="speed-card-top">
+    <span class="speed-time-badge">{test.period} · {test.timeLabel}</span>
+    {test.date ? <span class="speed-date">{test.date}</span> : null}
+  </div>
+
+  <h3 class="speed-card-title">
+    <a href={url}>{test.brandName} {test.timeLabel} 梯子测速</a>
+  </h3>
+  <p class="speed-card-headline">{test.headline}</p>
+
+  <dl class="speed-stat-grid">
+    <div class="speed-stat">
+      <dt>{s.nodeLabel}</dt>
+      <dd>{s.nodes}</dd>
+    </div>
+    <div class="speed-stat">
+      <dt>平均延迟{s.avgNote ? `（${s.avgNote}）` : ''}</dt>
+      <dd>{s.avg.toFixed(1)}<small> ms</small></dd>
+    </div>
+    <div class="speed-stat">
+      <dt>最低 / 最高</dt>
+      <dd>{s.min}<small> / </small>{s.max}<small> ms</small></dd>
+    </div>
+    <div class="speed-stat">
+      <dt>{rateText ? '响应率' : '覆盖地区'}</dt>
+      <dd>{rateText ?? `${test.regions.length} 个`}</dd>
+    </div>
+  </dl>
+
+  {bestRegion && (
+    <p class="speed-best">该时段均值最低地区：<strong>{bestRegion.name}</strong> {bestRegion.avg.toFixed(1)} ms</p>
+  )}
+
+  <ul class="speed-audience">
+    {test.audience.slice(0, 3).map((a: string) => <li>{a}</li>)}
+  </ul>
+
+  <div class="speed-card-actions">
+    <a href={url} class="almanac-btn almanac-btn-primary">查看测速解读 →</a>
+    <a href={`/brands/${test.brandId}/`} class="almanac-btn almanac-btn-outline">品牌档案</a>
+  </div>
+</article>
+
+<style>
+  .speed-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--primary);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    box-shadow: var(--shadow-sm);
+    min-width: 0;
+  }
+  .speed-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .speed-time-badge {
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-sm);
+  }
+  .speed-date {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  .speed-card-title {
+    font-size: 1.15rem;
+    margin: 0.2rem 0 0;
+    line-height: 1.4;
+  }
+  .speed-card-title a {
+    color: var(--primary-dark);
+    text-decoration: none;
+  }
+  .speed-card-title a:hover {
+    color: var(--secondary);
+  }
+  .speed-card-headline {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    margin: 0;
+    line-height: 1.6;
+  }
+  .speed-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 0.25rem 0;
+  }
+  .speed-stat {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.5rem 0.65rem;
+    min-width: 0;
+  }
+  .speed-stat dt {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  .speed-stat dd {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--secondary);
+    line-height: 1.3;
+  }
+  .speed-stat dd small {
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    font-family: var(--font-body);
+  }
+  .speed-best {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+  .speed-audience {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    padding: 0;
+    margin: 0;
+  }
+  .speed-audience li {
+    margin: 0;
+    font-size: 0.8rem;
+    background: var(--accent-light);
+    color: var(--primary-dark);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.15rem 0.5rem;
+  }
+  .speed-card-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: auto;
+    padding-top: 0.4rem;
+  }
+  .speed-card-actions .almanac-btn {
+    font-size: 0.85rem;
+    padding: 0.45rem 0.9rem;
+    flex: 1 1 auto;
+  }
+</style>

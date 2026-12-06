@@ -52,7 +52,7 @@ for (const file of htmlFiles) {
       let targetPath;
       if (cleanHref === '/') {
         targetPath = path.join(DIST_DIR, 'index.html');
-      } else if (cleanHref.endsWith('.xml') || cleanHref.endsWith('.txt') || cleanHref.endsWith('.ico') || cleanHref.endsWith('.svg')) {
+      } else if (/\.(xml|txt|ico|svg|webp|png|jpe?g|gif|avif|json|css|js|pdf)$/i.test(cleanHref)) {
         targetPath = path.join(DIST_DIR, cleanHref);
       } else {
         const trimmed = cleanHref.replace(/^\/+/, '').replace(/\/+$/, '');

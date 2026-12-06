@@ -7,6 +7,17 @@ import brandsData from '../data/brands.json';
 import plansData from '../data/plans.json';
 import couponsData from '../data/coupons.json';
 import articlesData from '../data/articles.json';
+import speedTests from '../data/speed-tests.json';
+import faqGroups from '../data/faqs.json';
+import SpeedTestCard from '../components/SpeedTestCard.astro';
+
+// Coupon label derived from real coupon records (never hard-coded)
+function couponLabel(brandId: string): string {
+  const c = (couponsData as any[]).find((x) => x.brandId === brandId && x.category !== '历史活动');
+  if (!c) return '暂无公开券码记录';
+  const disc = c.discount && !String(c.discount).includes('以结算') ? `（${c.discount}，未试券）` : '（以结算为准，未试券）';
+  return `${c.code}${disc}`;
+}
 
 // Core Statistics
 const totalBrands = brandsData.length;
@@ -62,8 +73,8 @@ const highValuePackages = [
     quota: '70GB (穿云) / 100GB/月 (拂风)',
     perGb: '¥0.118 ~ ¥0.170/GB',
     clients: '官方多端一键客户端 / 客服配置',
-    networkRef: '实测 60 节点 · 5 大地区 · 最低 10ms (2026-11-29)',
-    coupon: 'ld888 (8折)',
+    networkRef: '晚高峰 20:00–21:00 实测 60 节点 · 零超时 · 平均 41.8 ms (2026-11-29)',
+    coupon: couponLabel('lingdongyun'),
     affiliateUrl: 'https://varnexa.lingdongaff.com/#/?code=veW0Ycp3',
     url: '/brands/lingdongyun/',
   },
@@ -78,8 +89,8 @@ const highValuePackages = [
     quota: '120 GB/月 (基础版)',
     perGb: '¥0.167/GB',
     clients: 'Shadowsocks / VMess 通用客户端',
-    networkRef: '亚太中转路由 · 香港及新加坡常用节点',
-    coupon: 'mm88 (以结算为准)',
+    networkRef: '01:00–02:00 实测 60 节点 · 平均 71.8 ms（见测速档案）',
+    coupon: couponLabel('twilight'),
     affiliateUrl: 'https://varnexa.twilightaff.com/#/?code=1V9N5bZk',
     url: '/brands/twilight/',
   },
@@ -95,7 +106,7 @@ const highValuePackages = [
     perGb: '¥0.057 ~ ¥0.135/GB',
     clients: 'Clash / Sing-box / 通用订阅',
     networkRef: '多入口 BGP 中转 · 香港与日本低延迟',
-    coupon: 'weifeng90 (以结算为准)',
+    coupon: couponLabel('breezenet'),
     affiliateUrl: 'https://downloadshare.breezenetttt.sbs/#/?code=EZe9QO9X',
     url: '/brands/breezenet/',
   },
@@ -110,8 +121,8 @@ const highValuePackages = [
     quota: '100 ~ 150 GB/月',
     perGb: '¥0.070 ~ ¥0.167/GB',
     clients: '主流通用客户端支持',
-    networkRef: '亚太核心机房 · 晚高峰稳定流媒体',
-    coupon: 'flycat888 (以结算为准)',
+    networkRef: '11:00–12:00 实测 19 节点 · 平均 73.1 ms（见测速档案）',
+    coupon: couponLabel('flycat'),
     affiliateUrl: 'https://cloud-aff.flycatspeed.cc/#/register?code=Qe1JtW0V',
     url: '/brands/flycat/',
   },
@@ -127,7 +138,7 @@ const highValuePackages = [
     perGb: '¥0.133 ~ ¥0.250/GB',
     clients: 'Shadowsocks / VMess / Trojan',
     networkRef: '多线路负载冗余 · 亚太常用节点',
-    coupon: 'dalao888 (以结算为准)',
+    coupon: couponLabel('dalaoyun'),
     affiliateUrl: 'https://aff.dalao.pro/#/register?code=P6Q7G4S2',
     url: '/brands/dalaoyun/',
   },
@@ -143,7 +154,7 @@ const highValuePackages = [
     perGb: '¥0.110 ~ ¥0.317/GB',
     clients: '主流平台一键导入',
     networkRef: '轻量化近场中转 · 极低入门开销',
-    coupon: 'worry88 (以结算为准)',
+    coupon: couponLabel('worryfree'),
     affiliateUrl: 'https://aff.worryfree.com/#/?code=wf888',
     url: '/brands/worryfree/',
   },
@@ -173,34 +184,66 @@ function getRankColor(order: number) {
   return 'inherit';
 }
 
-// FAQs for Module 20
-const homepageFaqs = [
+// ---- FAQ: 58 items in 10 groups (data/faqs.json) ----
+let faqCounter = 0;
+const faqGroupsNumbered = (faqGroups as any[]).map((g) => ({
+  ...g,
+  items: g.items.map((it: any) => ({ ...it, n: ++faqCounter })),
+}));
+const totalFaqs = faqCounter;
+
+// ---- Long-form articles: 15 featured cards in 5 groups, rest via /buying-guide/ ----
+const articleById = new Map((articlesData as any[]).map((a) => [a.id, a]));
+const articleGroups = [
+  { key: 'budget', title: '按预算', desc: '先确定每月能花多少，再看对应价格带怎么选', ids: ['art-05', 'art-09', 'art-15'] },
+  { key: 'scenario', title: '按使用场景', desc: '稳定、高速、大流量，不同场景看不同指标', ids: ['art-04', 'art-07', 'art-20'] },
+  { key: 'user', title: '按用户类型', desc: '新手、学生与多设备家庭各有侧重', ids: ['art-17', 'art-18', 'art-19'] },
+  { key: 'protocol', title: '按协议与客户端', desc: '弄清 VPN、机场、Clash 与设备兼容', ids: ['art-24', 'art-25', 'art-26'] },
+  { key: 'risk', title: '按风险提醒', desc: '付款前最该检查的坑与消费者权益', ids: ['art-28', 'art-29', 'art-12'] },
+].map((g) => ({
+  ...g,
+  articles: g.ids
+    .map((id) => articleById.get(id))
+    .filter(Boolean)
+    .map((a: any) => ({
+      ...a,
+      readMinutes: Math.max(1, Math.round(a.wordCount / 450)),
+      keywords: [a.primaryKeyword, ...(a.secondaryKeywords || []).slice(0, 2)],
+    })),
+}));
+const featuredArticleCount = articleGroups.reduce((n, g) => n + g.articles.length, 0);
+
+// ---- Structured data for the homepage ----
+const homeSchema = [
   {
-    q: "2027年应该如何挑选适合自己的梯子？",
-    a: "选购梯子应遵循『先测后买、月付起步、按需定容』的原则。首先评估自身真实使用场景（仅网页查资料或重度看4K视频），其次选择支持真实月付的服务商进行本地网络实测，重点观察晚高峰（20:00–23:00）的稳定性和延迟，满意后再考虑升级更长周期。"
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqGroupsNumbered.flatMap((g: any) =>
+      g.items.map((it: any) => ({
+        '@type': 'Question',
+        name: it.q,
+        acceptedAnswer: { '@type': 'Answer', text: it.a },
+      })),
+    ),
   },
   {
-    q: "年付折月价格低很多，为什么不建议新用户直接买年付？",
-    a: "年付套餐虽有7–8折优惠，但网络代理服务存在较高的运营不确定性与网络监管波动。一旦服务商遭遇节点不可用、线路劣化或甚至停运失联，用户预付的资金通常无法退还。因此新用户应先以月付或季付作为试金石。"
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: '2027 梯子真实测速研究档案',
+    itemListElement: (speedTests as any[]).map((t, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: `${t.brandName} ${t.timeLabel} 梯子测速`,
+      url: `https://tztuijian.blog/speed-tests/${t.slug}/`,
+    })),
   },
-  {
-    q: "每月到底需要多少流量才够用？",
-    a: "轻度用户（仅用于浏览Google、学术文献查阅、接收海外邮件等）每月约 10–30GB 足够；日常用户（适量刷社交媒体、观看1080P视频、轻度办公）每月建议 80–150GB；重度用户（观看4K高码率视频、大文件拉取推送、全天远程协同）建议 300GB 以上或选择大流量包。"
-  },
-  {
-    q: "什么是BGP中转、IPLC/IEPL专线？它们比直连好在哪里？",
-    a: "直连线路服务器直接暴露在公网，敏感时期极易被封锁阻断，且高峰期受国际出口拥堵影响大。BGP中转国内先连接多线机房再转发，提升了入口稳定性；而IPLC/IEPL专线则是走运营商点对点内网光纤，数据不过公网防火墙，延迟超低且抗网络波动能力最强，但价格也相对更高。"
-  },
-  {
-    q: "本网站的评测和推荐如何确保客观真实？",
-    a: "推荐顺序仅供选购参考，价格及测试数据标注来源和日期。所有展示数据均来自各服务商公开档案抽样核验，清晰标明历史参考、未试券状态，并公开所有推广佣金关系（Sponsored Disclosure），向读者呈现最真实的消费考量与避坑提示。"
-  }
 ];
 ---
 
 <Layout
-  title="2027梯子推荐大全｜便宜梯子、机场价格对比与优惠码"
-  description="2027梯子推荐与机场选购指南，提供梯子价格对比、月付及年付套餐、机场优惠码、流量预算匹配、节点测速参考及性价比分析，帮助用户快速选择适合自身预算的网络服务。"
+  title="2027梯子推荐｜好用、稳定、便宜的梯子选购指南与真实测速"
+  description="提供 2027 梯子推荐、价格对比、真实测速、优惠码整理与消费选购指南，帮助用户按预算、流量、时间段与使用场景快速找到更适合自己的梯子。"
+  extraSchema={homeSchema}
 >
   <!-- 模块 01 在 Header.astro 与以下 Hero 年鉴徽标中体现 -->
 
@@ -211,9 +254,12 @@ const homepageFaqs = [
         <span class="edition-pill">LADDER BUYER'S ALMANAC · 2027 PRO EDITION</span>
         <span class="audit-pill">资料基准：{lastUpdatedDate} 核验归档</span>
       </div>
-      <h1 class="hero-title">2027梯子推荐｜稳定梯子、便宜梯子与性价比机场精选</h1>
+      <h1 class="hero-title">2027 梯子推荐：好用、稳定、便宜的梯子选购指南与真实测速</h1>
       <p class="hero-subtitle">
-        2027梯子推荐指南，为不同预算与网络需求的用户提供机场推荐、梯子价格对比、套餐流量查询、优惠码整理及网络性能参考。通过智能预算匹配、年付折月计算与套餐筛选工具，帮助用户快速找到符合自身预算、流量和使用需求的网络连接服务。
+        这是一份面向 2027 年的梯子推荐年鉴：整理 {totalBrands} 家梯子品牌档案与 {totalPlans} 款公开套餐报价，把价格对比、优惠码、梯子测评和真实测速放在同一处，帮你按预算、流量、时间段与使用场景挑出好用的梯子。
+      </p>
+      <p class="hero-subtitle hero-subtitle-2">
+        想找稳定梯子推荐，可以先看 <a href="/speed-tests/">梯子测速研究档案</a> 里按时间段整理的节点延迟；想要便宜梯子或性价比梯子，可以用下方的套餐搜索按月预算筛选；梯子套餐推荐、年付月付怎么选，在 <a href="#module-faqs">58 条常见问题</a> 与 <a href="#module-articles">长文精选</a> 里都有说明。
       </p>
       
       <div class="hero-disclaimer-box">
@@ -358,6 +404,26 @@ const homepageFaqs = [
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      <!-- 模块 07B：真实测速研究档案 -->
+      <section class="home-section" id="module-speed-tests">
+        <div class="section-heading-wrap">
+          <h2 class="section-title">2027 梯子真实测速研究档案</h2>
+          <span class="section-desc">基于站长真实测试图整理，按时间段、品牌、节点地区与延迟表现，为读者提供更具参考价值的选购依据。</span>
+        </div>
+
+        <p class="speed-home-intro">
+          梯子好不好用，凌晨和晚高峰可能是两种答案。下面 6 组测速覆盖凌晨、清晨、午间、午后、傍晚和晚高峰，每组都已整理成地区延迟表，并说明适合谁、不适合谁。数据只反映各自的测试时间段，不包含下载速度，也不代表长期稳定。
+        </p>
+
+        <div class="speed-home-grid">
+          {(speedTests as any[]).map((t) => <SpeedTestCard test={t} />)}
+        </div>
+
+        <div class="section-footer-link">
+          <a href="/speed-tests/" class="almanac-btn almanac-btn-primary">进入测速研究档案总入口，查看 6 组对照表 →</a>
         </div>
       </section>
 
@@ -990,56 +1056,93 @@ const homepageFaqs = [
         </div>
       </section>
 
-      <!-- 模块 19：最新原创文章 -->
+      <!-- 模块 19：消费选购长文精选（直接展开） -->
       <section class="home-section" id="module-articles">
         <div class="section-heading-wrap">
-          <h2 class="section-title">年鉴精选：30 篇原创深度选购文章</h2>
-          <span class="section-desc">传统消费杂志式阅读体验：解决真实疑问，提供扎实严谨的消费决策分析</span>
+          <h2 class="section-title">2027 梯子消费选购长文精选</h2>
+          <span class="section-desc">从预算、流量、线路、设备到晚高峰稳定性，帮助读者更系统地理解梯子推荐与购买逻辑。</span>
         </div>
 
-        <div class="articles-magazine-list">
-          {articlesData.slice(0, 8).map((art) => (
-            <article class="article-snippet-card">
-              <div class="snippet-meta">
-                <span class="snippet-category">{art.category}</span>
-                <span class="snippet-sep">·</span>
-                <span class="snippet-date">{art.updatedAt} 更新</span>
-                <span class="snippet-sep">·</span>
-                <span class="snippet-words">{art.wordCount} 字</span>
-              </div>
-              <h3 class="snippet-title">
-                <a href={art.url || '/'}>{art.title}</a>
-              </h3>
-              <p class="snippet-summary">{art.summary}</p>
-              <div class="snippet-footer">
-                <span class="snippet-keyword">主词：{art.primaryKeyword}</span>
-                <a href={art.url || '/'} class="snippet-readmore">阅读长文全文 →</a>
-              </div>
-            </article>
+        <nav class="article-group-nav" aria-label="长文分组导航">
+          {articleGroups.map((g) => (
+            <a href={`#articles-${g.key}`} class="article-group-chip">{g.title}</a>
           ))}
-        </div>
+          <a href="/buying-guide/" class="article-group-chip article-group-all">全部 {totalArticles} 篇 →</a>
+        </nav>
+
+        {articleGroups.map((g) => (
+          <div class="article-group" id={`articles-${g.key}`}>
+            <div class="article-group-head">
+              <h3 class="article-group-title">{g.title}</h3>
+              <span class="article-group-desc">{g.desc}</span>
+            </div>
+            <div class="articles-magazine-list">
+              {g.articles.map((art: any) => (
+                <article class="article-snippet-card">
+                  <div class="snippet-meta">
+                    <span class="snippet-category">{art.category}</span>
+                    <span class="snippet-sep">·</span>
+                    <span class="snippet-date">约 {art.readMinutes} 分钟阅读</span>
+                    <span class="snippet-sep">·</span>
+                    <span class="snippet-words">{art.wordCount} 字</span>
+                  </div>
+                  <h4 class="snippet-title">
+                    <a href={art.url || '/'}>{art.title}</a>
+                  </h4>
+                  <p class="snippet-summary">{art.summary}</p>
+                  <div class="snippet-footer">
+                    <span class="snippet-keyword">核心关键词：{art.keywords.join(' / ')}</span>
+                    <a href={art.url || '/'} class="snippet-readmore">阅读全文 →</a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        ))}
+
         <div class="section-footer-link">
-          <a href="/buying-guide/" class="almanac-btn almanac-btn-outline">浏览全部 30 篇消费选购长文 →</a>
+          <a href="/buying-guide/" class="almanac-btn almanac-btn-outline">查看全部 {totalArticles} 篇消费选购长文（首页已展开 {featuredArticleCount} 篇精选） →</a>
         </div>
       </section>
 
-      <!-- 模块 20：FAQ 与完整页脚 -->
+      <!-- 模块 20：FAQ（58 条，10 组） -->
       <section class="home-section" id="module-faqs">
         <div class="section-heading-wrap">
-          <h2 class="section-title">2027 梯子选购核心常见问题 (FAQ)</h2>
-          <span class="section-desc">解答消费者在购买与使用过程中最关切的 5 大核心问题</span>
+          <h2 class="section-title">2027 梯子选购常见问题（{totalFaqs} 条 FAQ）</h2>
+          <span class="section-desc">分 10 组解答梯子推荐、价格套餐、流量预算、协议线路、测速稳定性与消费风险。点击分组标题展开，或用下方导航直达。</span>
         </div>
 
-        <div class="almanac-faq-list">
-          {homepageFaqs.map((faq, idx) => (
-            <div class="faq-accordion-item">
-              <h3 class="faq-question">Q{idx + 1}：{faq.q}</h3>
-              <div class="faq-answer">
-                <p>{faq.a}</p>
+        <nav class="faq-group-nav" aria-label="FAQ 分组导航">
+          {faqGroupsNumbered.map((g: any) => (
+            <a href={`#${g.slug}`} class="faq-nav-chip" data-faq-target={g.slug}>
+              <b>{g.id}</b> {g.title}<small>{g.items.length}</small>
+            </a>
+          ))}
+        </nav>
+
+        <div class="faq-groups">
+          {faqGroupsNumbered.map((g: any, gi: number) => (
+            <details class="faq-group" id={g.slug} open={gi === 0}>
+              <summary class="faq-group-summary">
+                <h3 class="faq-group-title">{g.id}　{g.title}<span class="faq-group-count">{g.items.length} 条</span></h3>
+              </summary>
+              <div class="almanac-faq-list">
+                {g.items.map((faq: any) => (
+                  <div class="faq-accordion-item">
+                    <h4 class="faq-question">Q{faq.n}：{faq.q}</h4>
+                    <div class="faq-answer">
+                      <p>{faq.a}</p>
+                    </div>
+                  </div>
+                ))}
               </div>
-            </div>
+            </details>
           ))}
         </div>
+
+        <p class="faq-more-links">
+          还没找到答案？可以看 <a href="/speed-tests/">测速研究档案</a>、<a href="/buying-guide/avoid-pitfalls/">购买避坑指南</a>、<a href="/buying-guide/refunds/">退款与售后条款详解</a>，或回到 <a href="#price-search-section">套餐价格搜索中心</a>。
+        </p>
       </section>
 
     </div>
@@ -1221,6 +1324,23 @@ const homepageFaqs = [
 
   [sWeb, sVideo, sOffice].forEach((el) => el?.addEventListener('input', updateTraffic));
   updateTraffic();
+
+  // FAQ: open the targeted <details> group when arriving via anchor
+  function openFaqFromHash() {
+    const id = decodeURIComponent(location.hash.replace('#', ''));
+    if (!id) return;
+    const el = document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') (el as HTMLDetailsElement).open = true;
+  }
+  window.addEventListener('hashchange', openFaqFromHash);
+  document.addEventListener('DOMContentLoaded', openFaqFromHash);
+  document.querySelectorAll('.faq-nav-chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const t = (chip as HTMLElement).dataset.faqTarget;
+      const el = t ? document.getElementById(t) : null;
+      if (el && el.tagName === 'DETAILS') (el as HTMLDetailsElement).open = true;
+    });
+  });
 </script>
 
 <style>
@@ -2190,13 +2310,19 @@ const homepageFaqs = [
   /* Responsive */
   @media (max-width: 980px) {
     .almanac-body-layout {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .almanac-body-layout > * {
+      min-width: 0;
     }
     .stats-grid {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     .budget-cards-grid {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .cheap-cards-grid, .value-packages-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
   @media (max-width: 680px) {
@@ -2204,13 +2330,170 @@ const homepageFaqs = [
       font-size: 1.85rem;
     }
     .stats-grid {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .budget-cards-grid {
-      grid-template-columns: 1fr;
+    .budget-cards-grid, .cheap-cards-grid, .value-packages-grid {
+      grid-template-columns: minmax(0, 1fr);
     }
     .cards-duo-grid, .persona-grid, .device-guide-grid, .deals-cards-grid, .matched-cards-grid, .calc-output-panel {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* Speed-test module */
+  .speed-home-intro {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.85;
+    margin-bottom: 1.25rem;
+  }
+  .speed-home-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .hero-subtitle-2 {
+    margin-top: 0.75rem;
+  }
+  .hero-subtitle a {
+    color: var(--secondary);
+    font-weight: 600;
+  }
+
+  /* Long-form article groups */
+  .article-group-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .article-group-chip {
+    font-size: 0.88rem;
+    text-decoration: none;
+    color: var(--primary-dark);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 0.5rem 0.95rem;
+  }
+  .article-group-chip:hover {
+    background: var(--surface-soft);
+    color: var(--secondary);
+  }
+  .article-group-all {
+    border-color: var(--secondary);
+    color: var(--secondary);
+    font-weight: 600;
+  }
+  .article-group {
+    margin-bottom: 2rem;
+    scroll-margin-top: 5rem;
+  }
+  .article-group-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 0.9rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0.9rem;
+    padding-bottom: 0.4rem;
+  }
+  .article-group-title {
+    font-size: 1.25rem;
+    margin: 0;
+    color: var(--primary);
+  }
+  .article-group-desc {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+
+  /* FAQ groups */
+  .faq-group-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .faq-nav-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.86rem;
+    text-decoration: none;
+    color: var(--primary-dark);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 0.3rem 0.7rem;
+  }
+  .faq-nav-chip b {
+    color: var(--accent);
+    font-family: var(--font-mono);
+  }
+  .faq-nav-chip small {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+  }
+  .faq-nav-chip:hover {
+    background: var(--surface-soft);
+    color: var(--secondary);
+  }
+  .faq-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+  .faq-group {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: var(--radius-sm);
+    scroll-margin-top: 5rem;
+  }
+  .faq-group-summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 0.85rem 1.1rem;
+  }
+  .faq-group-summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-group-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 1.15rem;
+    margin: 0;
+  }
+  .faq-group-title::after {
+    content: '+';
+    margin-left: auto;
+    font-family: var(--font-mono);
+    color: var(--secondary);
+  }
+  .faq-group[open] .faq-group-title::after {
+    content: '−';
+  }
+  .faq-group-count {
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    order: 2;
+  }
+  .faq-group .almanac-faq-list {
+    padding: 0 1.1rem 1rem;
+  }
+  .faq-more-links {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    margin-top: 1.25rem;
+  }
+
+  @media (max-width: 680px) {
+    .speed-home-grid {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

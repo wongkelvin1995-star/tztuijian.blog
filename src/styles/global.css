@@ -114,9 +114,19 @@ h2 { font-size: 1.75rem; margin-top: 2rem; margin-bottom: 0.75rem; border-bottom
 h3 { font-size: 1.35rem; margin-top: 1.5rem; margin-bottom: 0.5rem; }
 h4 { font-size: 1.15rem; margin-top: 1rem; margin-bottom: 0.4rem; }
 
-p, li, td, th {
+p, li {
   word-break: normal;
   overflow-wrap: anywhere;
+}
+
+/* Table cells: break-word keeps min-content sane (anywhere collapses columns to 1 char) */
+td, th {
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.copy-coupon-btn {
+  white-space: nowrap;
 }
 
 p {
@@ -185,9 +195,17 @@ img {
 
 @media (max-width: 980px) {
   .almanac-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
   }
+}
+
+.almanac-grid > * {
+  min-width: 0;
+}
+
+html, body {
+  overflow-x: clip;
 }
 
 /* Almanac Classic Cards */
@@ -333,4 +351,42 @@ img {
   h3 { font-size: 1.2rem; }
   .almanac-container { padding: 0 1rem; }
   .almanac-card { padding: 1rem; }
+}
+
+/* Mobile touch layer: minimum readable text and tappable controls.
+   !important is deliberate: component-scoped styles have higher specificity. */
+@media (max-width: 768px) {
+  /* Small print floor: 12px */
+  .site-subtitle, .edition-pill, .audit-pill, .filter-group-hint,
+  .budget-badge-pill, .budget-badge, .spec-label, .price-sub, .tag-pro,
+  .snippet-date, .cheap-coupon-tag, .cheap-coupon-none, .cheap-price-real,
+  .v-label, .table-brand-en, .deal-verify-date, .dossier-cohort,
+  .aff-disclosure-small, .history-badge-tag, .copy-coupon-btn,
+  .plan-brand-order, .plan-cycle-tag, .plan-brand-sub, .card-price-sub, .cell-label,
+  .metric-sub, .bar-num, .bar-tag, .speed-date-tag, .sm-label {
+    font-size: 12px !important;
+  }
+
+  /* Tap targets: 40px minimum */
+  .pill-btn, .copy-coupon-btn, .almanac-btn, .filter-btn {
+    min-height: 40px !important;
+  }
+  .fav-btn {
+    min-width: 40px !important;
+    min-height: 40px !important;
+  }
+  .breadcrumb-link, .snippet-link, .snippet-readmore, .persona-link {
+    display: inline-block;
+    padding-block: 0.5rem !important;
+  }
+
+  /* Form controls: 16px prevents iOS focus-zoom */
+  .tool-select, .tool-input, .hub-select, .hub-search-input,
+  .nav-search-input, .mobile-search-input {
+    font-size: 16px !important;
+    min-height: 44px !important;
+  }
+  .tool-range {
+    min-height: 32px;
+  }
 }
