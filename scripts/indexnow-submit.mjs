@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const HOST = 'tztuijian.blog';
-const KEY = 'tzt2027b9f3e4c81a7d6025e8194d4a1';
+// IndexNow key: 32 hexadecimal characters (the previous key contained non-hex letters and was rejected)
+const KEY = '5e9a575d7641fdb2297d369400521719';
 const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 
 // URL list is derived from the generated sitemap so new pages (e.g. /speed-tests/) are never forgotten.
@@ -32,6 +33,7 @@ async function submitIndexNow() {
     'https://www.bing.com/indexnow'
   ];
 
+  const results = [];
   for (const endpoint of endpoints) {
     try {
       console.log(`Submitting to: ${endpoint}`);
@@ -42,14 +44,18 @@ async function submitIndexNow() {
       });
 
       console.log(`Response status from ${endpoint}: ${res.status} ${res.statusText}`);
+      const text = await res.text();
+      // 200 = accepted and key verified; 202 = received, key validation still pending
+      const meaning = res.status === 200 ? 'accepted' : res.status === 202 ? 'received (key validation pending)' : 'rejected';
+      results.push({ endpoint, status: res.status, meaning, body: text.slice(0, 300) });
       if (res.status === 200 || res.status === 202) {
-        console.log(`✓ Successfully notified IndexNow endpoint.`);
+        console.log(`✓ ${endpoint}: ${meaning}.`);
       } else {
-        const text = await res.text();
-        console.log(`Notice: Server returned response: ${text || '(empty)'}`);
+        console.error(`✗ ${endpoint} rejected the submission: ${text || '(empty)'}`);
       }
     } catch (err) {
-      console.warn(`Endpoint ${endpoint} request failed: ${err.message}. Network notice logged.`);
+      results.push({ endpoint, status: 0, meaning: 'request failed', body: err.message });
+      console.warn(`Endpoint ${endpoint} request failed: ${err.message}.`);
     }
   }
 
@@ -61,10 +67,15 @@ async function submitIndexNow() {
     host: HOST,
     key: KEY,
     urlCount: urlList.length,
+    results,
     urls: urlList
   }, null, 2), 'utf8');
 
   console.log(`Saved submission log to data/indexnow-submission-log.json`);
+  if (!results.some((r) => r.status === 200 || r.status === 202)) {
+    console.error('No endpoint accepted the submission.');
+    process.exitCode = 1;
+  }
 }
 
 submitIndexNow();
