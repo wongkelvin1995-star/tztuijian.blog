@@ -35,7 +35,7 @@ const toc = [
 const faqs = [
   {
     q: '梯子天梯榜顺位是如何综合评定的？',
-    a: '本榜单严格依据收录品牌的事实档案、服务历史、起步月付门槛、网络架构透明度与综合消费反馈确立核心顺位。灵动云（TOP 1）、暮光（TOP 2）、微风（TOP 3）、飞猫（TOP 4）、大佬（TOP 5）、FLYV（TOP 6）、浪网（TOP 7）、隐形人（TOP 8）、梯子（TOP 9）、无忧（TOP 10）、Firefly（TOP 11）、全球云（TOP 12）因其在定价规范度、线路可用性及月付支持上表现优异而位列前十二强。'
+    a: '本榜单严格依据收录品牌的事实档案、服务历史、起步月付门槛、网络架构透明度与综合消费反馈确立核心顺位。灵动云（TOP 1）、暮光（TOP 2）、微风（TOP 3）、飞猫（TOP 4）、大佬（TOP 5）、FLYV（TOP 6）、浪网（TOP 7）、隐形人（TOP 8）、梯子（TOP 9）、无忧（TOP 10）、firefly（TOP 11）、全球云（TOP 12）因其在定价规范度、线路可用性及月付支持上表现优异而位列前十二强。'
   },
   {
     q: '服务商赞助或提供更高返佣，会提高榜单顺位吗？',
@@ -169,7 +169,7 @@ const breadcrumb = [
             </td>
             <td>
               <a href={b.url} style="color: var(--primary-dark); font-weight: 700; text-decoration: none;">{b.brandName}</a>
-              <div style="font-size: 0.78rem; color: var(--text-muted); font-family: var(--font-mono);">{b.brandNameEn}</div>
+              {(b.brandNameEn && b.brandNameEn.toLowerCase() !== b.brandName.toLowerCase()) && <div style="font-size: 0.78rem; color: var(--text-muted); font-family: var(--font-mono);">{b.brandNameEn}</div>}
             </td>
             <td style="white-space: nowrap; font-weight: 600;">
               {b.highlights?.minMonthlyPrice ? `¥${b.highlights.minMonthlyPrice}/月` : '年付方案'}
@@ -227,7 +227,7 @@ const breadcrumb = [
         {remainingRanked.map((b) => (
           <tr>
             <td><strong>#{b.orderCode}</strong></td>
-            <td><a href={b.url}><strong>{b.brandName}</strong></a> <span style="font-size: 0.8rem; color: var(--text-muted);">({b.brandNameEn})</span></td>
+            <td><a href={b.url}><strong>{b.brandName}</strong></a> {(b.brandNameEn && b.brandNameEn.toLowerCase() !== b.brandName.toLowerCase()) && <span style="font-size: 0.8rem; color: var(--text-muted);">({b.brandNameEn})</span>}</td>
             <td>{b.plans?.length || 0} 款</td>
             <td>{b.highlights?.minMonthlyPrice ? `¥${b.highlights.minMonthlyPrice}/月` : '年付起'}</td>
             <td>{b.highlights?.minAnnualAvg ? `¥${Number(b.highlights.minAnnualAvg).toFixed(2)}/月` : '—'}</td>

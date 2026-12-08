@@ -127,7 +127,7 @@ const pageDesc = "自由选择 2 至 4 家收录品牌，在同一界面横向�
           ${selectedBrands.map(b => `
             <th>
               <div style="font-size: 1.15rem; color: var(--primary-dark);">${b.brandName}</div>
-              <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 400;">${b.brandNameEn}</div>
+              ${b.brandNameEn && b.brandNameEn.toLowerCase() !== b.brandName.toLowerCase() ? `<div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 400;">${b.brandNameEn}</div>` : ''}
             </th>
           `).join('')}
         </tr>
@@ -168,7 +168,7 @@ const pageDesc = "自由选择 2 至 4 家收录品牌，在同一界面横向�
         <tr>
           <td><strong>线路中转类型</strong></td>
           ${selectedBrands.map(b => `
-            <td>${(b.highlights?.routeMentions || []).join(' · ') || '常规中转'}</td>
+            <td>${(b.highlights?.routeTypes || []).length ? b.highlights.routeTypes.join(' / ') + '（公开资料所列）' : '暂无可归属的线路说明'}<br><small>线路资料：${b.highlights?.routeStatus || '待核实'}</small></td>
           `).join('')}
         </tr>
         <tr>

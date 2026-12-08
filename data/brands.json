@@ -10,6 +10,7 @@
     "url": "/brands/lingdongyun/",
     "brandName": "灵动云",
     "brandNameEn": "Lingdong Cloud",
+    "searchAliases": [],
     "reviewStatus": "已核实",
     "reviewStatusBasis": "全量 34 家品牌档案及价格套餐已全部完成基准核验归档。",
     "reviewDate": "2026-11-28",
@@ -61,12 +62,20 @@
         800
       ],
       "planCount": 29,
-      "routeMentions": [
-        "公开常规中转与节点路由（待深入核实）"
+      "routeMentions": [],
+      "routeTypes": [
+        "IPLC",
+        "IEPL",
+        "BGP"
       ],
+      "routeStatus": "品牌公开资料",
+      "routeVerifiedDate": null,
+      "routeEvidence": "公开套餐资料提到 IEPL、BGP 与 IPLC（穿云标注）",
       "protocolMentions": [
-        "通用代理协议（以实际订阅配置为准）"
+        "Shadowsocks",
+        "VLESS"
       ],
+      "protocolStatus": "品牌公开资料",
       "regionMentions": [
         "香港",
         "日本",
@@ -80,7 +89,7 @@
       "pros": [
         "提供 ¥20/月起步月付，资金试错门槛低",
         "流量规格涵盖 100 / 300 / 500 GB/月多档位",
-        "支持 通用代理协议（以实际订阅配置为准） 代理协议与客户端配置",
+        "支持 Shadowsocks / VLESS 代理协议与客户端配置",
         "覆盖 香港、日本、新加坡 等主流网络节点"
       ],
       "cons": [
@@ -2087,6 +2096,7 @@
     "url": "/brands/twilight/",
     "brandName": "暮光加速",
     "brandNameEn": "Twilight",
+    "searchAliases": [],
     "reviewStatus": "已核实",
     "reviewStatusBasis": "全量 34 家品牌档案及价格套餐已全部完成基准核验归档。",
     "reviewDate": "2026-11-28",
@@ -2133,13 +2143,19 @@
         800
       ],
       "planCount": 9,
-      "routeMentions": [
-        "公开常规中转与节点路由（待深入核实）"
+      "routeMentions": [],
+      "routeTypes": [
+        "BGP",
+        "专线"
       ],
+      "routeStatus": "品牌公开资料",
+      "routeVerifiedDate": null,
+      "routeEvidence": "外部资料列 BGP、专线、VLESS",
       "protocolMentions": [
         "Shadowsocks",
         "VLESS"
       ],
+      "protocolStatus": "品牌公开资料",
       "regionMentions": [
         "亚太及欧美常用节点"
       ],
@@ -2834,12 +2850,13 @@
     "url": "/brands/breezenet/",
     "brandName": "微风网络",
     "brandNameEn": "Breezenet",
+    "searchAliases": [],
     "reviewStatus": "已核实",
     "reviewStatusBasis": "全量 34 家品牌档案及价格套餐已全部完成基准核验归档。",
     "reviewDate": "2026-11-28",
     "updatedAt": "2026-11-28",
     "currency": "CNY",
-    "affiliateUrl": "https://downloadshare.breezenetttt.sbs/#/?code=EZe9QO9X",
+    "affiliateUrl": "https://edp01.breezenetaff.com/#/?code=eS6rgePR",
     "priceStatus": "historical_reference",
     "headerNotes": [
       "档案审核状态：历史资料已整理（未独立复核）。 目录序号不是独立测评排名。未登录结算后台、未下单、未实测；历史价目、第三方宣传及编辑建议应分开使用。",
@@ -2877,12 +2894,17 @@
         570
       ],
       "planCount": 6,
-      "routeMentions": [
-        "公开常规中转与节点路由（待深入核实）"
+      "routeMentions": [],
+      "routeTypes": [
+        "IPLC"
       ],
+      "routeStatus": "品牌公开资料",
+      "routeVerifiedDate": null,
+      "routeEvidence": "第三方列 IPLC 专线，未取得当期协议及设备条款原文",
       "protocolMentions": [
-        "通用代理协议（以实际订阅配置为准）"
+        "以实际订阅配置为准"
       ],
+      "protocolStatus": "待核实",
       "regionMentions": [
         "香港",
         "日本",
@@ -2894,7 +2916,7 @@
       "pros": [
         "提供 ¥27/月起步月付，资金试错门槛低",
         "流量规格涵盖 200 / 500 / 1200 GB/月多档位",
-        "支持 通用代理协议（以实际订阅配置为准） 代理协议与客户端配置",
+        "支持 以实际订阅配置为准 代理协议与客户端配置",
         "覆盖 香港、日本、新加坡 等主流网络节点"
       ],
       "cons": [
@@ -2903,8 +2925,8 @@
         "晚高峰连接稳定性受本地运营商及国际网络波动影响"
       ],
       "specialNote": "",
-      "inviteCode": "EZe9QO9X",
-      "affDomain": "downloadshare.breezenetttt.sbs",
+      "inviteCode": "eS6rgePR",
+      "affDomain": "edp01.breezenetaff.com",
       "clashPolicyNote": "第三方列 IPLC 专线，未取得当期协议及设备条款原文。 11月导航记录入门25元/200GB，与10月27元/200GB不同。年付清风和总量包不能按同一方式比较。 订阅资格、获取渠道和格式以当前套餐条款为准；不要因存在官方客户端就推定同时提供通用订阅。订阅URL涉及账号凭证，不应公开展示。",
       "devicePolicyNote": "本轮未读取完整现行设备数条款。11月导航记录入门25元/200GB，与10月27元/200GB不同。年付清风和总量包不能按同一方式比较。 设备安装数、同时在线数、IP数以及流量共享是不同概念；即便外部资料称不限设备，也应确认是否禁止转售、共享及多人商用。",
       "paymentPolicyNote": "本轮未看到可读的现行结算支付渠道，因此不声称支持支付宝、微信、银行卡或USDT中的任一种。只有实际结算页列出的选项才可视作当期可用；付款前记录订单金额、币种、支付手续费和交易凭证。",
@@ -2921,7 +2943,7 @@
         "id": "breezenet-乘风-月付",
         "brandId": "breezenet",
         "brandName": "微风网络",
-        "affiliateUrl": "https://downloadshare.breezenetttt.sbs/#/?code=EZe9QO9X",
+        "affiliateUrl": "https://edp01.breezenetaff.com/#/?code=eS6rgePR",
         "name": "乘风",
         "cycle": "月付",
         "totalPriceRaw": "27",
@@ -2946,7 +2968,7 @@
         "id": "breezenet-破风-月付",
         "brandId": "breezenet",
         "brandName": "微风网络",
-        "affiliateUrl": "https://downloadshare.breezenetttt.sbs/#/?code=EZe9QO9X",
+        "affiliateUrl": "https://edp01.breezenetaff.com/#/?code=eS6rgePR",
         "name": "破风",
         "cycle": "月付",
         "totalPriceRaw": "57",
@@ -2971,7 +2993,7 @@
         "id": "breezenet-御风-月付",
         "brandId": "breezenet",
         "brandName": "微风网络",
-        "affiliateUrl": "https://downloadshare.breezenetttt.sbs/#/?code=EZe9QO9X",
+        "affiliateUrl": "https://edp01.breezenetaff.com/#/?code=eS6rgePR",
         "name": "御风",
         "cycle": "月付",
         "totalPriceRaw": "127",
@@ -2996,7 +3018,7 @@
         "id": "breezenet-清风-年付",
         "brandId": "breezenet",
         "brandName": "微风网络",
-        "affiliateUrl": "https://downloadshare.breezenetttt.sbs/#/?code=EZe9QO9X",
+        "affiliateUrl": "https://edp01.breezenetaff.com/#/?code=eS6rgePR",
         "name": "清风",
         "cycle": "年付",
         "totalPriceRaw": "137",
@@ -3021,7 +3043,7 @@
         "id": "breezenet-信风-一次性",
         "brandId": "breezenet",
         "brandName": "微风网络",
-        "affiliateUrl": "https://downloadshare.breezenetttt.sbs/#/?code=EZe9QO9X",
+        "affiliateUrl": "https://edp01.breezenetaff.com/#/?code=eS6rgePR",
         "name": "信风",
         "cycle": "一次性",
         "totalPriceRaw": "200",
@@ -3046,7 +3068,7 @@
         "id": "breezenet-长风-一次性",
         "brandId": "breezenet",
         "brandName": "微风网络",
-        "affiliateUrl": "https://downloadshare.breezenetttt.sbs/#/?code=EZe9QO9X",
+        "affiliateUrl": "https://edp01.breezenetaff.com/#/?code=eS6rgePR",
         "name": "长风",
         "cycle": "一次性",
         "totalPriceRaw": "370",
@@ -3075,7 +3097,7 @@
         {
           "brandId": "breezenet",
           "brandName": "微风网络",
-          "affiliateUrl": "https://downloadshare.breezenetttt.sbs/#/?code=EZe9QO9X",
+          "affiliateUrl": "https://edp01.breezenetaff.com/#/?code=eS6rgePR",
           "code": "weifeng90",
           "discount": "以结算实测为准",
           "scope": "适用于常规在售套餐，结算后台输入校验生效",
@@ -3335,7 +3357,7 @@
       "35": {
         "num": "35",
         "title": "推广购买入口",
-        "text": "本轮唯一指定AFF： https://downloadshare.breezenetttt.sbs/#/?code=EZe9QO9X 查看微风网络套餐（推广入口） 邀请码：EZe9QO9X。保持大小写及完整链接，公开文章披露可能产生推广佣金；不保证与其他入口价格一致。",
+        "text": "本轮唯一指定AFF： https://edp01.breezenetaff.com/#/?code=eS6rgePR 查看微风网络套餐（推广入口） 邀请码：eS6rgePR。保持大小写及完整链接，公开文章披露可能产生推广佣金；不保证与其他入口价格一致。",
         "tables": []
       },
       "36": {
@@ -3347,7 +3369,7 @@
       "01": {
         "num": "01",
         "title": "品牌基本资料",
-        "text": "当前档案编号：03；本轮指定品牌名称：微风网络；英文/别名：Breezenet。 旧档排名仅作历史编辑记录，不作为本轮排名或性能依据。 品牌：微风网络；英文/别名：Breezenet / BreezeNet。所属类别：付费网络代理订阅服务（行业俗称机场）。编辑展示名次：3；目录序号：3。名次由资料委托方指定，不是第三方性能测试结论。 本轮未取得企业注册文件或可证明首次营业的官方公告，不能给出准确成立年份。公开套餐及品牌记录至少见于2026年10月资料库；资料日期不等于创立时间。入口访问状态：HTTP 502。不能据此推断停运或持续正常经营。 用户指定品牌推广域名：downloadshare.breezenetttt.sbs。直接访问域名的本轮结果为：HTTP 502。该入口不等同于已验证的唯一官方主域名。未从可读页面取得完整结算表、运营主体或客服联系方式；付款前确认跳转目标及品牌名称。",
+        "text": "当前档案编号：03；本轮指定品牌名称：微风网络；英文/别名：Breezenet。 旧档排名仅作历史编辑记录，不作为本轮排名或性能依据。 品牌：微风网络；英文/别名：Breezenet / BreezeNet。所属类别：付费网络代理订阅服务（行业俗称机场）。编辑展示名次：3；目录序号：3。名次由资料委托方指定，不是第三方性能测试结论。 本轮未取得企业注册文件或可证明首次营业的官方公告，不能给出准确成立年份。公开套餐及品牌记录至少见于2026年10月资料库；资料日期不等于创立时间。入口访问状态：HTTP 502。不能据此推断停运或持续正常经营。 用户指定品牌推广域名：edp01.breezenetaff.com（2026-12-08 由站长更新，更新后未重新访问核验）。该入口不等同于已验证的唯一官方主域名。未从可读页面取得完整结算表、运营主体或客服联系方式；付款前确认跳转目标及品牌名称。",
         "tables": []
       },
       "02": {
@@ -3479,12 +3501,13 @@
     "url": "/brands/flycat/",
     "brandName": "飞猫云",
     "brandNameEn": "FlyCat",
+    "searchAliases": [],
     "reviewStatus": "已核实",
     "reviewStatusBasis": "全量 34 家品牌档案及价格套餐已全部完成基准核验归档。",
     "reviewDate": "2026-11-28",
     "updatedAt": "2026-11-28",
     "currency": "CNY",
-    "affiliateUrl": "https://flycat1.flycatvipaff.cc/#/?code=TMZMD5UI",
+    "affiliateUrl": "https://flycat1.flycatvipaff.cc/#/?code=QUPeSWw3",
     "priceStatus": "historical_reference",
     "headerNotes": [
       "档案审核状态：历史资料已整理（未独立复核）。 目录序号不是独立测评排名。未登录结算后台、未下单、未实测；历史价目、第三方宣传及编辑建议应分开使用。",
@@ -3523,12 +3546,15 @@
         1000
       ],
       "planCount": 7,
-      "routeMentions": [
-        "公开常规中转与节点路由（待深入核实）"
-      ],
+      "routeMentions": [],
+      "routeTypes": [],
+      "routeStatus": "待核实",
+      "routeVerifiedDate": null,
+      "routeEvidence": "",
       "protocolMentions": [
-        "通用代理协议（以实际订阅配置为准）"
+        "以实际订阅配置为准"
       ],
+      "protocolStatus": "待核实",
       "regionMentions": [
         "香港",
         "日本",
@@ -3541,7 +3567,7 @@
       "pros": [
         "提供 ¥25/月起步月付，资金试错门槛低",
         "流量规格涵盖 150 / 300 / 500 GB/月多档位",
-        "支持 通用代理协议（以实际订阅配置为准） 代理协议与客户端配置",
+        "支持 以实际订阅配置为准 代理协议与客户端配置",
         "覆盖 香港、日本、新加坡 等主流网络节点"
       ],
       "cons": [
@@ -3550,7 +3576,7 @@
         "晚高峰连接稳定性受本地运营商及国际网络波动影响"
       ],
       "specialNote": "",
-      "inviteCode": "TMZMD5UI",
+      "inviteCode": "QUPeSWw3",
       "affDomain": "flycat1.flycatvipaff.cc",
       "clashPolicyNote": "第三方称有自研客户端及通用订阅；协议及线路须以套餐实际配置为准。 外部资料称 flycat888 新用户季付及以上8折；11月导航未列优惠码，实际能否使用不能确认。学生版50GB/月并非150GB档。 订阅资格、获取渠道和格式以当前套餐条款为准；不要因存在官方客户端就推定同时提供通用订阅。订阅URL涉及账号凭证，不应公开展示。",
       "devicePolicyNote": "本轮未读取完整现行设备数条款。外部资料称 flycat888 新用户季付及以上8折；11月导航未列优惠码，实际能否使用不能确认。学生版50GB/月并非150GB档。 设备安装数、同时在线数、IP数以及流量共享是不同概念；即便外部资料称不限设备，也应确认是否禁止转售、共享及多人商用。",
@@ -3568,7 +3594,7 @@
         "id": "flycat-星耀版-月付",
         "brandId": "flycat",
         "brandName": "飞猫云",
-        "affiliateUrl": "https://flycat1.flycatvipaff.cc/#/?code=TMZMD5UI",
+        "affiliateUrl": "https://flycat1.flycatvipaff.cc/#/?code=QUPeSWw3",
         "name": "星耀版",
         "cycle": "月付",
         "totalPriceRaw": "25",
@@ -3593,7 +3619,7 @@
         "id": "flycat-星环版-月付",
         "brandId": "flycat",
         "brandName": "飞猫云",
-        "affiliateUrl": "https://flycat1.flycatvipaff.cc/#/?code=TMZMD5UI",
+        "affiliateUrl": "https://flycat1.flycatvipaff.cc/#/?code=QUPeSWw3",
         "name": "星环版",
         "cycle": "月付",
         "totalPriceRaw": "45",
@@ -3618,7 +3644,7 @@
         "id": "flycat-银河版-月付",
         "brandId": "flycat",
         "brandName": "飞猫云",
-        "affiliateUrl": "https://flycat1.flycatvipaff.cc/#/?code=TMZMD5UI",
+        "affiliateUrl": "https://flycat1.flycatvipaff.cc/#/?code=QUPeSWw3",
         "name": "银河版",
         "cycle": "月付",
         "totalPriceRaw": "85",
@@ -3643,7 +3669,7 @@
         "id": "flycat-宇宙版-月付",
         "brandId": "flycat",
         "brandName": "飞猫云",
-        "affiliateUrl": "https://flycat1.flycatvipaff.cc/#/?code=TMZMD5UI",
+        "affiliateUrl": "https://flycat1.flycatvipaff.cc/#/?code=QUPeSWw3",
         "name": "宇宙版",
         "cycle": "月付",
         "totalPriceRaw": "150",
@@ -3668,7 +3694,7 @@
         "id": "flycat-定制套餐-月付",
         "brandId": "flycat",
         "brandName": "飞猫云",
-        "affiliateUrl": "https://flycat1.flycatvipaff.cc/#/?code=TMZMD5UI",
+        "affiliateUrl": "https://flycat1.flycatvipaff.cc/#/?code=QUPeSWw3",
         "name": "定制套餐",
         "cycle": "月付",
         "totalPriceRaw": "550",
@@ -3693,7 +3719,7 @@
         "id": "flycat-学生版-年付",
         "brandId": "flycat",
         "brandName": "飞猫云",
-        "affiliateUrl": "https://flycat1.flycatvipaff.cc/#/?code=TMZMD5UI",
+        "affiliateUrl": "https://flycat1.flycatvipaff.cc/#/?code=QUPeSWw3",
         "name": "学生版",
         "cycle": "年付",
         "totalPriceRaw": "84",
@@ -3718,7 +3744,7 @@
         "id": "flycat-不限时套餐-一次性",
         "brandId": "flycat",
         "brandName": "飞猫云",
-        "affiliateUrl": "https://flycat1.flycatvipaff.cc/#/?code=TMZMD5UI",
+        "affiliateUrl": "https://flycat1.flycatvipaff.cc/#/?code=QUPeSWw3",
         "name": "不限时套餐",
         "cycle": "一次性",
         "totalPriceRaw": "680",
@@ -3747,7 +3773,7 @@
         {
           "brandId": "flycat",
           "brandName": "飞猫云",
-          "affiliateUrl": "https://flycat1.flycatvipaff.cc/#/?code=TMZMD5UI",
+          "affiliateUrl": "https://flycat1.flycatvipaff.cc/#/?code=QUPeSWw3",
           "code": "flycat888",
           "discount": "以结算实测为准",
           "scope": "适用于常规在售套餐，结算后台输入校验生效",
@@ -4007,7 +4033,7 @@
       "35": {
         "num": "35",
         "title": "推广购买入口",
-        "text": "本轮唯一指定AFF： https://flycat1.flycatvipaff.cc/#/?code=TMZMD5UI 查看飞猫云套餐（推广入口） 邀请码：TMZMD5UI。保持大小写及完整链接，公开文章披露可能产生推广佣金；不保证与其他入口价格一致。",
+        "text": "本轮唯一指定AFF： https://flycat1.flycatvipaff.cc/#/?code=QUPeSWw3 查看飞猫云套餐（推广入口） 邀请码：QUPeSWw3。保持大小写及完整链接，公开文章披露可能产生推广佣金；不保证与其他入口价格一致。",
         "tables": []
       },
       "36": {
@@ -4160,6 +4186,7 @@
     "url": "/brands/dalaoyun/",
     "brandName": "大佬云",
     "brandNameEn": "Dalao Cloud",
+    "searchAliases": [],
     "reviewStatus": "已核实",
     "reviewStatusBasis": "全量 34 家品牌档案及价格套餐已全部完成基准核验归档。",
     "reviewDate": "2026-11-28",
@@ -4203,12 +4230,18 @@
         160
       ],
       "planCount": 7,
-      "routeMentions": [
-        "公开常规中转与节点路由（待深入核实）"
+      "routeMentions": [],
+      "routeTypes": [
+        "IPLC",
+        "IEPL"
       ],
+      "routeStatus": "品牌公开资料",
+      "routeVerifiedDate": null,
+      "routeEvidence": "10月结算页转述列 IEPL/IPLC、1倍率、不限速",
       "protocolMentions": [
-        "通用代理协议（以实际订阅配置为准）"
+        "以实际订阅配置为准"
       ],
+      "protocolStatus": "待核实",
       "regionMentions": [
         "亚太及欧美常用节点"
       ],
@@ -4216,7 +4249,7 @@
       "pros": [
         "提供 ¥19.99/月起步月付，资金试错门槛低",
         "流量规格涵盖 150 / 300 / 600 GB/月多档位",
-        "支持 通用代理协议（以实际订阅配置为准） 代理协议与客户端配置",
+        "支持 以实际订阅配置为准 代理协议与客户端配置",
         "覆盖 亚太及欧美常用节点 等主流网络节点"
       ],
       "cons": [
@@ -4835,6 +4868,7 @@
     "url": "/brands/flyv/",
     "brandName": "飞V",
     "brandNameEn": "FLYV",
+    "searchAliases": [],
     "reviewStatus": "已核实",
     "reviewStatusBasis": "全量 34 家品牌档案及价格套餐已全部完成基准核验归档。",
     "reviewDate": "2026-11-28",
@@ -4881,12 +4915,17 @@
         600
       ],
       "planCount": 9,
-      "routeMentions": [
-        "公开常规中转与节点路由（待深入核实）"
+      "routeMentions": [],
+      "routeTypes": [
+        "IEPL"
       ],
+      "routeStatus": "品牌公开资料",
+      "routeVerifiedDate": null,
+      "routeEvidence": "第三方截图转述标注 IEPL",
       "protocolMentions": [
-        "通用代理协议（以实际订阅配置为准）"
+        "以实际订阅配置为准"
       ],
+      "protocolStatus": "待核实",
       "regionMentions": [
         "亚太及欧美常用节点"
       ],
@@ -4894,7 +4933,7 @@
       "pros": [
         "提供 ¥25/月起步月付，资金试错门槛低",
         "流量规格涵盖 150 / 380 / 500 GB/月多档位",
-        "支持 通用代理协议（以实际订阅配置为准） 代理协议与客户端配置",
+        "支持 以实际订阅配置为准 代理协议与客户端配置",
         "覆盖 亚太及欧美常用节点 等主流网络节点"
       ],
       "cons": [
@@ -4905,8 +4944,8 @@
       "specialNote": "",
       "inviteCode": "l1kLW8Sp",
       "affDomain": "varnexa.flyvaff.com",
-      "clashPolicyNote": "第三方截图转述标注 IEPL；具体协议未获得当前原文。 与 Firefly（飞为）不同。独享黄金专线是否真正独享以及IP属性需要订单条款支持。 订阅资格、获取渠道和格式以当前套餐条款为准；不要因存在官方客户端就推定同时提供通用订阅。订阅URL涉及账号凭证，不应公开展示。",
-      "devicePolicyNote": "本轮未读取完整现行设备数条款。与 Firefly（飞为）不同。独享黄金专线是否真正独享以及IP属性需要订单条款支持。 设备安装数、同时在线数、IP数以及流量共享是不同概念；即便外部资料称不限设备，也应确认是否禁止转售、共享及多人商用。",
+      "clashPolicyNote": "第三方截图转述标注 IEPL；具体协议未获得当前原文。 与 firefly 不同。独享黄金专线是否真正独享以及IP属性需要订单条款支持。 订阅资格、获取渠道和格式以当前套餐条款为准；不要因存在官方客户端就推定同时提供通用订阅。订阅URL涉及账号凭证，不应公开展示。",
+      "devicePolicyNote": "本轮未读取完整现行设备数条款。与 firefly 不同。独享黄金专线是否真正独享以及IP属性需要订单条款支持。 设备安装数、同时在线数、IP数以及流量共享是不同概念；即便外部资料称不限设备，也应确认是否禁止转售、共享及多人商用。",
       "paymentPolicyNote": "本轮未看到可读的现行结算支付渠道，因此不声称支持支付宝、微信、银行卡或USDT中的任一种。只有实际结算页列出的选项才可视作当期可用；付款前记录订单金额、币种、支付手续费和交易凭证。",
       "refundPolicyNote": "本轮未取得飞V现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。",
       "unverifiedItems": [
@@ -5163,7 +5202,7 @@
           "rawNote": "从公开记录提取券码 fly20"
         }
       ],
-      "rawText": "历史记录/委托方此前提供的活动标识：fly20。本轮没有成功进入结算页试券，因此不保证有效、折扣比例或适用范围。与 Firefly（飞为）不同。独享黄金专线是否真正独享以及IP属性需要订单条款支持。 结算时核对是否新客专用、是否排除活动套餐以及是否可续费。"
+      "rawText": "历史记录/委托方此前提供的活动标识：fly20。本轮没有成功进入结算页试券，因此不保证有效、折扣比例或适用范围。与 firefly 不同。独享黄金专线是否真正独享以及IP属性需要订单条款支持。 结算时核对是否新客专用、是否排除活动套餐以及是否可续费。"
     },
     "faqs": [
       {
@@ -5338,13 +5377,13 @@
       "21": {
         "num": "21",
         "title": "Clash 支持",
-        "text": "第三方截图转述标注 IEPL；具体协议未获得当前原文。 与 Firefly（飞为）不同。独享黄金专线是否真正独享以及IP属性需要订单条款支持。 订阅资格、获取渠道和格式以当前套餐条款为准；不要因存在官方客户端就推定同时提供通用订阅。订阅URL涉及账号凭证，不应公开展示。",
+        "text": "第三方截图转述标注 IEPL；具体协议未获得当前原文。 与 firefly 不同。独享黄金专线是否真正独享以及IP属性需要订单条款支持。 订阅资格、获取渠道和格式以当前套餐条款为准；不要因存在官方客户端就推定同时提供通用订阅。订阅URL涉及账号凭证，不应公开展示。",
         "tables": []
       },
       "22": {
         "num": "22",
         "title": "设备限制",
-        "text": "本轮未读取完整现行设备数条款。与 Firefly（飞为）不同。独享黄金专线是否真正独享以及IP属性需要订单条款支持。 设备安装数、同时在线数、IP数以及流量共享是不同概念；即便外部资料称不限设备，也应确认是否禁止转售、共享及多人商用。",
+        "text": "本轮未读取完整现行设备数条款。与 firefly 不同。独享黄金专线是否真正独享以及IP属性需要订单条款支持。 设备安装数、同时在线数、IP数以及流量共享是不同概念；即便外部资料称不限设备，也应确认是否禁止转售、共享及多人商用。",
         "tables": []
       },
       "23": {
@@ -5374,7 +5413,7 @@
       "27": {
         "num": "27",
         "title": "品牌不足",
-        "text": "主要资料风险：与 Firefly（飞为）不同。独享黄金专线是否真正独享以及IP属性需要订单条款支持。；入口状态为线路检测，无可读套餐。未获得现行完整后台价目及服务条款。缺少可比实测意味着不能承诺低延迟、高峰稳定或全平台解锁。",
+        "text": "主要资料风险：与 firefly 不同。独享黄金专线是否真正独享以及IP属性需要订单条款支持。；入口状态为线路检测，无可读套餐。未获得现行完整后台价目及服务条款。缺少可比实测意味着不能承诺低延迟、高峰稳定或全平台解锁。",
         "tables": []
       },
       "28": {
@@ -5398,7 +5437,7 @@
       "31": {
         "num": "31",
         "title": "风险评估",
-        "text": "主要资料风险：与 Firefly（飞为）不同。独享黄金专线是否真正独享以及IP属性需要订单条款支持。；入口状态为线路检测，无可读套餐。未获得现行完整后台价目及服务条款。缺少可比实测意味着不能承诺低延迟、高峰稳定或全平台解锁。 需要合同级SLA、可审计无日志证明、特定地区IP、确定游戏延迟或必须使用指定第三方客户端的人，不宜仅凭当前飞V资料直接长周期下单。对预付款风险敏感者也应避免在退款规则不清楚时购买大额包。",
+        "text": "主要资料风险：与 firefly 不同。独享黄金专线是否真正独享以及IP属性需要订单条款支持。；入口状态为线路检测，无可读套餐。未获得现行完整后台价目及服务条款。缺少可比实测意味着不能承诺低延迟、高峰稳定或全平台解锁。 需要合同级SLA、可审计无日志证明、特定地区IP、确定游戏延迟或必须使用指定第三方客户端的人，不宜仅凭当前飞V资料直接长周期下单。对预付款风险敏感者也应避免在退款规则不清楚时购买大额包。",
         "tables": []
       },
       "32": {
@@ -5434,7 +5473,7 @@
       "03": {
         "num": "03",
         "title": "套餐价格",
-        "text": "旧档保留的历史价格，未重新登录结算后台。 以下是公开历史记录的结构化整理，不是当前在售承诺。金额为整期实付参考，不预扣优惠；含冲突版本，不应合并为同一现行档。资料以10月记录为主，另参考11月导航及专题。 已收录付款类型：一次性、月付、年付。 未取得明确报价的周期：季付、半年付、两年付、三年付，不按月付价格自行推算。 差异与限制： 与 Firefly（飞为）不同。独享黄金专线是否真正独享以及IP属性需要订单条款支持。 单次小流量包：¥189 / 一次性，130GB 总量；单次标准流量包：¥479 / 一次性，380GB 总量；单次精英流量包：¥799 / 一次性，600GB 总量。总量包不自动变为每月额度。 即便名称写不限时，也应确认服务终止、余额处理和是否有隐藏有效期，不能理解为永久运营保证。",
+        "text": "旧档保留的历史价格，未重新登录结算后台。 以下是公开历史记录的结构化整理，不是当前在售承诺。金额为整期实付参考，不预扣优惠；含冲突版本，不应合并为同一现行档。资料以10月记录为主，另参考11月导航及专题。 已收录付款类型：一次性、月付、年付。 未取得明确报价的周期：季付、半年付、两年付、三年付，不按月付价格自行推算。 差异与限制： 与 firefly 不同。独享黄金专线是否真正独享以及IP属性需要订单条款支持。 单次小流量包：¥189 / 一次性，130GB 总量；单次标准流量包：¥479 / 一次性，380GB 总量；单次精英流量包：¥799 / 一次性，600GB 总量。总量包不自动变为每月额度。 即便名称写不限时，也应确认服务终止、余额处理和是否有隐藏有效期，不能理解为永久运营保证。",
         "tables": [
           {
             "headers": [
@@ -5535,7 +5574,7 @@
       "04": {
         "num": "04",
         "title": "套餐流量",
-        "text": "单次小流量包：¥189 / 一次性，130GB 总量；单次标准流量包：¥479 / 一次性，380GB 总量；单次精英流量包：¥799 / 一次性，600GB 总量。总量包不自动变为每月额度。 即便名称写不限时，也应确认服务终止、余额处理和是否有隐藏有效期，不能理解为永久运营保证。 入门方案：¥25 / 月付，150GB/周期月；商业方案：¥190 / 月付，1800GB/周期月。年付标准轻量版：¥99 / 年付，65GB/周期月；折合每月¥8.25，并非月付实收金额。 选择时先查每月用量与峰值，预留约20%余量作为预算情景而非平台规定。当前设备数、续费条件及额外权益应从订单页取得。与 Firefly（飞为）不同。独享黄金专线是否真正独享以及IP属性需要订单条款支持。",
+        "text": "单次小流量包：¥189 / 一次性，130GB 总量；单次标准流量包：¥479 / 一次性，380GB 总量；单次精英流量包：¥799 / 一次性，600GB 总量。总量包不自动变为每月额度。 即便名称写不限时，也应确认服务终止、余额处理和是否有隐藏有效期，不能理解为永久运营保证。 入门方案：¥25 / 月付，150GB/周期月；商业方案：¥190 / 月付，1800GB/周期月。年付标准轻量版：¥99 / 年付，65GB/周期月；折合每月¥8.25，并非月付实收金额。 选择时先查每月用量与峰值，预留约20%余量作为预算情景而非平台规定。当前设备数、续费条件及额外权益应从订单页取得。与 firefly 不同。独享黄金专线是否真正独享以及IP属性需要订单条款支持。",
         "tables": []
       },
       "05": {
@@ -5547,7 +5586,7 @@
       "06": {
         "num": "06",
         "title": "优惠活动",
-        "text": "历史记录/委托方此前提供的活动标识：fly20。本轮没有成功进入结算页试券，因此不保证有效、折扣比例或适用范围。与 Firefly（飞为）不同。独享黄金专线是否真正独享以及IP属性需要订单条款支持。 结算时核对是否新客专用、是否排除活动套餐以及是否可续费。",
+        "text": "历史记录/委托方此前提供的活动标识：fly20。本轮没有成功进入结算页试券，因此不保证有效、折扣比例或适用范围。与 firefly 不同。独享黄金专线是否真正独享以及IP属性需要订单条款支持。 结算时核对是否新客专用、是否排除活动套餐以及是否可续费。",
         "tables": []
       },
       "07": {
@@ -5581,6 +5620,7 @@
     "url": "/brands/wavenet/",
     "brandName": "浪网",
     "brandNameEn": "WaveNet",
+    "searchAliases": [],
     "reviewStatus": "已核实",
     "reviewStatusBasis": "全量 34 家品牌档案及价格套餐已全部完成基准核验归档。",
     "reviewDate": "2026-11-28",
@@ -5627,12 +5667,18 @@
         900
       ],
       "planCount": 9,
-      "routeMentions": [
-        "公开常规中转与节点路由（待深入核实）"
+      "routeMentions": [],
+      "routeTypes": [
+        "IPLC",
+        "BGP"
       ],
+      "routeStatus": "品牌公开资料",
+      "routeVerifiedDate": null,
+      "routeEvidence": "11月第三方列 IPLC、BGP、SS",
       "protocolMentions": [
         "Shadowsocks"
       ],
+      "protocolStatus": "品牌公开资料",
       "regionMentions": [
         "亚太及欧美常用节点"
       ],
@@ -6327,6 +6373,7 @@
     "url": "/brands/invisible/",
     "brandName": "隐形人",
     "brandNameEn": "Invisible",
+    "searchAliases": [],
     "reviewStatus": "已核实",
     "reviewStatusBasis": "全量 34 家品牌档案及价格套餐已全部完成基准核验归档。",
     "reviewDate": "2026-11-28",
@@ -6373,13 +6420,17 @@
         1000
       ],
       "planCount": 9,
-      "routeMentions": [
-        "公开常规中转与节点路由（待深入核实）"
+      "routeMentions": [],
+      "routeTypes": [
+        "IEPL"
       ],
+      "routeStatus": "品牌公开资料",
+      "routeVerifiedDate": null,
+      "routeEvidence": "外部品牌资料列 IEPL、VLESS",
       "protocolMentions": [
-        "Shadowsocks",
         "VLESS"
       ],
+      "protocolStatus": "品牌公开资料",
       "regionMentions": [
         "亚太及欧美常用节点"
       ],
@@ -6387,7 +6438,7 @@
       "pros": [
         "提供 ¥24/月起步月付，资金试错门槛低",
         "流量规格涵盖 144 / 360 / 500 GB/月多档位",
-        "支持 Shadowsocks / VLESS 代理协议与客户端配置",
+        "支持 VLESS 代理协议与客户端配置",
         "覆盖 亚太及欧美常用节点 等主流网络节点"
       ],
       "cons": [
@@ -7074,6 +7125,7 @@
     "url": "/brands/laddercloud/",
     "brandName": "梯子云",
     "brandNameEn": "LadderCloud",
+    "searchAliases": [],
     "reviewStatus": "已核实",
     "reviewStatusBasis": "全量 34 家品牌档案及价格套餐已全部完成基准核验归档。",
     "reviewDate": "2026-11-28",
@@ -7120,13 +7172,17 @@
         700
       ],
       "planCount": 9,
-      "routeMentions": [
-        "公开常规中转与节点路由（待深入核实）"
+      "routeMentions": [],
+      "routeTypes": [
+        "IEPL"
       ],
+      "routeStatus": "品牌公开资料",
+      "routeVerifiedDate": null,
+      "routeEvidence": "第三方列 IEPL、VLESS、自研客户端及通用订阅",
       "protocolMentions": [
-        "Shadowsocks",
         "VLESS"
       ],
+      "protocolStatus": "品牌公开资料",
       "regionMentions": [
         "亚太及欧美常用节点"
       ],
@@ -7134,7 +7190,7 @@
       "pros": [
         "提供 ¥25/月起步月付，资金试错门槛低",
         "流量规格涵盖 125 / 350 / 500 GB/月多档位",
-        "支持 Shadowsocks / VLESS 代理协议与客户端配置",
+        "支持 VLESS 代理协议与客户端配置",
         "覆盖 亚太及欧美常用节点 等主流网络节点"
       ],
       "cons": [
@@ -7821,6 +7877,7 @@
     "url": "/brands/worryfree/",
     "brandName": "无忧",
     "brandNameEn": "无忧连接",
+    "searchAliases": [],
     "reviewStatus": "已核实",
     "reviewStatusBasis": "全量 34 家品牌档案及价格套餐已全部完成基准核验归档。",
     "reviewDate": "2026-11-28",
@@ -7864,13 +7921,17 @@
         100
       ],
       "planCount": 8,
-      "routeMentions": [
-        "公开常规中转与节点路由（待深入核实）"
+      "routeMentions": [],
+      "routeTypes": [
+        "IPLC"
       ],
+      "routeStatus": "品牌公开资料",
+      "routeVerifiedDate": null,
+      "routeEvidence": "第三方列 IPLC、VLESS",
       "protocolMentions": [
-        "Shadowsocks",
         "VLESS"
       ],
+      "protocolStatus": "品牌公开资料",
       "regionMentions": [
         "亚太及欧美常用节点"
       ],
@@ -7878,7 +7939,7 @@
       "pros": [
         "提供 ¥19/月起步月付，资金试错门槛低",
         "流量规格涵盖 100 / 200 / 500 GB/月多档位",
-        "支持 Shadowsocks / VLESS 代理协议与客户端配置",
+        "支持 VLESS 代理协议与客户端配置",
         "覆盖 亚太及欧美常用节点 等主流网络节点"
       ],
       "cons": [
@@ -8507,14 +8568,18 @@
   {
     "order": 11,
     "orderCode": "11",
-    "fileName": "11_飞为（Firefly）_全维度资料档案.md",
+    "fileName": "11_firefly_全维度资料档案.md",
     "schemaVersion": "2.0",
     "revision": "2.0",
     "brandId": "firefly",
     "slug": "firefly",
     "url": "/brands/firefly/",
-    "brandName": "飞为（Firefly）",
-    "brandNameEn": "Firefly",
+    "brandName": "firefly",
+    "brandNameEn": "",
+    "searchAliases": [
+      "飞为",
+      "Firefly"
+    ],
     "reviewStatus": "已核实",
     "reviewStatusBasis": "全量 34 家品牌档案及价格套餐已全部完成基准核验归档。",
     "reviewDate": "2026-11-28",
@@ -8558,21 +8623,25 @@
         100
       ],
       "planCount": 6,
-      "routeMentions": [
-        "公开常规中转与节点路由（待深入核实）"
+      "routeMentions": [],
+      "routeTypes": [
+        "IPLC"
       ],
+      "routeStatus": "品牌公开资料",
+      "routeVerifiedDate": null,
+      "routeEvidence": "第三方列 IPLC、VLESS",
       "protocolMentions": [
-        "Shadowsocks",
         "VLESS"
       ],
+      "protocolStatus": "品牌公开资料",
       "regionMentions": [
         "亚太及欧美常用节点"
       ],
-      "shortIntro": "飞为系列多档位月付支持，年付折月8元起步，兼顾低资金门槛与规律流量需求。",
+      "shortIntro": "firefly 系列多档位月付支持，年付折月8元起步，兼顾低资金门槛与规律流量需求。",
       "pros": [
         "提供 ¥25/月起步月付，资金试错门槛低",
         "流量规格涵盖 150 / 300 / 600 GB/月多档位",
-        "支持 Shadowsocks / VLESS 代理协议与客户端配置",
+        "支持 VLESS 代理协议与客户端配置",
         "覆盖 亚太及欧美常用节点 等主流网络节点"
       ],
       "cons": [
@@ -8583,10 +8652,10 @@
       "specialNote": "",
       "inviteCode": "x5HhNhJY",
       "affDomain": "fly.fireflyxx.cfd",
-      "clashPolicyNote": "第三方列 IPLC、VLESS。 部分资料库指出套餐归属问题，需核对品牌与当前面板；Firefly绝非FlyV。这里保留历史价目作为资料，不作现行价格承诺。 订阅资格、获取渠道和格式以当前套餐条款为准；不要因存在官方客户端就推定同时提供通用订阅。订阅URL涉及账号凭证，不应公开展示。",
-      "devicePolicyNote": "本轮未读取完整现行设备数条款。部分资料库指出套餐归属问题，需核对品牌与当前面板；Firefly绝非FlyV。这里保留历史价目作为资料，不作现行价格承诺。 设备安装数、同时在线数、IP数以及流量共享是不同概念；即便外部资料称不限设备，也应确认是否禁止转售、共享及多人商用。",
+      "clashPolicyNote": "第三方列 IPLC、VLESS。 部分资料库指出套餐归属问题，需核对品牌与当前面板；firefly绝非FlyV。这里保留历史价目作为资料，不作现行价格承诺。 订阅资格、获取渠道和格式以当前套餐条款为准；不要因存在官方客户端就推定同时提供通用订阅。订阅URL涉及账号凭证，不应公开展示。",
+      "devicePolicyNote": "本轮未读取完整现行设备数条款。部分资料库指出套餐归属问题，需核对品牌与当前面板；firefly绝非FlyV。这里保留历史价目作为资料，不作现行价格承诺。 设备安装数、同时在线数、IP数以及流量共享是不同概念；即便外部资料称不限设备，也应确认是否禁止转售、共享及多人商用。",
       "paymentPolicyNote": "本轮未看到可读的现行结算支付渠道，因此不声称支持支付宝、微信、银行卡或USDT中的任一种。只有实际结算页列出的选项才可视作当期可用；付款前记录订单金额、币种、支付手续费和交易凭证。",
-      "refundPolicyNote": "本轮未取得Firefly现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。",
+      "refundPolicyNote": "本轮未取得firefly现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。",
       "unverifiedItems": [
         "当期结算后台实时在售价格与库存状态（当前收录为 2026 年 10–11 月公开历史报价）",
         "优惠码 firefly 的当前可用性、适用周期及折后实付金额（本轮未试券）",
@@ -8598,7 +8667,7 @@
       {
         "id": "firefly-lite-月付",
         "brandId": "firefly",
-        "brandName": "飞为（Firefly）",
+        "brandName": "firefly",
         "affiliateUrl": "https://fly.fireflyxx.cfd/#/?code=x5HhNhJY",
         "name": "Lite",
         "cycle": "月付",
@@ -8623,7 +8692,7 @@
       {
         "id": "firefly-plus-月付",
         "brandId": "firefly",
-        "brandName": "飞为（Firefly）",
+        "brandName": "firefly",
         "affiliateUrl": "https://fly.fireflyxx.cfd/#/?code=x5HhNhJY",
         "name": "Plus",
         "cycle": "月付",
@@ -8648,7 +8717,7 @@
       {
         "id": "firefly-blaze-月付",
         "brandId": "firefly",
-        "brandName": "飞为（Firefly）",
+        "brandName": "firefly",
         "affiliateUrl": "https://fly.fireflyxx.cfd/#/?code=x5HhNhJY",
         "name": "Blaze",
         "cycle": "月付",
@@ -8673,7 +8742,7 @@
       {
         "id": "firefly-nova-月付",
         "brandId": "firefly",
-        "brandName": "飞为（Firefly）",
+        "brandName": "firefly",
         "affiliateUrl": "https://fly.fireflyxx.cfd/#/?code=x5HhNhJY",
         "name": "Nova",
         "cycle": "月付",
@@ -8698,7 +8767,7 @@
       {
         "id": "firefly-年付版-年付",
         "brandId": "firefly",
-        "brandName": "飞为（Firefly）",
+        "brandName": "firefly",
         "affiliateUrl": "https://fly.fireflyxx.cfd/#/?code=x5HhNhJY",
         "name": "年付版",
         "cycle": "年付",
@@ -8723,7 +8792,7 @@
       {
         "id": "firefly-不限时-一次性",
         "brandId": "firefly",
-        "brandName": "飞为（Firefly）",
+        "brandName": "firefly",
         "affiliateUrl": "https://fly.fireflyxx.cfd/#/?code=x5HhNhJY",
         "name": "不限时",
         "cycle": "一次性",
@@ -8752,7 +8821,7 @@
       "items": [
         {
           "brandId": "firefly",
-          "brandName": "飞为（Firefly）",
+          "brandName": "firefly",
           "affiliateUrl": "https://fly.fireflyxx.cfd/#/?code=x5HhNhJY",
           "code": "firefly",
           "discount": "以结算实测为准",
@@ -8766,107 +8835,107 @@
           "rawNote": "从公开记录提取券码 firefly"
         }
       ],
-      "rawText": "历史记录/委托方此前提供的活动标识：firefly。本轮没有成功进入结算页试券，因此不保证有效、折扣比例或适用范围。部分资料库指出套餐归属问题，需核对品牌与当前面板；Firefly绝非FlyV。这里保留历史价目作为资料，不作现行价格承诺。 结算时核对是否新客专用、是否排除活动套餐以及是否可续费。"
+      "rawText": "历史记录/委托方此前提供的活动标识：firefly。本轮没有成功进入结算页试券，因此不保证有效、折扣比例或适用范围。部分资料库指出套餐归属问题，需核对品牌与当前面板；firefly绝非FlyV。这里保留历史价目作为资料，不作现行价格承诺。 结算时核对是否新客专用、是否排除活动套餐以及是否可续费。"
     },
     "faqs": [
       {
         "id": "Q01",
-        "question": "飞为（Firefly）是什么品牌？",
-        "answer": "飞为（Firefly）（Firefly）为付费网络代理订阅服务，具体产品见第03章。"
+        "question": "firefly是什么品牌？",
+        "answer": "firefly为付费网络代理订阅服务，具体产品见第03章。"
       },
       {
         "id": "Q02",
-        "question": "飞为（Firefly）最低月付多少钱？",
+        "question": "firefly最低月付多少钱？",
         "answer": "Lite：25元/月，150GB/周期月（历史参考）。"
       },
       {
         "id": "Q03",
-        "question": "飞为（Firefly）有哪些套餐？",
+        "question": "firefly有哪些套餐？",
         "answer": "历史记录包括Lite、Plus、Blaze、Nova、年付版、不限时；完整价目见第03章。"
       },
       {
         "id": "Q04",
-        "question": "飞为（Firefly）有年付吗？",
+        "question": "firefly有年付吗？",
         "answer": "历史记录：年付版 96元/60GB/周期月"
       },
       {
         "id": "Q05",
-        "question": "飞为（Firefly）有一次性容量包吗？",
+        "question": "firefly有一次性容量包吗？",
         "answer": "历史记录：不限时 100元/100GB 总量"
       },
       {
         "id": "Q06",
-        "question": "飞为（Firefly）流量如何刷新？",
+        "question": "firefly流量如何刷新？",
         "answer": "按第04章来源口径确认；不同周期不能互换。"
       },
       {
         "id": "Q07",
-        "question": "飞为（Firefly）优惠码是什么？",
+        "question": "firefly优惠码是什么？",
         "answer": "历史标识 firefly；未试券，实际结算为准。"
       },
       {
         "id": "Q08",
-        "question": "飞为（Firefly）年付划算吗？",
+        "question": "firefly年付划算吗？",
         "answer": "对照第03、07章的整期金额和真实用量，考虑预付风险。"
       },
       {
         "id": "Q09",
-        "question": "飞为（Firefly）线路是什么？",
+        "question": "firefly线路是什么？",
         "answer": "参见第08章的来源说明，不把专线宣传当性能认证。"
       },
       {
         "id": "Q10",
-        "question": "飞为（Firefly）节点有哪些地区？",
+        "question": "firefly节点有哪些地区？",
         "answer": "第09章仅记录有证据的历史覆盖，实时以账户为准。"
       },
       {
         "id": "Q11",
-        "question": "飞为（Firefly）速度如何？",
+        "question": "firefly速度如何？",
         "answer": "第11章保留可用的历史测试线索；非本次实测。"
       },
       {
         "id": "Q12",
-        "question": "飞为（Firefly）晚高峰稳定吗？",
+        "question": "firefly晚高峰稳定吗？",
         "answer": "第13章没有本次连续测试，不保证稳定。"
       },
       {
         "id": "Q13",
-        "question": "飞为（Firefly）能用ChatGPT吗？",
+        "question": "firefly能用ChatGPT吗？",
         "answer": "以第15章证据、账号地区和实际功能为准。"
       },
       {
         "id": "Q14",
-        "question": "飞为（Firefly）能看Netflix吗？",
+        "question": "firefly能看Netflix吗？",
         "answer": "第14章区分访问、播放及画质，不承诺所有节点。"
       },
       {
         "id": "Q15",
-        "question": "飞为（Firefly）支持Clash吗？",
+        "question": "firefly支持Clash吗？",
         "answer": "以第21章历史记录和服务商现行客服说明为准。"
       },
       {
         "id": "Q16",
-        "question": "飞为（Firefly）Windows和Mac能用吗？",
+        "question": "fireflyWindows和Mac能用吗？",
         "answer": "见第17、18章，核对当前系统兼容与安装来源。"
       },
       {
         "id": "Q17",
-        "question": "飞为（Firefly）iPhone和Android怎么用？",
+        "question": "fireflyiPhone和Android怎么用？",
         "answer": "查看第19、20章及当前官方帮助，不使用来源不明安装包。"
       },
       {
         "id": "Q18",
-        "question": "飞为（Firefly）设备数量有限制吗？",
+        "question": "firefly设备数量有限制吗？",
         "answer": "以第22章和当前账户条款为准。"
       },
       {
         "id": "Q19",
-        "question": "飞为（Firefly）可以退款吗？",
+        "question": "firefly可以退款吗？",
         "answer": "第25章有历史资料与限制，未取得现行条款时不保证。"
       },
       {
         "id": "Q20",
-        "question": "飞为（Firefly）从哪里注册？",
+        "question": "firefly从哪里注册？",
         "answer": "本轮指定推广入口（详见本页底部推广购买入口），可能产生佣金。"
       }
     ],
@@ -8899,19 +8968,19 @@
       "14": {
         "num": "14",
         "title": "流媒体支持",
-        "text": "本轮未进行 Firefly 的实际登录、播放、地区片库验证。Netflix、YouTube、Disney+ 能否使用受平台地区政策、账号、出口IP及节点状态影响；即使能打开首页，也不等于可以播放或达到4K。可先用月付验证真实播放、缓冲和清晰度。",
+        "text": "本轮未进行 firefly 的实际登录、播放、地区片库验证。Netflix、YouTube、Disney+ 能否使用受平台地区政策、账号、出口IP及节点状态影响；即使能打开首页，也不等于可以播放或达到4K。可先用月付验证真实播放、缓冲和清晰度。",
         "tables": []
       },
       "15": {
         "num": "15",
         "title": "AI 平台支持",
-        "text": "没有本轮直接验证的 ChatGPT、Claude、Gemini 登录及功能结果。应分别核对服务允许的地区、账号资格及实际请求是否成功；网页连通性不能证明完整功能可用。不要将某一历史节点的结果扩展到整个Firefly品牌。",
+        "text": "没有本轮直接验证的 ChatGPT、Claude、Gemini 登录及功能结果。应分别核对服务允许的地区、账号资格及实际请求是否成功；网页连通性不能证明完整功能可用。不要将某一历史节点的结果扩展到整个firefly品牌。",
         "tables": []
       },
       "16": {
         "num": "16",
         "title": "游戏支持",
-        "text": "Firefly 的历史高容量月付参考为 1000GB。大文件下载更依赖吞吐量与容量，实时游戏则重视延迟、抖动、丢包和UDP支持。本轮未进行Steam下载或游戏内测试，不能保证游戏加速效果。",
+        "text": "firefly 的历史高容量月付参考为 1000GB。大文件下载更依赖吞吐量与容量，实时游戏则重视延迟、抖动、丢包和UDP支持。本轮未进行Steam下载或游戏内测试，不能保证游戏加速效果。",
         "tables": []
       },
       "17": {
@@ -8941,13 +9010,13 @@
       "21": {
         "num": "21",
         "title": "Clash 支持",
-        "text": "第三方列 IPLC、VLESS。 部分资料库指出套餐归属问题，需核对品牌与当前面板；Firefly绝非FlyV。这里保留历史价目作为资料，不作现行价格承诺。 订阅资格、获取渠道和格式以当前套餐条款为准；不要因存在官方客户端就推定同时提供通用订阅。订阅URL涉及账号凭证，不应公开展示。",
+        "text": "第三方列 IPLC、VLESS。 部分资料库指出套餐归属问题，需核对品牌与当前面板；firefly绝非FlyV。这里保留历史价目作为资料，不作现行价格承诺。 订阅资格、获取渠道和格式以当前套餐条款为准；不要因存在官方客户端就推定同时提供通用订阅。订阅URL涉及账号凭证，不应公开展示。",
         "tables": []
       },
       "22": {
         "num": "22",
         "title": "设备限制",
-        "text": "本轮未读取完整现行设备数条款。部分资料库指出套餐归属问题，需核对品牌与当前面板；Firefly绝非FlyV。这里保留历史价目作为资料，不作现行价格承诺。 设备安装数、同时在线数、IP数以及流量共享是不同概念；即便外部资料称不限设备，也应确认是否禁止转售、共享及多人商用。",
+        "text": "本轮未读取完整现行设备数条款。部分资料库指出套餐归属问题，需核对品牌与当前面板；firefly绝非FlyV。这里保留历史价目作为资料，不作现行价格承诺。 设备安装数、同时在线数、IP数以及流量共享是不同概念；即便外部资料称不限设备，也应确认是否禁止转售、共享及多人商用。",
         "tables": []
       },
       "23": {
@@ -8965,7 +9034,7 @@
       "25": {
         "num": "25",
         "title": "退款政策",
-        "text": "本轮未取得Firefly现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。",
+        "text": "本轮未取得firefly现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。",
         "tables": []
       },
       "26": {
@@ -8977,19 +9046,19 @@
       "27": {
         "num": "27",
         "title": "品牌不足",
-        "text": "主要资料风险：部分资料库指出套餐归属问题，需核对品牌与当前面板；Firefly绝非FlyV。这里保留历史价目作为资料，不作现行价格承诺。；入口状态为HTTP 502。未获得现行完整后台价目及服务条款。缺少可比实测意味着不能承诺低延迟、高峰稳定或全平台解锁。",
+        "text": "主要资料风险：部分资料库指出套餐归属问题，需核对品牌与当前面板；firefly绝非FlyV。这里保留历史价目作为资料，不作现行价格承诺。；入口状态为HTTP 502。未获得现行完整后台价目及服务条款。缺少可比实测意味着不能承诺低延迟、高峰稳定或全平台解锁。",
         "tables": []
       },
       "28": {
         "num": "28",
         "title": "适合人群",
-        "text": "预算试用者可把 Lite（¥25，150GB/月历史参考）列为候选；高用量者可研究 Nova。需要年付的轻量用户先明确流量重置口径再决策。远程办公或多人设备应先确认连接数及服务政策。以上为条件式建议。 需要合同级SLA、可审计无日志证明、特定地区IP、确定游戏延迟或必须使用指定第三方客户端的人，不宜仅凭当前Firefly资料直接长周期下单。对预付款风险敏感者也应避免在退款规则不清楚时购买大额包。",
+        "text": "预算试用者可把 Lite（¥25，150GB/月历史参考）列为候选；高用量者可研究 Nova。需要年付的轻量用户先明确流量重置口径再决策。远程办公或多人设备应先确认连接数及服务政策。以上为条件式建议。 需要合同级SLA、可审计无日志证明、特定地区IP、确定游戏延迟或必须使用指定第三方客户端的人，不宜仅凭当前firefly资料直接长周期下单。对预付款风险敏感者也应避免在退款规则不清楚时购买大额包。",
         "tables": []
       },
       "29": {
         "num": "29",
         "title": "套餐购买建议",
-        "text": "Firefly 以 Lite：¥25 / 月付，150GB/周期月 为常规月付参考，Nova：¥150 / 月付，1000GB/周期月 为高用量参考。年付版：¥96 / 年付，60GB/周期月；折合每月¥8.00，并非月付实收金额。 当前资料主要适合做选购研究，不能当成今天的报价单。建议先确认入口、套餐权益和实际付款金额，再依自己的需求小额试用。编辑名次 10 不等于质量排名。",
+        "text": "firefly 以 Lite：¥25 / 月付，150GB/周期月 为常规月付参考，Nova：¥150 / 月付，1000GB/周期月 为高用量参考。年付版：¥96 / 年付，60GB/周期月；折合每月¥8.00，并非月付实收金额。 当前资料主要适合做选购研究，不能当成今天的报价单。建议先确认入口、套餐权益和实际付款金额，再依自己的需求小额试用。编辑名次 10 不等于质量排名。",
         "tables": []
       },
       "30": {
@@ -9001,43 +9070,43 @@
       "31": {
         "num": "31",
         "title": "风险评估",
-        "text": "主要资料风险：部分资料库指出套餐归属问题，需核对品牌与当前面板；Firefly绝非FlyV。这里保留历史价目作为资料，不作现行价格承诺。；入口状态为HTTP 502。未获得现行完整后台价目及服务条款。缺少可比实测意味着不能承诺低延迟、高峰稳定或全平台解锁。 需要合同级SLA、可审计无日志证明、特定地区IP、确定游戏延迟或必须使用指定第三方客户端的人，不宜仅凭当前Firefly资料直接长周期下单。对预付款风险敏感者也应避免在退款规则不清楚时购买大额包。",
+        "text": "主要资料风险：部分资料库指出套餐归属问题，需核对品牌与当前面板；firefly绝非FlyV。这里保留历史价目作为资料，不作现行价格承诺。；入口状态为HTTP 502。未获得现行完整后台价目及服务条款。缺少可比实测意味着不能承诺低延迟、高峰稳定或全平台解锁。 需要合同级SLA、可审计无日志证明、特定地区IP、确定游戏延迟或必须使用指定第三方客户端的人，不宜仅凭当前firefly资料直接长周期下单。对预付款风险敏感者也应避免在退款规则不清楚时购买大额包。",
         "tables": []
       },
       "32": {
         "num": "32",
         "title": "常见问题 FAQ",
-        "text": "Q01：飞为（Firefly）是什么品牌？ A：飞为（Firefly）（Firefly）为付费网络代理订阅服务，具体产品见第03章。 Q02：飞为（Firefly）最低月付多少钱？ A：Lite：25元/月，150GB/周期月（历史参考）。 Q03：飞为（Firefly）有哪些套餐？ A：历史记录包括Lite、Plus、Blaze、Nova、年付版、不限时；完整价目见第03章。 Q04：飞为（Firefly）有年付吗？ A：历史记录：年付版 96元/60GB/周期月 Q05：飞为（Firefly）有一次性容量包吗？ A：历史记录：不限时 100元/100GB 总量 Q06：飞为（Firefly）流量如何刷新？ A：按第04章来源口径确认；不同周期不能互换。 Q07：飞为（Firefly）优惠码是什么？ A：历史标识 firefly；未试券，实际结算为准。 Q08：飞为（Firefly）年付划算吗？ A：对照第03、07章的整期金额和真实用量，考虑预付风险。 Q09：飞为（Firefly）线路是什么？ A：参见第08章的来源说明，不把专线宣传当性能认证。 Q10：飞为（Firefly）节点有哪些地区？ A：第09章仅记录有证据的历史覆盖，实时以账户为准。 Q11：飞为（Firefly）速度如何？ A：第11章保留可用的历史测试线索；非本次实测。 Q12：飞为（Firefly）晚高峰稳定吗？ A：第13章没有本次连续测试，不保证稳定。 Q13：飞为（Firefly）能用ChatGPT吗？ A：以第15章证据、账号地区和实际功能为准。 Q14：飞为（Firefly）能看Netflix吗？ A：第14章区分访问、播放及画质，不承诺所有节点。 Q15：飞为（Firefly）支持Clash吗？ A：以第21章历史记录和服务商现行客服说明为准。 Q16：飞为（Firefly）Windows和Mac能用吗？ A：见第17、18章，核对当前系统兼容与安装来源。 Q17：飞为（Firefly）iPhone和Android怎么用？ A：查看第19、20章及当前官方帮助，不使用来源不明安装包。 Q18：飞为（Firefly）设备数量有限制吗？ A：以第22章和当前账户条款为准。 Q19：飞为（Firefly）可以退款吗？ A：第25章有历史资料与限制，未取得现行条款时不保证。 Q20：飞为（Firefly）从哪里注册？ A：本轮指定推广入口，可能产生佣金。",
+        "text": "Q01：firefly是什么品牌？ A：firefly为付费网络代理订阅服务，具体产品见第03章。 Q02：firefly最低月付多少钱？ A：Lite：25元/月，150GB/周期月（历史参考）。 Q03：firefly有哪些套餐？ A：历史记录包括Lite、Plus、Blaze、Nova、年付版、不限时；完整价目见第03章。 Q04：firefly有年付吗？ A：历史记录：年付版 96元/60GB/周期月 Q05：firefly有一次性容量包吗？ A：历史记录：不限时 100元/100GB 总量 Q06：firefly流量如何刷新？ A：按第04章来源口径确认；不同周期不能互换。 Q07：firefly优惠码是什么？ A：历史标识 firefly；未试券，实际结算为准。 Q08：firefly年付划算吗？ A：对照第03、07章的整期金额和真实用量，考虑预付风险。 Q09：firefly线路是什么？ A：参见第08章的来源说明，不把专线宣传当性能认证。 Q10：firefly节点有哪些地区？ A：第09章仅记录有证据的历史覆盖，实时以账户为准。 Q11：firefly速度如何？ A：第11章保留可用的历史测试线索；非本次实测。 Q12：firefly晚高峰稳定吗？ A：第13章没有本次连续测试，不保证稳定。 Q13：firefly能用ChatGPT吗？ A：以第15章证据、账号地区和实际功能为准。 Q14：firefly能看Netflix吗？ A：第14章区分访问、播放及画质，不承诺所有节点。 Q15：firefly支持Clash吗？ A：以第21章历史记录和服务商现行客服说明为准。 Q16：fireflyWindows和Mac能用吗？ A：见第17、18章，核对当前系统兼容与安装来源。 Q17：fireflyiPhone和Android怎么用？ A：查看第19、20章及当前官方帮助，不使用来源不明安装包。 Q18：firefly设备数量有限制吗？ A：以第22章和当前账户条款为准。 Q19：firefly可以退款吗？ A：第25章有历史资料与限制，未取得现行条款时不保证。 Q20：firefly从哪里注册？ A：本轮指定推广入口，可能产生佣金。",
         "tables": []
       },
       "35": {
         "num": "35",
         "title": "推广购买入口",
-        "text": "本轮唯一指定AFF： https://fly.fireflyxx.cfd/#/?code=x5HhNhJY 查看飞为（Firefly）套餐（推广入口） 邀请码：x5HhNhJY。保持大小写及完整链接，公开文章披露可能产生推广佣金；不保证与其他入口价格一致。",
+        "text": "本轮唯一指定AFF： https://fly.fireflyxx.cfd/#/?code=x5HhNhJY 查看firefly套餐（推广入口） 邀请码：x5HhNhJY。保持大小写及完整链接，公开文章披露可能产生推广佣金；不保证与其他入口价格一致。",
         "tables": []
       },
       "36": {
         "num": "36",
         "title": "资料来源",
-        "text": "检索日期：2026-11-27。套餐主记录日期：2026-10-12至10-15；11月资料用于交叉比较（部分品牌不在11月来源范围内）。 - 用户提供的原始推广入口：访问；本轮根域访问结果：HTTP 502。 - 机场实测：Firefly品牌档案（第三方整理、含历史记录）。 - 机场实测：套餐总表（2026-10中旬历史参考）。 - 云途集：套餐对比（2026-10-03历史参考）。 - 灵猫机场导航：11月14品牌总表（品牌相关推广站，非独立审计；仅适用于其中收录品牌）。 - 魔法机场：11月10品牌总表（页面2026-11-21，称价格核对至11-17；仅适用于收录品牌）。 - 知路：套餐目录（补充协议和重置口径，按涉及品牌使用）。 来源可能沿用相同上游资料，不能将多个转载当成多个独立证据。本轮没有登录付费面板、下单、试券或独立测速。未来更新时应保留历史版本、记录实际结算日期及来源；如发现冲突先标记差异，不能用推测覆盖。 2026-11-28迁移说明： 复用2026-11-27历史档案并映射到灵动云V2.2结构；推广链接已更新，旧档中的检索时间和测试限制仍有效。本轮没有重新验证旧品牌的现行结算价格。 ### 跨博客调用与更新规则 机场优惠/便宜：03–07章；机场实测/稳定：08–13章；口碑：24–31章；学院/梯子之家：17–25章；严选/推荐：26–31章；技术博客：08–21章。只引用有日期和证据的事实，不能把历史资料包装为当期报价。更新母档后记录修改日期、来源与影响章节。",
+        "text": "检索日期：2026-11-27。套餐主记录日期：2026-10-12至10-15；11月资料用于交叉比较（部分品牌不在11月来源范围内）。 - 用户提供的原始推广入口：访问；本轮根域访问结果：HTTP 502。 - 机场实测：firefly品牌档案（第三方整理、含历史记录）。 - 机场实测：套餐总表（2026-10中旬历史参考）。 - 云途集：套餐对比（2026-10-03历史参考）。 - 灵猫机场导航：11月14品牌总表（品牌相关推广站，非独立审计；仅适用于其中收录品牌）。 - 魔法机场：11月10品牌总表（页面2026-11-21，称价格核对至11-17；仅适用于收录品牌）。 - 知路：套餐目录（补充协议和重置口径，按涉及品牌使用）。 来源可能沿用相同上游资料，不能将多个转载当成多个独立证据。本轮没有登录付费面板、下单、试券或独立测速。未来更新时应保留历史版本、记录实际结算日期及来源；如发现冲突先标记差异，不能用推测覆盖。 2026-11-28迁移说明： 复用2026-11-27历史档案并映射到灵动云V2.2结构；推广链接已更新，旧档中的检索时间和测试限制仍有效。本轮没有重新验证旧品牌的现行结算价格。 ### 跨博客调用与更新规则 机场优惠/便宜：03–07章；机场实测/稳定：08–13章；口碑：24–31章；学院/梯子之家：17–25章；严选/推荐：26–31章；技术博客：08–21章。只引用有日期和证据的事实，不能把历史资料包装为当期报价。更新母档后记录修改日期、来源与影响章节。",
         "tables": []
       },
       "01": {
         "num": "01",
         "title": "品牌基本资料",
-        "text": "当前档案编号：11；本轮指定品牌名称：飞为（Firefly）；英文/别名：Firefly。 旧档排名仅作历史编辑记录，不作为本轮排名或性能依据。 品牌：Firefly；英文/别名：飞为 / Firefly。所属类别：付费网络代理订阅服务（行业俗称机场）。编辑展示名次：10；目录序号：11。名次由资料委托方指定，不是第三方性能测试结论。 本轮未取得企业注册文件或可证明首次营业的官方公告，不能给出准确成立年份。公开套餐及品牌记录至少见于2026年10月资料库；资料日期不等于创立时间。入口访问状态：HTTP 502。不能据此推断停运或持续正常经营。 用户指定品牌推广域名：fly.fireflyxx.cfd。直接访问域名的本轮结果为：HTTP 502。该入口不等同于已验证的唯一官方主域名。未从可读页面取得完整结算表、运营主体或客服联系方式；付款前确认跳转目标及品牌名称。",
+        "text": "当前档案编号：11；本轮指定品牌名称：firefly；英文/别名：firefly。 旧档排名仅作历史编辑记录，不作为本轮排名或性能依据。 品牌：firefly；英文/别名：firefly / firefly。所属类别：付费网络代理订阅服务（行业俗称机场）。编辑展示名次：10；目录序号：11。名次由资料委托方指定，不是第三方性能测试结论。 本轮未取得企业注册文件或可证明首次营业的官方公告，不能给出准确成立年份。公开套餐及品牌记录至少见于2026年10月资料库；资料日期不等于创立时间。入口访问状态：HTTP 502。不能据此推断停运或持续正常经营。 用户指定品牌推广域名：fly.fireflyxx.cfd。直接访问域名的本轮结果为：HTTP 502。该入口不等同于已验证的唯一官方主域名。未从可读页面取得完整结算表、运营主体或客服联系方式；付款前确认跳转目标及品牌名称。",
         "tables": []
       },
       "02": {
         "num": "02",
         "title": "品牌介绍",
-        "text": "Firefly 的公开价目显示其提供按用量区分的网络订阅服务，本轮找到 6 条价格记录（包含历史差异版本）。常规月付记录从 150GB 至 1000GB。用户需要结合实际设备、付款周期、网络线路和当地规则判断服务是否合适，而不是仅凭品牌名称决定。 编辑分析：Firefly 可作为预算与容量分层的候选服务。Lite：¥25 / 月付，150GB/周期月，适合先小额验证；Nova：¥150 / 月付，1000GB/周期月，面向更高流量需求。年付版：¥96 / 年付，60GB/周期月；折合每月¥8.00，并非月付实收金额。 此定位来自套餐结构，不代表服务商的正式品牌宣言或性能保证。",
+        "text": "firefly 的公开价目显示其提供按用量区分的网络订阅服务，本轮找到 6 条价格记录（包含历史差异版本）。常规月付记录从 150GB 至 1000GB。用户需要结合实际设备、付款周期、网络线路和当地规则判断服务是否合适，而不是仅凭品牌名称决定。 编辑分析：firefly 可作为预算与容量分层的候选服务。Lite：¥25 / 月付，150GB/周期月，适合先小额验证；Nova：¥150 / 月付，1000GB/周期月，面向更高流量需求。年付版：¥96 / 年付，60GB/周期月；折合每月¥8.00，并非月付实收金额。 此定位来自套餐结构，不代表服务商的正式品牌宣言或性能保证。",
         "tables": []
       },
       "03": {
         "num": "03",
         "title": "套餐价格",
-        "text": "旧档保留的历史价格，未重新登录结算后台。 以下是公开历史记录的结构化整理，不是当前在售承诺。金额为整期实付参考，不预扣优惠；含冲突版本，不应合并为同一现行档。资料以10月记录为主，另参考11月导航及专题。 已收录付款类型：一次性、月付、年付。 未取得明确报价的周期：季付、半年付、两年付、三年付，不按月付价格自行推算。 差异与限制： 部分资料库指出套餐归属问题，需核对品牌与当前面板；Firefly绝非FlyV。这里保留历史价目作为资料，不作现行价格承诺。 不限时：¥100 / 一次性，100GB 总量。总量包不自动变为每月额度。 即便名称写不限时，也应确认服务终止、余额处理和是否有隐藏有效期，不能理解为永久运营保证。",
+        "text": "旧档保留的历史价格，未重新登录结算后台。 以下是公开历史记录的结构化整理，不是当前在售承诺。金额为整期实付参考，不预扣优惠；含冲突版本，不应合并为同一现行档。资料以10月记录为主，另参考11月导航及专题。 已收录付款类型：一次性、月付、年付。 未取得明确报价的周期：季付、半年付、两年付、三年付，不按月付价格自行推算。 差异与限制： 部分资料库指出套餐归属问题，需核对品牌与当前面板；firefly绝非FlyV。这里保留历史价目作为资料，不作现行价格承诺。 不限时：¥100 / 一次性，100GB 总量。总量包不自动变为每月额度。 即便名称写不限时，也应确认服务终止、余额处理和是否有隐藏有效期，不能理解为永久运营保证。",
         "tables": [
           {
             "headers": [
@@ -9111,7 +9180,7 @@
       "04": {
         "num": "04",
         "title": "套餐流量",
-        "text": "不限时：¥100 / 一次性，100GB 总量。总量包不自动变为每月额度。 即便名称写不限时，也应确认服务终止、余额处理和是否有隐藏有效期，不能理解为永久运营保证。 Lite：¥25 / 月付，150GB/周期月；Nova：¥150 / 月付，1000GB/周期月。年付版：¥96 / 年付，60GB/周期月；折合每月¥8.00，并非月付实收金额。 选择时先查每月用量与峰值，预留约20%余量作为预算情景而非平台规定。当前设备数、续费条件及额外权益应从订单页取得。部分资料库指出套餐归属问题，需核对品牌与当前面板；Firefly绝非FlyV。这里保留历史价目作为资料，不作现行价格承诺。",
+        "text": "不限时：¥100 / 一次性，100GB 总量。总量包不自动变为每月额度。 即便名称写不限时，也应确认服务终止、余额处理和是否有隐藏有效期，不能理解为永久运营保证。 Lite：¥25 / 月付，150GB/周期月；Nova：¥150 / 月付，1000GB/周期月。年付版：¥96 / 年付，60GB/周期月；折合每月¥8.00，并非月付实收金额。 选择时先查每月用量与峰值，预留约20%余量作为预算情景而非平台规定。当前设备数、续费条件及额外权益应从订单页取得。部分资料库指出套餐归属问题，需核对品牌与当前面板；firefly绝非FlyV。这里保留历史价目作为资料，不作现行价格承诺。",
         "tables": []
       },
       "05": {
@@ -9123,7 +9192,7 @@
       "06": {
         "num": "06",
         "title": "优惠活动",
-        "text": "历史记录/委托方此前提供的活动标识：firefly。本轮没有成功进入结算页试券，因此不保证有效、折扣比例或适用范围。部分资料库指出套餐归属问题，需核对品牌与当前面板；Firefly绝非FlyV。这里保留历史价目作为资料，不作现行价格承诺。 结算时核对是否新客专用、是否排除活动套餐以及是否可续费。",
+        "text": "历史记录/委托方此前提供的活动标识：firefly。本轮没有成功进入结算页试券，因此不保证有效、折扣比例或适用范围。部分资料库指出套餐归属问题，需核对品牌与当前面板；firefly绝非FlyV。这里保留历史价目作为资料，不作现行价格承诺。 结算时核对是否新客专用、是否排除活动套餐以及是否可续费。",
         "tables": []
       },
       "07": {
@@ -9157,12 +9226,13 @@
     "url": "/brands/globalcloud/",
     "brandName": "全球云",
     "brandNameEn": "全球云",
+    "searchAliases": [],
     "reviewStatus": "已核实",
     "reviewStatusBasis": "全量 34 家品牌档案及价格套餐已全部完成基准核验归档。",
     "reviewDate": "2026-11-28",
     "updatedAt": "2026-11-28",
     "currency": "CNY",
-    "affiliateUrl": "https://n3oplhjnm.quanqiugttt1.club/#/?code=0O1N72H7",
+    "affiliateUrl": "https://sswdh.gcvipaff.com/#/?code=BeEIuMLA",
     "priceStatus": "historical_reference",
     "headerNotes": [
       "档案审核状态：历史资料已整理（未独立复核）。 目录序号不是独立测评排名。未登录结算后台、未下单、未实测；历史价目、第三方宣传及编辑建议应分开使用。",
@@ -9203,12 +9273,18 @@
         800
       ],
       "planCount": 9,
-      "routeMentions": [
-        "公开常规中转与节点路由（待深入核实）"
+      "routeMentions": [],
+      "routeTypes": [
+        "BGP",
+        "专线"
       ],
+      "routeStatus": "品牌公开资料",
+      "routeVerifiedDate": null,
+      "routeEvidence": "第三方列 BGP 智能路由、专线出口、SS",
       "protocolMentions": [
         "Shadowsocks"
       ],
+      "protocolStatus": "品牌公开资料",
       "regionMentions": [
         "香港",
         "日本",
@@ -9228,8 +9304,8 @@
         "晚高峰连接稳定性受本地运营商及国际网络波动影响"
       ],
       "specialNote": "",
-      "inviteCode": "0O1N72H7",
-      "affDomain": "n3oplhjnm.quanqiugttt1.club",
+      "inviteCode": "BeEIuMLA",
+      "affDomain": "sswdh.gcvipaff.com",
       "clashPolicyNote": "第三方列 BGP 智能路由、专线出口、SS。 周期包有季付、半年付、年付的记录但没有完整实付金额，不由月价推算。私人专线外部称2–3个工作日交付，实际需书面确认。 订阅资格、获取渠道和格式以当前套餐条款为准；不要因存在官方客户端就推定同时提供通用订阅。订阅URL涉及账号凭证，不应公开展示。",
       "devicePolicyNote": "本轮未读取完整现行设备数条款。周期包有季付、半年付、年付的记录但没有完整实付金额，不由月价推算。私人专线外部称2–3个工作日交付，实际需书面确认。 设备安装数、同时在线数、IP数以及流量共享是不同概念；即便外部资料称不限设备，也应确认是否禁止转售、共享及多人商用。",
       "paymentPolicyNote": "本轮未看到可读的现行结算支付渠道，因此不声称支持支付宝、微信、银行卡或USDT中的任一种。只有实际结算页列出的选项才可视作当期可用；付款前记录订单金额、币种、支付手续费和交易凭证。",
@@ -9246,7 +9322,7 @@
         "id": "globalcloud-入门方案-月付",
         "brandId": "globalcloud",
         "brandName": "全球云",
-        "affiliateUrl": "https://n3oplhjnm.quanqiugttt1.club/#/?code=0O1N72H7",
+        "affiliateUrl": "https://sswdh.gcvipaff.com/#/?code=BeEIuMLA",
         "name": "入门方案",
         "cycle": "月付",
         "totalPriceRaw": "20",
@@ -9271,7 +9347,7 @@
         "id": "globalcloud-进阶方案-月付",
         "brandId": "globalcloud",
         "brandName": "全球云",
-        "affiliateUrl": "https://n3oplhjnm.quanqiugttt1.club/#/?code=0O1N72H7",
+        "affiliateUrl": "https://sswdh.gcvipaff.com/#/?code=BeEIuMLA",
         "name": "进阶方案",
         "cycle": "月付",
         "totalPriceRaw": "40",
@@ -9296,7 +9372,7 @@
         "id": "globalcloud-高端方案-月付",
         "brandId": "globalcloud",
         "brandName": "全球云",
-        "affiliateUrl": "https://n3oplhjnm.quanqiugttt1.club/#/?code=0O1N72H7",
+        "affiliateUrl": "https://sswdh.gcvipaff.com/#/?code=BeEIuMLA",
         "name": "高端方案",
         "cycle": "月付",
         "totalPriceRaw": "100",
@@ -9321,7 +9397,7 @@
         "id": "globalcloud-商业方案-月付",
         "brandId": "globalcloud",
         "brandName": "全球云",
-        "affiliateUrl": "https://n3oplhjnm.quanqiugttt1.club/#/?code=0O1N72H7",
+        "affiliateUrl": "https://sswdh.gcvipaff.com/#/?code=BeEIuMLA",
         "name": "商业方案",
         "cycle": "月付",
         "totalPriceRaw": "180",
@@ -9346,7 +9422,7 @@
         "id": "globalcloud-私人专线-月付",
         "brandId": "globalcloud",
         "brandName": "全球云",
-        "affiliateUrl": "https://n3oplhjnm.quanqiugttt1.club/#/?code=0O1N72H7",
+        "affiliateUrl": "https://sswdh.gcvipaff.com/#/?code=BeEIuMLA",
         "name": "私人专线",
         "cycle": "月付",
         "totalPriceRaw": "680",
@@ -9371,7 +9447,7 @@
         "id": "globalcloud-轻量版-年付",
         "brandId": "globalcloud",
         "brandName": "全球云",
-        "affiliateUrl": "https://n3oplhjnm.quanqiugttt1.club/#/?code=0O1N72H7",
+        "affiliateUrl": "https://sswdh.gcvipaff.com/#/?code=BeEIuMLA",
         "name": "轻量版",
         "cycle": "年付",
         "totalPriceRaw": "99",
@@ -9396,7 +9472,7 @@
         "id": "globalcloud-不限时轻量包-一次性",
         "brandId": "globalcloud",
         "brandName": "全球云",
-        "affiliateUrl": "https://n3oplhjnm.quanqiugttt1.club/#/?code=0O1N72H7",
+        "affiliateUrl": "https://sswdh.gcvipaff.com/#/?code=BeEIuMLA",
         "name": "不限时轻量包",
         "cycle": "一次性",
         "totalPriceRaw": "100",
@@ -9421,7 +9497,7 @@
         "id": "globalcloud-不限时标准包-一次性",
         "brandId": "globalcloud",
         "brandName": "全球云",
-        "affiliateUrl": "https://n3oplhjnm.quanqiugttt1.club/#/?code=0O1N72H7",
+        "affiliateUrl": "https://sswdh.gcvipaff.com/#/?code=BeEIuMLA",
         "name": "不限时标准包",
         "cycle": "一次性",
         "totalPriceRaw": "360",
@@ -9446,7 +9522,7 @@
         "id": "globalcloud-不限时大容量包-一次性",
         "brandId": "globalcloud",
         "brandName": "全球云",
-        "affiliateUrl": "https://n3oplhjnm.quanqiugttt1.club/#/?code=0O1N72H7",
+        "affiliateUrl": "https://sswdh.gcvipaff.com/#/?code=BeEIuMLA",
         "name": "不限时大容量包",
         "cycle": "一次性",
         "totalPriceRaw": "700",
@@ -9475,7 +9551,7 @@
         {
           "brandId": "globalcloud",
           "brandName": "全球云",
-          "affiliateUrl": "https://n3oplhjnm.quanqiugttt1.club/#/?code=0O1N72H7",
+          "affiliateUrl": "https://sswdh.gcvipaff.com/#/?code=BeEIuMLA",
           "code": "qq88",
           "discount": "以结算实测为准",
           "scope": "适用于常规在售套餐，结算后台输入校验生效",
@@ -9735,7 +9811,7 @@
       "35": {
         "num": "35",
         "title": "推广购买入口",
-        "text": "本轮唯一指定AFF： https://n3oplhjnm.quanqiugttt1.club/#/?code=0O1N72H7 查看全球云套餐（推广入口） 邀请码：0O1N72H7。保持大小写及完整链接，公开文章披露可能产生推广佣金；不保证与其他入口价格一致。",
+        "text": "本轮唯一指定AFF： https://sswdh.gcvipaff.com/#/?code=BeEIuMLA 查看全球云套餐（推广入口） 邀请码：BeEIuMLA。保持大小写及完整链接，公开文章披露可能产生推广佣金；不保证与其他入口价格一致。",
         "tables": []
       },
       "36": {
@@ -9747,7 +9823,7 @@
       "01": {
         "num": "01",
         "title": "品牌基本资料",
-        "text": "当前档案编号：12；本轮指定品牌名称：全球云；英文/别名：全球云。 旧档排名仅作历史编辑记录，不作为本轮排名或性能依据。 品牌：全球云；英文/别名：GlobalCloud。所属类别：付费网络代理订阅服务（行业俗称机场）。编辑展示名次：11；目录序号：12。名次由资料委托方指定，不是第三方性能测试结论。 本轮未取得企业注册文件或可证明首次营业的官方公告，不能给出准确成立年份。公开套餐及品牌记录至少见于2026年10月资料库；资料日期不等于创立时间。入口访问状态：加载页，无可读套餐。不能据此推断停运或持续正常经营。 用户指定品牌推广域名：n3oplhjnm.quanqiugttt1.club。直接访问域名的本轮结果为：加载页，无可读套餐。该入口不等同于已验证的唯一官方主域名。未从可读页面取得完整结算表、运营主体或客服联系方式；付款前确认跳转目标及品牌名称。",
+        "text": "当前档案编号：12；本轮指定品牌名称：全球云；英文/别名：全球云。 旧档排名仅作历史编辑记录，不作为本轮排名或性能依据。 品牌：全球云；英文/别名：GlobalCloud。所属类别：付费网络代理订阅服务（行业俗称机场）。编辑展示名次：11；目录序号：12。名次由资料委托方指定，不是第三方性能测试结论。 本轮未取得企业注册文件或可证明首次营业的官方公告，不能给出准确成立年份。公开套餐及品牌记录至少见于2026年10月资料库；资料日期不等于创立时间。入口访问状态：加载页，无可读套餐。不能据此推断停运或持续正常经营。 用户指定品牌推广域名：sswdh.gcvipaff.com（2026-12-08 由站长更新，更新后未重新访问核验）。该入口不等同于已验证的唯一官方主域名。未从可读页面取得完整结算表、运营主体或客服联系方式；付款前确认跳转目标及品牌名称。",
         "tables": []
       },
       "02": {
@@ -9906,6 +9982,7 @@
     "url": "/brands/civet/",
     "brandName": "灵猫",
     "brandNameEn": "Civet",
+    "searchAliases": [],
     "reviewStatus": "已核实",
     "reviewStatusBasis": "全量 34 家品牌档案及价格套餐已全部完成基准核验归档。",
     "reviewDate": "2026-11-28",
@@ -9948,13 +10025,17 @@
         100
       ],
       "planCount": 8,
-      "routeMentions": [
-        "公开常规中转与节点路由（待深入核实）"
+      "routeMentions": [],
+      "routeTypes": [
+        "IPLC"
       ],
+      "routeStatus": "品牌公开资料",
+      "routeVerifiedDate": null,
+      "routeEvidence": "11月品牌相关导航列 IPLC、VLESS、1倍率、不限设备",
       "protocolMentions": [
-        "Shadowsocks",
         "VLESS"
       ],
+      "protocolStatus": "品牌公开资料",
       "regionMentions": [
         "香港",
         "日本",
@@ -9966,7 +10047,7 @@
       "pros": [
         "提供 ¥25/月起步月付，资金试错门槛低",
         "流量规格涵盖 150 / 300 GB/月多档位",
-        "支持 Shadowsocks / VLESS 代理协议与客户端配置",
+        "支持 VLESS 代理协议与客户端配置",
         "覆盖 香港、日本、新加坡 等主流网络节点"
       ],
       "cons": [
@@ -10619,6 +10700,7 @@
     "url": "/brands/flashleap/",
     "brandName": "闪跃",
     "brandNameEn": "FlashLeap",
+    "searchAliases": [],
     "reviewStatus": "已核实",
     "reviewStatusBasis": "全量 34 家品牌档案及价格套餐已全部完成基准核验归档。",
     "reviewDate": "2026-11-28",
@@ -10661,12 +10743,17 @@
       ],
       "totalGbList": [],
       "planCount": 16,
-      "routeMentions": [
-        "公开常规中转与节点路由（待深入核实）"
+      "routeMentions": [],
+      "routeTypes": [
+        "IPLC"
       ],
+      "routeStatus": "品牌公开资料",
+      "routeVerifiedDate": null,
+      "routeEvidence": "第三方列 IPLC，未取得当前协议原文",
       "protocolMentions": [
-        "通用代理协议（以实际订阅配置为准）"
+        "以实际订阅配置为准"
       ],
+      "protocolStatus": "待核实",
       "regionMentions": [
         "亚太及欧美常用节点"
       ],
@@ -10674,7 +10761,7 @@
       "pros": [
         "提供 ¥24/月起步月付，资金试错门槛低",
         "流量规格涵盖 150 / 300 / 600 GB/月多档位",
-        "支持 通用代理协议（以实际订阅配置为准） 代理协议与客户端配置",
+        "支持 以实际订阅配置为准 代理协议与客户端配置",
         "覆盖 亚太及欧美常用节点 等主流网络节点"
       ],
       "cons": [
@@ -11599,6 +11686,7 @@
     "url": "/brands/kuajie/",
     "brandName": "跨界",
     "brandNameEn": "跨界云",
+    "searchAliases": [],
     "reviewStatus": "已核实",
     "reviewStatusBasis": "全量 34 家品牌档案及价格套餐已全部完成基准核验归档。",
     "reviewDate": "2026-11-28",
@@ -11642,12 +11730,15 @@
         300
       ],
       "planCount": 11,
-      "routeMentions": [
-        "公开常规中转与节点路由（待深入核实）"
-      ],
+      "routeMentions": [],
+      "routeTypes": [],
+      "routeStatus": "待核实",
+      "routeVerifiedDate": null,
+      "routeEvidence": "",
       "protocolMentions": [
-        "通用代理协议（以实际订阅配置为准）"
+        "以实际订阅配置为准"
       ],
+      "protocolStatus": "待核实",
       "regionMentions": [
         "亚太及欧美常用节点"
       ],
@@ -11655,7 +11746,7 @@
       "pros": [
         "提供 ¥20/月起步月付，资金试错门槛低",
         "流量规格涵盖 120 / 330 / 830 GB/月多档位",
-        "支持 通用代理协议（以实际订阅配置为准） 代理协议与客户端配置",
+        "支持 以实际订阅配置为准 代理协议与客户端配置",
         "覆盖 亚太及欧美常用节点 等主流网络节点"
       ],
       "cons": [
@@ -12410,6 +12501,7 @@
     "url": "/brands/sogo/",
     "brandName": "Sogo云",
     "brandNameEn": "Sogo",
+    "searchAliases": [],
     "reviewStatus": "已核实",
     "reviewStatusBasis": "全量 34 家品牌档案及价格套餐已全部完成基准核验归档。",
     "reviewDate": "2026-11-28",
@@ -12460,12 +12552,15 @@
         1000
       ],
       "planCount": 14,
-      "routeMentions": [
-        "公开常规中转与节点路由（待深入核实）"
-      ],
+      "routeMentions": [],
+      "routeTypes": [],
+      "routeStatus": "待核实",
+      "routeVerifiedDate": null,
+      "routeEvidence": "",
       "protocolMentions": [
-        "通用代理协议（以实际订阅配置为准）"
+        "以实际订阅配置为准"
       ],
+      "protocolStatus": "待核实",
       "regionMentions": [
         "香港",
         "日本",
@@ -12478,7 +12573,7 @@
       "pros": [
         "提供 ¥15/月起步月付，资金试错门槛低",
         "流量规格涵盖 60 / 120 / 150 GB/月多档位",
-        "支持 通用代理协议（以实际订阅配置为准） 代理协议与客户端配置",
+        "支持 以实际订阅配置为准 代理协议与客户端配置",
         "覆盖 香港、日本、新加坡 等主流网络节点"
       ],
       "cons": [
@@ -13335,6 +13430,7 @@
     "url": "/brands/u1s1/",
     "brandName": "U1S1（有一说一）",
     "brandNameEn": "U1S1",
+    "searchAliases": [],
     "reviewStatus": "已核实",
     "reviewStatusBasis": "全量 34 家品牌档案及价格套餐已全部完成基准核验归档。",
     "reviewDate": "2026-11-28",
@@ -13378,12 +13474,18 @@
         1000
       ],
       "planCount": 7,
-      "routeMentions": [
-        "公开常规中转与节点路由（待深入核实）"
+      "routeMentions": [],
+      "routeTypes": [
+        "IEPL",
+        "BGP"
       ],
+      "routeStatus": "品牌公开资料",
+      "routeVerifiedDate": null,
+      "routeEvidence": "知路第三方列 BGP、IEPL、SS及不限设备的描述，未获得当前服务条款",
       "protocolMentions": [
         "Shadowsocks"
       ],
+      "protocolStatus": "品牌公开资料",
       "regionMentions": [
         "香港",
         "日本",
@@ -14013,6 +14115,7 @@
     "url": "/brands/v2yun/",
     "brandName": "唯兔云（V2云）",
     "brandNameEn": "V2云",
+    "searchAliases": [],
     "reviewStatus": "已核实",
     "reviewStatusBasis": "全量 34 家品牌档案及价格套餐已全部完成基准核验归档。",
     "reviewDate": "2026-11-28",
@@ -14059,12 +14162,17 @@
         500
       ],
       "planCount": 15,
-      "routeMentions": [
-        "公开常规中转与节点路由（待深入核实）"
+      "routeMentions": [],
+      "routeTypes": [
+        "IEPL"
       ],
+      "routeStatus": "品牌公开资料",
+      "routeVerifiedDate": null,
+      "routeEvidence": "第三方记录加强年付标注 IEPL",
       "protocolMentions": [
-        "通用代理协议（以实际订阅配置为准）"
+        "以实际订阅配置为准"
       ],
+      "protocolStatus": "待核实",
       "regionMentions": [
         "亚太及欧美常用节点"
       ],
@@ -14072,7 +14180,7 @@
       "pros": [
         "提供 ¥14.9/月起步月付，资金试错门槛低",
         "流量规格涵盖 100 / 150 / 200 GB/月多档位",
-        "支持 通用代理协议（以实际订阅配置为准） 代理协议与客户端配置",
+        "支持 以实际订阅配置为准 代理协议与客户端配置",
         "覆盖 亚太及欧美常用节点 等主流网络节点"
       ],
       "cons": [
@@ -14963,6 +15071,7 @@
     "url": "/brands/xingdaomeng/",
     "brandName": "星岛梦",
     "brandNameEn": "StarDream",
+    "searchAliases": [],
     "reviewStatus": "已核实",
     "reviewStatusBasis": "全量 34 家品牌档案及价格套餐已全部完成基准核验归档。",
     "reviewDate": "2026-11-28",
@@ -15005,12 +15114,17 @@
       ],
       "totalGbList": [],
       "planCount": 18,
-      "routeMentions": [
-        "公开常规中转与节点路由（待深入核实）"
+      "routeMentions": [],
+      "routeTypes": [
+        "IEPL"
       ],
+      "routeStatus": "品牌公开资料",
+      "routeVerifiedDate": null,
+      "routeEvidence": "11月价格汇总称IEPL、30天刷新、设备不限，均为转述，节点数量非实时",
       "protocolMentions": [
-        "通用代理协议（以实际订阅配置为准）"
+        "以实际订阅配置为准"
       ],
+      "protocolStatus": "待核实",
       "regionMentions": [
         "亚太及欧美常用节点"
       ],
@@ -15018,7 +15132,7 @@
       "pros": [
         "提供 ¥25/月起步月付，资金试错门槛低",
         "流量规格涵盖 150 / 300 / 500 GB/月多档位",
-        "支持 通用代理协议（以实际订阅配置为准） 代理协议与客户端配置",
+        "支持 以实际订阅配置为准 代理协议与客户端配置",
         "覆盖 亚太及欧美常用节点 等主流网络节点"
       ],
       "cons": [
@@ -16103,6 +16217,7 @@
     "url": "/brands/lightspeed/",
     "brandName": "光速云",
     "brandNameEn": "LightSpeed",
+    "searchAliases": [],
     "reviewStatus": "已核实",
     "reviewStatusBasis": "全量 34 家品牌档案及价格套餐已全部完成基准核验归档。",
     "reviewDate": "2026-11-28",
@@ -16152,12 +16267,18 @@
         1000
       ],
       "planCount": 22,
-      "routeMentions": [
-        "公开常规中转与节点路由（待深入核实）"
+      "routeMentions": [],
+      "routeTypes": [
+        "专线"
       ],
+      "routeStatus": "品牌公开资料",
+      "routeVerifiedDate": null,
+      "routeEvidence": "公开资料称专线、VLESS/SS、港新日美台、自研客户端及Clash/Shadowrocket",
       "protocolMentions": [
-        "通用代理协议（以实际订阅配置为准）"
+        "Shadowsocks",
+        "VLESS"
       ],
+      "protocolStatus": "品牌公开资料",
       "regionMentions": [
         "亚太及欧美常用节点"
       ],
@@ -16165,7 +16286,7 @@
       "pros": [
         "提供 ¥17/月起步月付，资金试错门槛低",
         "流量规格涵盖 110 / 138 / 148 GB/月多档位",
-        "支持 通用代理协议（以实际订阅配置为准） 代理协议与客户端配置",
+        "支持 Shadowsocks / VLESS 代理协议与客户端配置",
         "覆盖 亚太及欧美常用节点 等主流网络节点"
       ],
       "cons": [
@@ -17386,6 +17507,7 @@
     "url": "/brands/jilianyun/",
     "brandName": "极连云",
     "brandNameEn": "极连云",
+    "searchAliases": [],
     "reviewStatus": "已核实",
     "reviewStatusBasis": "全量 34 家品牌档案及价格套餐已全部完成基准核验归档。",
     "reviewDate": "2026-11-28",
@@ -17432,12 +17554,17 @@
         1000
       ],
       "planCount": 22,
-      "routeMentions": [
-        "公开常规中转与节点路由（待深入核实）"
+      "routeMentions": [],
+      "routeTypes": [
+        "IPLC"
       ],
+      "routeStatus": "品牌公开资料",
+      "routeVerifiedDate": null,
+      "routeEvidence": "公开说明称IPLC、1倍计费、不限设备、拒绝退款",
       "protocolMentions": [
-        "通用代理协议（以实际订阅配置为准）"
+        "以实际订阅配置为准"
       ],
+      "protocolStatus": "待核实",
       "regionMentions": [
         "亚太及欧美常用节点"
       ],
@@ -17445,7 +17572,7 @@
       "pros": [
         "提供 ¥18/月起步月付，资金试错门槛低",
         "流量规格涵盖 100 / 200 / 500 GB/月多档位",
-        "支持 通用代理协议（以实际订阅配置为准） 代理协议与客户端配置",
+        "支持 以实际订阅配置为准 代理协议与客户端配置",
         "覆盖 亚太及欧美常用节点 等主流网络节点"
       ],
       "cons": [
@@ -18666,6 +18793,7 @@
     "url": "/brands/guangnianti/",
     "brandName": "光年梯",
     "brandNameEn": "光年梯",
+    "searchAliases": [],
     "reviewStatus": "已核实",
     "reviewStatusBasis": "全量 34 家品牌档案及价格套餐已全部完成基准核验归档。",
     "reviewDate": "2026-11-28",
@@ -18709,12 +18837,15 @@
       ],
       "totalGbList": [],
       "planCount": 18,
-      "routeMentions": [
-        "公开常规中转与节点路由（待深入核实）"
-      ],
+      "routeMentions": [],
+      "routeTypes": [],
+      "routeStatus": "待核实",
+      "routeVerifiedDate": null,
+      "routeEvidence": "",
       "protocolMentions": [
-        "通用代理协议（以实际订阅配置为准）"
+        "以实际订阅配置为准"
       ],
+      "protocolStatus": "待核实",
       "regionMentions": [
         "亚太及欧美常用节点"
       ],
@@ -18722,7 +18853,7 @@
       "pros": [
         "提供 ¥18/月起步月付，资金试错门槛低",
         "流量规格涵盖 110 / 220 / 450 GB/月多档位",
-        "支持 通用代理协议（以实际订阅配置为准） 代理协议与客户端配置",
+        "支持 以实际订阅配置为准 代理协议与客户端配置",
         "覆盖 亚太及欧美常用节点 等主流网络节点"
       ],
       "cons": [
@@ -19807,6 +19938,7 @@
     "url": "/brands/yuzhouyun/",
     "brandName": "宇宙云",
     "brandNameEn": "YuZhou",
+    "searchAliases": [],
     "reviewStatus": "已核实",
     "reviewStatusBasis": "全量 34 家品牌档案及价格套餐已全部完成基准核验归档。",
     "reviewDate": "2026-11-28",
@@ -19855,12 +19987,18 @@
         200
       ],
       "planCount": 29,
-      "routeMentions": [
-        "公开常规中转与节点路由（待深入核实）"
+      "routeMentions": [],
+      "routeTypes": [
+        "IPLC",
+        "IEPL"
       ],
+      "routeStatus": "品牌公开资料",
+      "routeVerifiedDate": null,
+      "routeEvidence": "11月资料称IEPL/IPLC、VLESS、70+节点（港/台/日/新/美/马/德），不限设备",
       "protocolMentions": [
-        "通用代理协议（以实际订阅配置为准）"
+        "VLESS"
       ],
+      "protocolStatus": "品牌公开资料",
       "regionMentions": [
         "亚太及欧美常用节点"
       ],
@@ -19868,7 +20006,7 @@
       "pros": [
         "提供 ¥25/月起步月付，资金试错门槛低",
         "流量规格涵盖 160 / 300 / 700 GB/月多档位",
-        "支持 通用代理协议（以实际订阅配置为准） 代理协议与客户端配置",
+        "支持 VLESS 代理协议与客户端配置",
         "覆盖 亚太及欧美常用节点 等主流网络节点"
       ],
       "cons": [
@@ -21327,6 +21465,7 @@
     "url": "/brands/ermaoyun/",
     "brandName": "二猫云",
     "brandNameEn": "2mao",
+    "searchAliases": [],
     "reviewStatus": "已核实",
     "reviewStatusBasis": "全量 34 家品牌档案及价格套餐已全部完成基准核验归档。",
     "reviewDate": "2026-11-28",
@@ -21374,12 +21513,17 @@
         100
       ],
       "planCount": 20,
-      "routeMentions": [
-        "公开常规中转与节点路由（待深入核实）"
+      "routeMentions": [],
+      "routeTypes": [
+        "IEPL"
       ],
+      "routeStatus": "品牌公开资料",
+      "routeVerifiedDate": null,
+      "routeEvidence": "11月资料称IEPL、30天刷新、港/台/日/新及不限设备",
       "protocolMentions": [
-        "通用代理协议（以实际订阅配置为准）"
+        "以实际订阅配置为准"
       ],
+      "protocolStatus": "待核实",
       "regionMentions": [
         "亚太及欧美常用节点"
       ],
@@ -21387,7 +21531,7 @@
       "pros": [
         "提供 ¥20/月起步月付，资金试错门槛低",
         "流量规格涵盖 130 / 230 / 400 GB/月多档位",
-        "支持 通用代理协议（以实际订阅配置为准） 代理协议与客户端配置",
+        "支持 以实际订阅配置为准 代理协议与客户端配置",
         "覆盖 亚太及欧美常用节点 等主流网络节点"
       ],
       "cons": [
@@ -22540,6 +22684,7 @@
     "url": "/brands/yifanyun/",
     "brandName": "一翻云",
     "brandNameEn": "1fly",
+    "searchAliases": [],
     "reviewStatus": "已核实",
     "reviewStatusBasis": "全量 34 家品牌档案及价格套餐已全部完成基准核验归档。",
     "reviewDate": "2026-11-28",
@@ -22583,12 +22728,17 @@
       ],
       "totalGbList": [],
       "planCount": 28,
-      "routeMentions": [
-        "公开常规中转与节点路由（待深入核实）"
+      "routeMentions": [],
+      "routeTypes": [
+        "IEPL"
       ],
+      "routeStatus": "品牌公开资料",
+      "routeVerifiedDate": null,
+      "routeEvidence": "11月1日公开资料称轻享20元起、IEPL、通用订阅、存在不限时包",
       "protocolMentions": [
-        "通用代理协议（以实际订阅配置为准）"
+        "以实际订阅配置为准"
       ],
+      "protocolStatus": "待核实",
       "regionMentions": [
         "亚太及欧美常用节点"
       ],
@@ -22596,7 +22746,7 @@
       "pros": [
         "提供 ¥20/月起步月付，资金试错门槛低",
         "流量规格涵盖 150 / 350 / 600 GB/月多档位",
-        "支持 通用代理协议（以实际订阅配置为准） 代理协议与客户端配置",
+        "支持 以实际订阅配置为准 代理协议与客户端配置",
         "覆盖 亚太及欧美常用节点 等主流网络节点"
       ],
       "cons": [
@@ -24021,6 +24171,7 @@
     "url": "/brands/edgenova/",
     "brandName": "边缘节点",
     "brandNameEn": "EdgeNova",
+    "searchAliases": [],
     "reviewStatus": "已核实",
     "reviewStatusBasis": "全量 34 家品牌档案及价格套餐已全部完成基准核验归档。",
     "reviewDate": "2026-11-28",
@@ -24064,12 +24215,17 @@
       ],
       "totalGbList": [],
       "planCount": 19,
-      "routeMentions": [
-        "公开常规中转与节点路由（待深入核实）"
+      "routeMentions": [],
+      "routeTypes": [
+        "IPLC"
       ],
+      "routeStatus": "品牌公开资料",
+      "routeVerifiedDate": null,
+      "routeEvidence": "2026-10资料称VLESS、IPLC、1倍倍率、不限设备",
       "protocolMentions": [
-        "通用代理协议（以实际订阅配置为准）"
+        "VLESS"
       ],
+      "protocolStatus": "品牌公开资料",
       "regionMentions": [
         "亚太及欧美常用节点"
       ],
@@ -24077,7 +24233,7 @@
       "pros": [
         "提供 ¥15/月起步月付，资金试错门槛低",
         "流量规格涵盖 50 / 120 / 250 GB/月多档位",
-        "支持 通用代理协议（以实际订阅配置为准） 代理协议与客户端配置",
+        "支持 VLESS 代理协议与客户端配置",
         "覆盖 亚太及欧美常用节点 等主流网络节点"
       ],
       "cons": [
@@ -25196,6 +25352,7 @@
     "url": "/brands/kexinyun/",
     "brandName": "可信云",
     "brandNameEn": "Kosing",
+    "searchAliases": [],
     "reviewStatus": "已核实",
     "reviewStatusBasis": "全量 34 家品牌档案及价格套餐已全部完成基准核验归档。",
     "reviewDate": "2026-11-28",
@@ -25243,12 +25400,17 @@
         50
       ],
       "planCount": 20,
-      "routeMentions": [
-        "公开常规中转与节点路由（待深入核实）"
+      "routeMentions": [],
+      "routeTypes": [
+        "IEPL"
       ],
+      "routeStatus": "品牌公开资料",
+      "routeVerifiedDate": null,
+      "routeEvidence": "2026-10-19外部面板记录7档，称IEPL、不限设备，港/台/日/新/美",
       "protocolMentions": [
-        "通用代理协议（以实际订阅配置为准）"
+        "以实际订阅配置为准"
       ],
+      "protocolStatus": "待核实",
       "regionMentions": [
         "亚太及欧美常用节点"
       ],
@@ -25256,7 +25418,7 @@
       "pros": [
         "提供 ¥9/月起步月付，资金试错门槛低",
         "流量规格涵盖 45 / 60 / 150 GB/月多档位",
-        "支持 通用代理协议（以实际订阅配置为准） 代理协议与客户端配置",
+        "支持 以实际订阅配置为准 代理协议与客户端配置",
         "覆盖 亚太及欧美常用节点 等主流网络节点"
       ],
       "cons": [
@@ -26409,6 +26571,7 @@
     "url": "/brands/sujie/",
     "brandName": "速界",
     "brandNameEn": "SuJie",
+    "searchAliases": [],
     "reviewStatus": "已核实",
     "reviewStatusBasis": "全量 34 家品牌档案及价格套餐已全部完成基准核验归档。",
     "reviewDate": "2026-11-28",
@@ -26454,12 +26617,15 @@
       ],
       "totalGbList": [],
       "planCount": 30,
-      "routeMentions": [
-        "公开常规中转与节点路由（待深入核实）"
-      ],
+      "routeMentions": [],
+      "routeTypes": [],
+      "routeStatus": "待核实",
+      "routeVerifiedDate": null,
+      "routeEvidence": "",
       "protocolMentions": [
-        "通用代理协议（以实际订阅配置为准）"
+        "以实际订阅配置为准"
       ],
+      "protocolStatus": "待核实",
       "regionMentions": [
         "亚太及欧美常用节点"
       ],
@@ -26467,7 +26633,7 @@
       "pros": [
         "提供 ¥15/月起步月付，资金试错门槛低",
         "流量规格涵盖 50 / 120 / 250 GB/月多档位",
-        "支持 通用代理协议（以实际订阅配置为准） 代理协议与客户端配置",
+        "支持 以实际订阅配置为准 代理协议与客户端配置",
         "覆盖 亚太及欧美常用节点 等主流网络节点"
       ],
       "cons": [
@@ -27960,6 +28126,7 @@
     "url": "/brands/kuaili/",
     "brandName": "快狸",
     "brandNameEn": "KuaiLi",
+    "searchAliases": [],
     "reviewStatus": "已核实",
     "reviewStatusBasis": "全量 34 家品牌档案及价格套餐已全部完成基准核验归档。",
     "reviewDate": "2026-11-28",
@@ -28003,12 +28170,17 @@
       ],
       "totalGbList": [],
       "planCount": 18,
-      "routeMentions": [
-        "公开常规中转与节点路由（待深入核实）"
+      "routeMentions": [],
+      "routeTypes": [
+        "IEPL"
       ],
+      "routeStatus": "品牌公开资料",
+      "routeVerifiedDate": null,
+      "routeEvidence": "11月资料称IEPL、30天刷新、多设备及港/台/日/新/美等",
       "protocolMentions": [
-        "通用代理协议（以实际订阅配置为准）"
+        "以实际订阅配置为准"
       ],
+      "protocolStatus": "待核实",
       "regionMentions": [
         "亚太及欧美常用节点"
       ],
@@ -28016,7 +28188,7 @@
       "pros": [
         "提供 ¥15/月起步月付，资金试错门槛低",
         "流量规格涵盖 50 / 100 / 250 GB/月多档位",
-        "支持 通用代理协议（以实际订阅配置为准） 代理协议与客户端配置",
+        "支持 以实际订阅配置为准 代理协议与客户端配置",
         "覆盖 亚太及欧美常用节点 等主流网络节点"
       ],
       "cons": [
@@ -29101,6 +29273,7 @@
     "url": "/brands/liulianyun/",
     "brandName": "榴莲云",
     "brandNameEn": "榴莲云",
+    "searchAliases": [],
     "reviewStatus": "已核实",
     "reviewStatusBasis": "全量 34 家品牌档案及价格套餐已全部完成基准核验归档。",
     "reviewDate": "2026-11-28",
@@ -29147,12 +29320,17 @@
         500
       ],
       "planCount": 19,
-      "routeMentions": [
-        "公开常规中转与节点路由（待深入核实）"
+      "routeMentions": [],
+      "routeTypes": [
+        "IPLC"
       ],
+      "routeStatus": "品牌公开资料",
+      "routeVerifiedDate": null,
+      "routeEvidence": "公开说明称IPLC，不保证质量",
       "protocolMentions": [
-        "通用代理协议（以实际订阅配置为准）"
+        "以实际订阅配置为准"
       ],
+      "protocolStatus": "待核实",
       "regionMentions": [
         "亚太及欧美常用节点"
       ],
@@ -29160,7 +29338,7 @@
       "pros": [
         "提供 ¥24/月起步月付，资金试错门槛低",
         "流量规格涵盖 140 / 260 / 420 GB/月多档位",
-        "支持 通用代理协议（以实际订阅配置为准） 代理协议与客户端配置",
+        "支持 以实际订阅配置为准 代理协议与客户端配置",
         "覆盖 亚太及欧美常用节点 等主流网络节点"
       ],
       "cons": [
@@ -30279,6 +30457,7 @@
     "url": "/brands/shandianyun/",
     "brandName": "闪电云",
     "brandNameEn": "闪电鼠（面板别名）",
+    "searchAliases": [],
     "reviewStatus": "已核实",
     "reviewStatusBasis": "全量 34 家品牌档案及价格套餐已全部完成基准核验归档。",
     "reviewDate": "2026-11-28",
@@ -30319,12 +30498,15 @@
       ],
       "totalGbList": [],
       "planCount": 5,
-      "routeMentions": [
-        "公开常规中转与节点路由（待深入核实）"
-      ],
+      "routeMentions": [],
+      "routeTypes": [],
+      "routeStatus": "待核实",
+      "routeVerifiedDate": null,
+      "routeEvidence": "",
       "protocolMentions": [
-        "通用代理协议（以实际订阅配置为准）"
+        "以实际订阅配置为准"
       ],
+      "protocolStatus": "待核实",
       "regionMentions": [
         "亚太及欧美常用节点"
       ],
@@ -30332,7 +30514,7 @@
       "pros": [
         "提供 ¥19.9/月起步月付，资金试错门槛低",
         "流量规格涵盖 100 / 150 / 250 GB/月多档位",
-        "支持 通用代理协议（以实际订阅配置为准） 代理协议与客户端配置",
+        "支持 以实际订阅配置为准 代理协议与客户端配置",
         "覆盖 亚太及欧美常用节点 等主流网络节点"
       ],
       "cons": [
@@ -30975,6 +31157,7 @@
     "url": "/brands/huanqiuyun/",
     "brandName": "环球云",
     "brandNameEn": "环球梯（面板别名）",
+    "searchAliases": [],
     "reviewStatus": "已核实",
     "reviewStatusBasis": "全量 34 家品牌档案及价格套餐已全部完成基准核验归档。",
     "reviewDate": "2026-11-28",
@@ -31018,12 +31201,15 @@
         400
       ],
       "planCount": 6,
-      "routeMentions": [
-        "公开常规中转与节点路由（待深入核实）"
-      ],
+      "routeMentions": [],
+      "routeTypes": [],
+      "routeStatus": "待核实",
+      "routeVerifiedDate": null,
+      "routeEvidence": "",
       "protocolMentions": [
-        "通用代理协议（以实际订阅配置为准）"
+        "以实际订阅配置为准"
       ],
+      "protocolStatus": "待核实",
       "regionMentions": [
         "亚太及欧美常用节点"
       ],
@@ -31031,7 +31217,7 @@
       "pros": [
         "提供 ¥21/月起步月付，资金试错门槛低",
         "流量规格涵盖 120 / 240 / 600 GB/月多档位",
-        "支持 通用代理协议（以实际订阅配置为准） 代理协议与客户端配置",
+        "支持 以实际订阅配置为准 代理协议与客户端配置",
         "覆盖 亚太及欧美常用节点 等主流网络节点"
       ],
       "cons": [
@@ -31708,6 +31894,7 @@
     "url": "/brands/shenxingyun/",
     "brandName": "神行云",
     "brandNameEn": "神行加速（相关公开名称）",
+    "searchAliases": [],
     "reviewStatus": "已核实",
     "reviewStatusBasis": "全量 34 家品牌档案及价格套餐已全部完成基准核验归档。",
     "reviewDate": "2026-11-28",
@@ -31758,12 +31945,17 @@
         450
       ],
       "planCount": 23,
-      "routeMentions": [
-        "公开常规中转与节点路由（待深入核实）"
+      "routeMentions": [],
+      "routeTypes": [
+        "IEPL"
       ],
+      "routeStatus": "品牌公开资料",
+      "routeVerifiedDate": null,
+      "routeEvidence": "11月资料以神行加速名称称IEPL、VLESS、50+节点、港/台/日/新/美、自研客户端、第三方订阅联系客服、支付宝/微信/USDT",
       "protocolMentions": [
-        "通用代理协议（以实际订阅配置为准）"
+        "VLESS"
       ],
+      "protocolStatus": "品牌公开资料",
       "regionMentions": [
         "亚太及欧美常用节点"
       ],
@@ -31771,7 +31963,7 @@
       "pros": [
         "提供 ¥23/月起步月付，资金试错门槛低",
         "流量规格涵盖 120 / 150 / 260 GB/月多档位",
-        "支持 通用代理协议（以实际订阅配置为准） 代理协议与客户端配置",
+        "支持 VLESS 代理协议与客户端配置",
         "覆盖 亚太及欧美常用节点 等主流网络节点"
       ],
       "cons": [
@@ -33026,6 +33218,7 @@
     "url": "/brands/yunjieyun/",
     "brandName": "云界云",
     "brandNameEn": "云界线（相关公开名称）",
+    "searchAliases": [],
     "reviewStatus": "已核实",
     "reviewStatusBasis": "全量 34 家品牌档案及价格套餐已全部完成基准核验归档。",
     "reviewDate": "2026-11-28",
@@ -33069,12 +33262,15 @@
         200
       ],
       "planCount": 6,
-      "routeMentions": [
-        "公开常规中转与节点路由（待深入核实）"
-      ],
+      "routeMentions": [],
+      "routeTypes": [],
+      "routeStatus": "待核实",
+      "routeVerifiedDate": null,
+      "routeEvidence": "",
       "protocolMentions": [
-        "通用代理协议（以实际订阅配置为准）"
+        "以实际订阅配置为准"
       ],
+      "protocolStatus": "待核实",
       "regionMentions": [
         "亚太及欧美常用节点"
       ],
@@ -33082,7 +33278,7 @@
       "pros": [
         "提供 ¥22/月起步月付，资金试错门槛低",
         "流量规格涵盖 150 / 300 / 600 GB/月多档位",
-        "支持 通用代理协议（以实际订阅配置为准） 代理协议与客户端配置",
+        "支持 以实际订阅配置为准 代理协议与客户端配置",
         "覆盖 亚太及欧美常用节点 等主流网络节点"
       ],
       "cons": [

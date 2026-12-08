@@ -75,7 +75,6 @@ const highValuePackages = [
     clients: '官方多端一键客户端 / 客服配置',
     networkRef: '晚高峰 20:00–21:00 实测 60 节点 · 零超时 · 平均 41.8 ms (2026-11-29)',
     coupon: couponLabel('lingdongyun'),
-    affiliateUrl: 'https://varnexa.lingdongaff.com/#/?code=veW0Ycp3',
     url: '/brands/lingdongyun/',
   },
   {
@@ -91,7 +90,6 @@ const highValuePackages = [
     clients: 'Shadowsocks / VMess 通用客户端',
     networkRef: '01:00–02:00 实测 60 节点 · 平均 71.8 ms（见测速档案）',
     coupon: couponLabel('twilight'),
-    affiliateUrl: 'https://varnexa.twilightaff.com/#/?code=1V9N5bZk',
     url: '/brands/twilight/',
   },
   {
@@ -107,7 +105,6 @@ const highValuePackages = [
     clients: 'Clash / Sing-box / 通用订阅',
     networkRef: '多入口 BGP 中转 · 香港与日本低延迟',
     coupon: couponLabel('breezenet'),
-    affiliateUrl: 'https://downloadshare.breezenetttt.sbs/#/?code=EZe9QO9X',
     url: '/brands/breezenet/',
   },
   {
@@ -123,7 +120,6 @@ const highValuePackages = [
     clients: '主流通用客户端支持',
     networkRef: '11:00–12:00 实测 19 节点 · 平均 73.1 ms（见测速档案）',
     coupon: couponLabel('flycat'),
-    affiliateUrl: 'https://cloud-aff.flycatspeed.cc/#/register?code=Qe1JtW0V',
     url: '/brands/flycat/',
   },
   {
@@ -139,7 +135,6 @@ const highValuePackages = [
     clients: 'Shadowsocks / VMess / Trojan',
     networkRef: '多线路负载冗余 · 亚太常用节点',
     coupon: couponLabel('dalaoyun'),
-    affiliateUrl: 'https://aff.dalao.pro/#/register?code=P6Q7G4S2',
     url: '/brands/dalaoyun/',
   },
   {
@@ -155,10 +150,13 @@ const highValuePackages = [
     clients: '主流平台一键导入',
     networkRef: '轻量化近场中转 · 极低入门开销',
     coupon: couponLabel('worryfree'),
-    affiliateUrl: 'https://aff.worryfree.com/#/?code=wf888',
     url: '/brands/worryfree/',
   },
 ];
+
+// Affiliate links are read from the unified brand database (single source of truth)
+const brandAffiliate = new Map((brandsData as any[]).map((b) => [b.brandId, b.affiliateUrl]));
+const highValueCards = highValuePackages.map((vp) => ({ ...vp, affiliateUrl: brandAffiliate.get(vp.brandId) || '' }));
 
 // Featured active coupons for module 17
 const featuredCoupons = couponsData.filter((c) => c.category !== '历史活动').slice(0, 4);
@@ -309,6 +307,30 @@ const homeSchema = [
       <!-- 全站价格搜索与快捷筛选中心 (V2.0 升级核心功能) -->
       <PriceSearchHub />
 
+      <!-- 模块 06：2027 年度梯子推荐 -->
+      <section class="home-section" id="module-editor-picks">
+        <div class="section-heading-wrap">
+          <h2 class="section-title">2027 年度梯子推荐核心排名（Top 12 精选目录）</h2>
+          <span class="section-desc">本站编辑推荐顺位：灵动云第一、暮光加速第二、微风网络第三、飞猫云第四、大佬云第五、FLYV第六、浪网第七、隐形人第八、梯子云第九、无忧第十、firefly第十一、全球云第十二</span>
+        </div>
+
+        <p class="top12-disclosure">
+          <strong>关于这份顺位：</strong>这是本站编辑部的推荐顺位，不是第三方独立机构的客观排名。排序参考各品牌的公开价目、月付门槛、资料完整度与本站已整理的测速记录，评选方法见
+          <a href="/ranking/">年度榜单页</a>。页面中的官网入口为推广链接，通过其购买本站可能获得佣金，不增加你的支出。
+          上方套餐搜索里选择价格或流量排序时，结果会按你的选择排列，不受此顺位影响。
+        </p>
+
+        <div class="brands-list-stack">
+          {featuredBrands.map((b) => (
+            <BrandCard brand={b} featured={true} />
+          ))}
+        </div>
+        
+        <div class="section-footer-link">
+          <a href="/ranking/" class="almanac-btn almanac-btn-outline">查看 2027 完整榜单与评选细则 →</a>
+        </div>
+      </section>
+
       <!-- 模块 05：预算选购入口 -->
       <section class="home-section" id="module-budget-nav">
         <div class="section-heading-wrap">
@@ -353,24 +375,6 @@ const homeSchema = [
             <p class="budget-desc">单次年付 ¥99–¥199，折合每月个位数。需防范资金沉淀。</p>
             <span class="budget-action">查看年付折月对比 →</span>
           </a>
-        </div>
-      </section>
-
-      <!-- 模块 06：2027 年度梯子推荐 -->
-      <section class="home-section" id="module-editor-picks">
-        <div class="section-heading-wrap">
-          <h2 class="section-title">2027 年度梯子推荐核心排名（Top 12 精选目录）</h2>
-          <span class="section-desc">年鉴核心推荐顺位：灵动云第一、暮光第二、微风第三、飞猫第四、大佬第五、FLYV第六、浪网第七、隐形人第八、梯子第九、无忧第十、Firefly第十一、全球云第十二</span>
-        </div>
-
-        <div class="brands-list-stack">
-          {featuredBrands.map((b) => (
-            <BrandCard brand={b} featured={true} />
-          ))}
-        </div>
-        
-        <div class="section-footer-link">
-          <a href="/ranking/" class="almanac-btn almanac-btn-outline">查看 2027 完整榜单与评选细则 →</a>
         </div>
       </section>
 
@@ -530,7 +534,7 @@ const homeSchema = [
         </div>
 
         <div class="value-packages-grid">
-          {highValuePackages.map((vp) => (
+          {highValueCards.map((vp) => (
             <div class="value-pack-card">
               <div class="value-card-header">
                 <span class="value-rank-badge">{vp.rankBadge}</span>
@@ -623,7 +627,7 @@ const homeSchema = [
             </thead>
             <tbody>
               {brandsData.map((b) => (
-                <tr class="brand-table-row" data-name={`${b.brandName} ${b.brandNameEn} ${(b.highlights?.protocolMentions || []).join(' ')}`}>
+                <tr class="brand-table-row" data-name={`${b.brandName} ${b.brandNameEn} ${(b.searchAliases || []).join(' ')} ${(b.highlights?.protocolMentions || []).join(' ')}`}>
                   <td>
                     <strong style={{ color: getRankColor(b.order), fontFamily: 'var(--font-mono)' }}>
                       {getRankBadge(b.order, b.orderCode)}
@@ -631,7 +635,7 @@ const homeSchema = [
                   </td>
                   <td>
                     <a href={b.url} class="table-brand-link"><strong>{b.brandName}</strong></a>
-                    <div class="table-brand-en">{b.brandNameEn}</div>
+                    {(b.brandNameEn && b.brandNameEn.toLowerCase() !== b.brandName.toLowerCase()) && <div class="table-brand-en">{b.brandNameEn}</div>}
                   </td>
                   <td>
                     <span class="badge badge-cyan">
@@ -1455,7 +1459,7 @@ const homeSchema = [
   /* Main Body Layout */
   .almanac-body-layout {
     display: grid;
-    grid-template-columns: 1fr 310px;
+    grid-template-columns: minmax(0, 1fr) 310px;
     gap: 2.5rem;
     align-items: start;
   }
@@ -1473,7 +1477,7 @@ const homeSchema = [
     margin-bottom: 1.25rem;
   }
   .section-title {
-    font-size: 1.65rem;
+    font-size: 1.75rem;
     color: var(--primary-dark);
     margin: 0 0 0.35rem;
     border-bottom: none;
@@ -2495,5 +2499,25 @@ const homeSchema = [
     .speed-home-grid {
       grid-template-columns: minmax(0, 1fr);
     }
+  }
+
+  .almanac-body-layout > * {
+    min-width: 0;
+  }
+  @media (max-width: 768px) {
+    .section-title {
+      font-size: 1.6rem;
+    }
+  }
+  .top12-disclosure {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius-sm);
+    padding: 0.8rem 1rem;
+    margin-bottom: 1.25rem;
   }
 </style>

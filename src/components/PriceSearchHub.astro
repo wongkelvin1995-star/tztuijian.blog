@@ -2,7 +2,7 @@
 import brandsData from '../data/brands.json';
 import plansData from '../data/plans.json';
 import couponsData from '../data/coupons.json';
-import { renderPlanCard, sortRecommend, type PlanItem } from '../lib/plan-card';
+import { renderPlanCard, queryPlans, RECOMMENDED_FILTER, PAGE_SIZE, type PlanItem } from '../lib/plan-card';
 
 // Build unified plan search records with brand metadata
 const brandMap = new Map();
@@ -10,6 +10,7 @@ brandsData.forEach((b) => {
   brandMap.set(b.brandId, {
     brandName: b.brandName,
     brandNameEn: b.brandNameEn,
+    searchAliases: (b as any).searchAliases || [],
     order: b.order,
     orderCode: b.orderCode,
     url: b.url,
@@ -22,6 +23,7 @@ const searchPlans = plansData.map((p) => {
   const b = brandMap.get(p.brandId) || {
     brandName: p.brandName,
     brandNameEn: '',
+    searchAliases: [],
     order: 99,
     orderCode: '99',
     url: `/brands/${p.brandId}/`,
@@ -30,13 +32,16 @@ const searchPlans = plansData.map((p) => {
   };
 
   const effectiveMonthly = p.monthlyAvg !== null && p.monthlyAvg !== undefined ? p.monthlyAvg : p.totalPrice;
-  const effectiveQuota = p.monthlyGb || p.totalGb || 0;
+  // Recurring plans are compared by MONTHLY quota only; one-time packs by their total.
+  // A one-time pack is never counted as a monthly-quota plan.
+  const effectiveQuota = p.isOneTime ? (p.totalGb || 0) : (p.monthlyGb || 0);
 
   return {
     id: `${p.brandId}-${p.name}-${p.cycle}`,
     brandId: p.brandId,
     brandName: b.brandName,
     brandNameEn: b.brandNameEn,
+    searchAliases: b.searchAliases,
     order: b.order,
     orderCode: b.orderCode,
     planName: p.name,
@@ -58,14 +63,20 @@ const searchPlans = plansData.map((p) => {
   };
 });
 
-// ---- Build-time (SSG) default results: crawlers see real plans without running JS ----
-const INITIAL_LIMIT = 12;
-const sortedDefault = sortRecommend(searchPlans as PlanItem[]);
-const initialPlans = sortedDefault.slice(0, INITIAL_LIMIT);
+// ---- Build-time (SSG) default results ----
+// The recommended starting filter (月付 / ≤¥30 / ≥100GB / 本站推荐优先) is applied at build
+// time, so the first paint already shows the filtered plans: no client re-render, no flicker,
+// and crawlers read the same cards as visitors.
+const DEFAULTS = RECOMMENDED_FILTER;
+const defaultMatches = queryPlans(searchPlans as PlanItem[], DEFAULTS);
+const initialPlans = defaultMatches.slice(0, PAGE_SIZE);
 const initialCardsHtml = initialPlans.map(renderPlanCard).join('');
 const totalPlanCount = searchPlans.length;
-const initialRemain = Math.max(0, totalPlanCount - INITIAL_LIMIT);
+const matchedCount = defaultMatches.length;
+const shownCount = initialPlans.length;
+const initialRemain = Math.max(0, matchedCount - shownCount);
 const totalBrandCount = brandsData.length;
+const conflictInDefault = defaultMatches.filter((p) => p.hasConflict).length;
 
 // Plain-text recommendation explanation, derived from real data (no invented figures)
 const monthlyCheapest = [...searchPlans]
@@ -85,7 +96,7 @@ const annualCheapest = [...searchPlans]
     </div>
     <h2 class="search-hub-title">2027 梯子套餐价格搜索与筛选中心</h2>
     <p class="search-hub-desc">
-      想知道哪款梯子更便宜、哪个套餐流量更够用？无需逐页翻阅品牌介绍，按你的<strong>月度预算、付款周期、流量大小</strong>直接查找符合条件的真实套餐，支持价格升序、流量排序与每 GB 单价横向比对。以下默认展示本站推荐顺序下的前 {INITIAL_LIMIT} 款套餐。
+      想知道哪款梯子更便宜、哪个套餐流量更够用？无需逐页翻阅品牌介绍，按你的<strong>月度预算、付款周期、流量大小</strong>直接查找符合条件的真实套餐，支持价格升序、流量排序与每 GB 单价横向比对。默认先为你筛出<strong>月付、¥30 以内、每月 100GB 以上</strong>的套餐，并按本站编辑推荐顺位排列；所有条件都可以随时调整。
     </p>
   </div>
 
@@ -107,7 +118,7 @@ const annualCheapest = [...searchPlans]
       <div class="sort-select-wrap">
         <label for="psSortSelect" class="control-label">排序方式：</label>
         <select id="psSortSelect" class="hub-select">
-          <option value="recommend" selected>本站推荐优先 (Top 12 默认)</option>
+          <option value="recommend" selected>本站推荐优先</option>
           <option value="price-asc">价格从低到高 ↑ (折月/实付)</option>
           <option value="price-desc">价格从高到低 ↓</option>
           <option value="traffic-desc">流量规格从大到小 ↓</option>
@@ -123,8 +134,8 @@ const annualCheapest = [...searchPlans]
         <span class="filter-group-hint">月付资金试错门槛低，年付折算月均单价更优</span>
       </div>
       <div class="pill-group" id="psCycleGroup">
-        <button type="button" class="pill-btn active" data-cycle="all">全部周期</button>
-        <button type="button" class="pill-btn" data-cycle="月付">月付 (安全低门槛)</button>
+        <button type="button" class="pill-btn" data-cycle="all">全部周期</button>
+        <button type="button" class="pill-btn active" data-cycle="月付">月付 (安全低门槛)</button>
         <button type="button" class="pill-btn" data-cycle="季付">季付 (中期折算)</button>
         <button type="button" class="pill-btn" data-cycle="半年付">半年付</button>
         <button type="button" class="pill-btn" data-cycle="年付">年付 (长期折算优)</button>
@@ -136,14 +147,14 @@ const annualCheapest = [...searchPlans]
     <div class="filter-group-block">
       <div class="filter-label-strip">
         <span class="filter-group-title">月均预算上限：</span>
-        <span class="filter-group-hint">长周期按折合月均计算，一次性包按总价计算</span>
+        <span class="filter-group-hint">长周期按折合月均计算，一次性包按总价计算；均为未含优惠券的原价</span>
       </div>
       <div class="pill-group" id="psBudgetGroup">
-        <button type="button" class="pill-btn active" data-budget="all">全部价格</button>
+        <button type="button" class="pill-btn" data-budget="all">全部价格</button>
         <button type="button" class="pill-btn" data-budget="10">¥10 以内</button>
         <button type="button" class="pill-btn" data-budget="15">¥15 以内</button>
         <button type="button" class="pill-btn" data-budget="20">¥20 以内</button>
-        <button type="button" class="pill-btn" data-budget="30">¥30 以内</button>
+        <button type="button" class="pill-btn active" data-budget="30">¥30 以内</button>
         <button type="button" class="pill-btn" data-budget="50">¥50 以内</button>
         <button type="button" class="pill-btn" data-budget="100">¥100 以内</button>
       </div>
@@ -153,12 +164,12 @@ const annualCheapest = [...searchPlans]
     <div class="filter-group-block">
       <div class="filter-label-strip">
         <span class="filter-group-title">最低流量需求：</span>
-        <span class="filter-group-hint">普通浏览 50–100GB，高清影音或多设备建议 200GB 以上</span>
+        <span class="filter-group-hint">按每月额度比较；一次性流量包按总量比较，不计作每月流量</span>
       </div>
       <div class="pill-group" id="psTrafficGroup">
-        <button type="button" class="pill-btn active" data-traffic="all">全部流量</button>
+        <button type="button" class="pill-btn" data-traffic="all">全部流量</button>
         <button type="button" class="pill-btn" data-traffic="50">50GB 以上</button>
-        <button type="button" class="pill-btn" data-traffic="100">100GB 以上</button>
+        <button type="button" class="pill-btn active" data-traffic="100">100GB 以上</button>
         <button type="button" class="pill-btn" data-traffic="200">200GB 以上</button>
         <button type="button" class="pill-btn" data-traffic="300">300GB 以上</button>
         <button type="button" class="pill-btn" data-traffic="500">500GB 以上</button>
@@ -168,13 +179,21 @@ const annualCheapest = [...searchPlans]
     </div>
   </div>
 
-  <!-- Results Summary Toolbar -->
+  <!-- Results Summary Toolbar: total / matched / shown are three different numbers -->
   <div class="results-toolbar">
-    <div class="results-stat-text">
-      已为您检索到 <strong id="psTotalCount" class="count-highlight">{totalPlanCount}</strong> 款真实在售套餐
+    <div class="results-stat-text" aria-live="polite">
+      <span class="stat-chip">全站收录 <strong id="psAllCount">{totalPlanCount}</strong> 款</span>
+      <span class="stat-chip stat-chip-main">当前条件匹配 <strong id="psTotalCount" class="count-highlight">{matchedCount}</strong> 款</span>
+      <span class="stat-chip">已展示 <strong id="psShownCount">{shownCount}</strong> 款</span>
     </div>
-    <button id="psResetAllBtn" class="reset-all-btn">↺ 重置所有条件</button>
+    <div class="results-actions">
+      <button type="button" id="psRestoreBtn" class="reset-all-btn">★ 恢复推荐筛选</button>
+      <button type="button" id="psResetAllBtn" class="reset-all-btn">↺ 重置所有条件</button>
+    </div>
   </div>
+  <p class="results-filter-desc" id="psFilterDesc">
+    当前条件：月付 · 月均 ¥30 以内 · 每月 100GB 以上 · 本站推荐优先（推荐筛选）
+  </p>
 
   <!-- Results Container: first 12 pre-rendered at build time; JS takes over on interaction -->
   <div class="plans-results-grid" id="psResultsContainer" set:html={initialCardsHtml}></div>
@@ -182,7 +201,7 @@ const annualCheapest = [...searchPlans]
   <!-- Pagination / Load More Button -->
   <div class="load-more-wrap" id="psLoadMoreWrap" style={initialRemain > 0 ? '' : 'display: none;'}>
     <button id="psLoadMoreBtn" class="almanac-btn almanac-btn-outline load-more-btn">
-      加载更多匹配套餐 (剩余 <span id="psRemainCount">{initialRemain}</span> 款) ↓
+      查看更多匹配套餐 (剩余 <span id="psRemainCount">{initialRemain}</span> 款) ↓
     </button>
   </div>
 
@@ -194,6 +213,7 @@ const annualCheapest = [...searchPlans]
       {monthlyCheapest ? `按公开记录，月付里价格最低的是${monthlyCheapest.brandName}的「${monthlyCheapest.planName}」（¥${monthlyCheapest.totalPrice}/月）` : ''}
       {annualCheapest ? `；年付折算月均最低的是${annualCheapest.brandName}的「${annualCheapest.planName}」（折合约 ¥${(annualCheapest.monthlyAvg as number).toFixed(2)}/月，需一次性预付整年）。` : '。'}
       价格低不等于适合你：先用月付试用，在晚高峰时段实际连一连，再决定要不要换长周期。
+      套餐与价格取自公开价目整理，不是实时库存，是否在售、最终价格以官网结算页为准{conflictInDefault > 0 ? `；默认结果中有 ${conflictInDefault} 款存在不同来源记录不一致的情况，已在卡片上标注` : ''}。
     </p>
     <p class="hub-notes-links">
       继续阅读：
@@ -213,16 +233,14 @@ const annualCheapest = [...searchPlans]
 </script>
 
 <script>
-  import { renderPlanCard, type PlanItem } from '../lib/plan-card';
+  import { renderPlanCard, queryPlans, RECOMMENDED_FILTER, OPEN_FILTER, PAGE_SIZE, type PlanItem, type FilterState } from '../lib/plan-card';
 
   const allPlans: PlanItem[] = (window as any).__SEARCH_PLANS__ || [];
 
-  let currentCycle = 'all';
-  let currentBudget = 'all';
-  let currentTraffic = 'all';
-  let currentSort = 'recommend';
-  let currentKeyword = '';
-  let displayLimit = 12;
+  // State starts at the same recommended filter the server pre-rendered,
+  // so no initial re-render is needed (no flicker on first paint).
+  let state: FilterState = { ...RECOMMENDED_FILTER };
+  let displayLimit = PAGE_SIZE;
 
   const inKeyword = document.getElementById('psKeyword') as HTMLInputElement | null;
   const clearBtn = document.getElementById('psClearBtn');
@@ -230,206 +248,142 @@ const annualCheapest = [...searchPlans]
   const cycleGroup = document.getElementById('psCycleGroup');
   const budgetGroup = document.getElementById('psBudgetGroup');
   const trafficGroup = document.getElementById('psTrafficGroup');
+  const allCountEl = document.getElementById('psAllCount');
   const totalCountEl = document.getElementById('psTotalCount');
+  const shownCountEl = document.getElementById('psShownCount');
+  const filterDescEl = document.getElementById('psFilterDesc');
   const resultsContainer = document.getElementById('psResultsContainer');
   const resetAllBtn = document.getElementById('psResetAllBtn');
+  const restoreBtn = document.getElementById('psRestoreBtn');
   const loadMoreWrap = document.getElementById('psLoadMoreWrap');
   const loadMoreBtn = document.getElementById('psLoadMoreBtn');
   const remainCountEl = document.getElementById('psRemainCount');
 
-  function filterAndRender() {
+  const SORT_LABEL: Record<string, string> = {
+    recommend: '本站推荐优先',
+    'price-asc': '价格从低到高',
+    'price-desc': '价格从高到低',
+    'traffic-desc': '流量从大到小',
+    'pergb-asc': '每 GB 成本最低',
+  };
+
+  function isRecommended(f: FilterState) {
+    return !f.keyword && f.cycle === RECOMMENDED_FILTER.cycle && f.budget === RECOMMENDED_FILTER.budget
+      && f.traffic === RECOMMENDED_FILTER.traffic && f.sort === RECOMMENDED_FILTER.sort;
+  }
+
+  function describe(f: FilterState) {
+    const parts = [
+      f.keyword ? `关键词“${f.keyword}”` : '',
+      f.cycle === 'all' ? '全部周期' : f.cycle === '一次性' ? '一次性流量包' : f.cycle,
+      f.budget === 'all' ? '全部价格' : `月均 ¥${f.budget} 以内`,
+      f.traffic === 'all' ? '全部流量' : (f.cycle === '一次性' ? `总量 ${f.traffic}GB 以上` : `每月 ${f.traffic}GB 以上`),
+      SORT_LABEL[f.sort] || f.sort,
+    ].filter(Boolean);
+    return '当前条件：' + parts.join(' · ') + (isRecommended(f) ? '（推荐筛选）' : '');
+  }
+
+  function syncControls() {
+    if (inKeyword) inKeyword.value = state.keyword;
+    if (clearBtn) clearBtn.style.display = state.keyword ? 'inline-flex' : 'none';
+    if (selSort) selSort.value = state.sort;
+    const mark = (group: HTMLElement | null, attr: string, value: string) => {
+      group?.querySelectorAll<HTMLElement>('.pill-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset[attr] === value);
+      });
+    };
+    mark(cycleGroup, 'cycle', state.cycle);
+    mark(budgetGroup, 'budget', state.budget);
+    mark(trafficGroup, 'traffic', state.traffic);
+  }
+
+  function render() {
     if (!resultsContainer) return;
+    const matched = queryPlans(allPlans, state);
+    const visible = matched.slice(0, displayLimit);
 
-    let filtered = allPlans.filter((p) => {
-      // 1. Keyword search (Brand, English alias, Plan name)
-      if (currentKeyword) {
-        const kw = currentKeyword.toLowerCase();
-        const bName = (p.brandName || '').toLowerCase();
-        const bEn = (p.brandNameEn || '').toLowerCase();
-        const pName = (p.planName || '').toLowerCase();
-        if (!bName.includes(kw) && !bEn.includes(kw) && !pName.includes(kw)) {
-          return false;
-        }
-      }
+    if (allCountEl) allCountEl.textContent = String(allPlans.length);
+    if (totalCountEl) totalCountEl.textContent = String(matched.length);
+    if (shownCountEl) shownCountEl.textContent = String(visible.length);
+    if (filterDescEl) filterDescEl.textContent = describe(state);
 
-      // 2. Cycle filter
-      if (currentCycle !== 'all') {
-        if (currentCycle === '一次性') {
-          if (!p.isOneTime) return false;
-        } else {
-          if (p.cycle !== currentCycle) return false;
-        }
-      }
-
-      // 3. Budget filter
-      if (currentBudget !== 'all') {
-        const maxB = Number(currentBudget);
-        if (p.effectiveMonthly > maxB) return false;
-      }
-
-      // 4. Traffic filter
-      if (currentTraffic !== 'all') {
-        const minT = Number(currentTraffic);
-        if (p.effectiveQuota < minT) return false;
-      }
-
-      return true;
-    });
-
-    // Sort logic
-    if (currentSort === 'recommend') {
-      filtered.sort((a, b) => {
-        if (a.order !== b.order) return a.order - b.order;
-        return a.effectiveMonthly - b.effectiveMonthly;
-      });
-    } else if (currentSort === 'price-asc') {
-      filtered.sort((a, b) => a.effectiveMonthly - b.effectiveMonthly);
-    } else if (currentSort === 'price-desc') {
-      filtered.sort((a, b) => b.effectiveMonthly - a.effectiveMonthly);
-    } else if (currentSort === 'traffic-desc') {
-      filtered.sort((a, b) => b.effectiveQuota - a.effectiveQuota);
-    } else if (currentSort === 'pergb-asc') {
-      filtered.sort((a, b) => {
-        const costA = a.perGb !== null && a.perGb > 0 ? a.perGb : 999;
-        const costB = b.perGb !== null && b.perGb > 0 ? b.perGb : 999;
-        return costA - costB;
-      });
-    }
-
-    if (totalCountEl) {
-      totalCountEl.textContent = String(filtered.length);
-    }
-
-    if (filtered.length === 0) {
+    if (matched.length === 0) {
+      // Real empty state: never substitute unrelated plans
       resultsContainer.innerHTML = `
         <div class="no-results-box">
           <div class="no-results-icon">🔎</div>
-          <h3 class="no-results-title">未找到完全符合当前条件的套餐</h3>
-          <p class="no-results-text">
-            在当前周期“${currentCycle === 'all' ? '全部周期' : currentCycle}”、预算上限 ¥${currentBudget === 'all' ? '不限' : currentBudget}、流量需求 ≥ ${currentTraffic === 'all' ? '不限' : currentTraffic + 'GB'} 条件下暂无匹配结果。
-          </p>
+          <h3 class="no-results-title">没有符合当前条件的套餐</h3>
+          <p class="no-results-text">${describe(state).replace('当前条件：', '')}。本站收录的 ${allPlans.length} 款公开套餐中没有同时满足这些条件的记录。</p>
           <div class="no-results-tips">
-            <strong>选购优化建议：</strong>
+            <strong>可以这样调整：</strong>
             <ul>
-              <li>尝试放宽月均预算上限（如选择 ¥30 或 ¥50 以内）；</li>
-              <li>将付款周期切换为“全部周期”以查看长期年付折月或不限时总量包；</li>
-              <li>清空关键字输入框以检索全站 34 家品牌。</li>
+              <li>放宽月均预算上限，或把最低流量调低一档；</li>
+              <li>把付款周期切换为“全部周期”，查看年付折月或一次性流量包；</li>
+              <li>清空搜索框，检索全部品牌。</li>
             </ul>
           </div>
-          <button type="button" class="almanac-btn almanac-btn-secondary reset-now-btn" id="psEmptyResetBtn">
-            立即重置所有筛选条件 ↺
-          </button>
-        </div>
-      `;
+          <button type="button" class="almanac-btn almanac-btn-secondary reset-now-btn" id="psEmptyRestoreBtn">★ 恢复推荐筛选</button>
+          <button type="button" class="almanac-btn almanac-btn-outline reset-now-btn" id="psEmptyResetBtn">↺ 重置所有条件</button>
+        </div>`;
       if (loadMoreWrap) loadMoreWrap.style.display = 'none';
-
-      document.getElementById('psEmptyResetBtn')?.addEventListener('click', resetAll);
+      document.getElementById('psEmptyResetBtn')?.addEventListener('click', () => apply(OPEN_FILTER));
+      document.getElementById('psEmptyRestoreBtn')?.addEventListener('click', () => apply(RECOMMENDED_FILTER));
       return;
     }
 
-    const visibleItems = filtered.slice(0, displayLimit);
-    const html = visibleItems.map(renderPlanCard).join('');
-
-    resultsContainer.innerHTML = html;
-
+    resultsContainer.innerHTML = visible.map(renderPlanCard).join('');
     if (loadMoreWrap && remainCountEl) {
-      if (filtered.length > displayLimit) {
-        loadMoreWrap.style.display = 'flex';
-        remainCountEl.textContent = String(filtered.length - displayLimit);
-      } else {
-        loadMoreWrap.style.display = 'none';
-      }
+      const remain = matched.length - visible.length;
+      loadMoreWrap.style.display = remain > 0 ? 'flex' : 'none';
+      remainCountEl.textContent = String(remain);
     }
   }
 
-  function resetAll() {
-    currentCycle = 'all';
-    currentBudget = 'all';
-    currentTraffic = 'all';
-    currentSort = 'recommend';
-    currentKeyword = '';
-    displayLimit = 12;
+  function apply(next: FilterState) {
+    state = { ...next };
+    displayLimit = PAGE_SIZE;
+    syncControls();
+    render();
+  }
 
-    if (inKeyword) inKeyword.value = '';
-    if (clearBtn) clearBtn.style.display = 'none';
-    if (selSort) selSort.value = 'recommend';
+  function update(patch: Partial<FilterState>) {
+    state = { ...state, ...patch };
+    displayLimit = PAGE_SIZE;
+    syncControls();
+    render();
+  }
 
-    // Reset pill buttons
-    [cycleGroup, budgetGroup, trafficGroup].forEach((group) => {
-      if (!group) return;
-      group.querySelectorAll('.pill-btn').forEach((btn, idx) => {
-        if (idx === 0) btn.classList.add('active');
-        else btn.classList.remove('active');
-      });
+  inKeyword?.addEventListener('input', (e) => update({ keyword: (e.target as HTMLInputElement).value.trim() }));
+  clearBtn?.addEventListener('click', () => update({ keyword: '' }));
+  selSort?.addEventListener('change', (e) => update({ sort: (e.target as HTMLSelectElement).value }));
+
+  const bindPills = (group: HTMLElement | null, attr: 'cycle' | 'budget' | 'traffic') => {
+    group?.addEventListener('click', (e) => {
+      const target = (e.target as HTMLElement).closest('.pill-btn') as HTMLElement | null;
+      if (!target) return;
+      update({ [attr]: target.dataset[attr] || 'all' } as Partial<FilterState>);
     });
+  };
+  bindPills(cycleGroup, 'cycle');
+  bindPills(budgetGroup, 'budget');
+  bindPills(trafficGroup, 'traffic');
 
-    filterAndRender();
-  }
-
-  // Event Listeners
-  inKeyword?.addEventListener('input', (e) => {
-    currentKeyword = (e.target as HTMLInputElement).value.trim();
-    if (clearBtn) {
-      clearBtn.style.display = currentKeyword ? 'inline-flex' : 'none';
-    }
-    displayLimit = 12;
-    filterAndRender();
-  });
-
-  clearBtn?.addEventListener('click', () => {
-    if (inKeyword) inKeyword.value = '';
-    currentKeyword = '';
-    clearBtn.style.display = 'none';
-    displayLimit = 12;
-    filterAndRender();
-  });
-
-  selSort?.addEventListener('change', (e) => {
-    currentSort = (e.target as HTMLSelectElement).value;
-    displayLimit = 12;
-    filterAndRender();
-  });
-
-  // Pill click handlers
-  cycleGroup?.addEventListener('click', (e) => {
-    const target = (e.target as HTMLElement).closest('.pill-btn') as HTMLElement | null;
-    if (!target) return;
-    cycleGroup.querySelectorAll('.pill-btn').forEach((b) => b.classList.remove('active'));
-    target.classList.add('active');
-    currentCycle = target.dataset.cycle || 'all';
-    displayLimit = 12;
-    filterAndRender();
-  });
-
-  budgetGroup?.addEventListener('click', (e) => {
-    const target = (e.target as HTMLElement).closest('.pill-btn') as HTMLElement | null;
-    if (!target) return;
-    budgetGroup.querySelectorAll('.pill-btn').forEach((b) => b.classList.remove('active'));
-    target.classList.add('active');
-    currentBudget = target.dataset.budget || 'all';
-    displayLimit = 12;
-    filterAndRender();
-  });
-
-  trafficGroup?.addEventListener('click', (e) => {
-    const target = (e.target as HTMLElement).closest('.pill-btn') as HTMLElement | null;
-    if (!target) return;
-    trafficGroup.querySelectorAll('.pill-btn').forEach((b) => b.classList.remove('active'));
-    target.classList.add('active');
-    currentTraffic = target.dataset.traffic || 'all';
-    displayLimit = 12;
-    filterAndRender();
-  });
-
-  resetAllBtn?.addEventListener('click', resetAll);
-
+  resetAllBtn?.addEventListener('click', () => apply(OPEN_FILTER));
+  restoreBtn?.addEventListener('click', () => apply(RECOMMENDED_FILTER));
   loadMoreBtn?.addEventListener('click', () => {
-    displayLimit += 12;
-    filterAndRender();
+    displayLimit += PAGE_SIZE;
+    render();
   });
 
-  // Initial render
-  filterAndRender();
+  // No initial render: the server already printed the recommended-filter results.
+  // Only if the browser restored form values (back/forward cache) do we re-sync.
+  window.addEventListener('pageshow', () => {
+    const restoredKeyword = inKeyword?.value.trim() || '';
+    const restoredSort = selSort?.value || 'recommend';
+    if (restoredKeyword !== state.keyword || restoredSort !== state.sort) {
+      update({ keyword: restoredKeyword, sort: restoredSort });
+    }
+  });
 </script>
 
 <style is:global>
@@ -539,6 +493,21 @@ const annualCheapest = [...searchPlans]
     font-family: var(--font-mono);
   }
 
+  #psResultsContainer .card-price-note {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin: -0.5rem 0 0.75rem;
+  }
+  #psResultsContainer .plan-conflict-badge {
+    display: inline-block;
+    font-size: 0.76rem;
+    background: #fdf5f5;
+    color: var(--danger);
+    border: 1px solid #f0d9d9;
+    padding: 0.15rem 0.5rem;
+    border-radius: var(--radius-sm);
+    margin-left: 0.35rem;
+  }
   #psResultsContainer .card-specs-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -804,9 +773,11 @@ const annualCheapest = [...searchPlans]
 
   .results-toolbar {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    padding: 1.25rem 0 1rem;
+    gap: 0.6rem 1rem;
+    padding: 1.25rem 0 0.5rem;
   }
   .results-stat-text {
     font-size: 0.95rem;
@@ -839,6 +810,43 @@ const annualCheapest = [...searchPlans]
     font-size: 0.95rem;
   }
 
+  .results-stat-text {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.6rem;
+    align-items: center;
+  }
+  .stat-chip {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.2rem 0.6rem;
+    white-space: nowrap;
+  }
+  .stat-chip strong {
+    font-family: var(--font-mono);
+    color: var(--primary-dark);
+  }
+  .stat-chip-main {
+    background: #FDF4F4;
+    border-color: #F2D2D2;
+  }
+  .stat-chip-main strong {
+    color: var(--secondary);
+    font-size: 1.15rem;
+  }
+  .results-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.9rem;
+  }
+  .results-filter-desc {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    margin: 0 0 1rem;
+  }
   .hub-notes {
     margin-top: 1.75rem;
     padding: 1.1rem 1.25rem;
@@ -873,7 +881,7 @@ const annualCheapest = [...searchPlans]
       padding: 1rem;
     }
     .search-hub-title {
-      font-size: 1.45rem;
+      font-size: 1.55rem;
     }
     .filter-label-strip {
       flex-direction: column;

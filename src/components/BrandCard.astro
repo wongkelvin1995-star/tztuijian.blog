@@ -1,4 +1,6 @@
 ---
+import speedTests from '../data/speed-tests.json';
+
 interface Props {
   brand: any;
   featured?: boolean;
@@ -9,6 +11,13 @@ const h = brand.highlights || {};
 const coupon = brand.coupons?.items?.[0];
 const couponCode = coupon?.code || '';
 const couponDiscount = coupon?.discount || '';
+
+// Line type and verification status are separate fields (see scripts/parse-airports.mjs)
+const routeTypes: string[] = h.routeTypes || [];
+const routeStatus: string = h.routeStatus || '待核实';
+const brandTests = (speedTests as any[]).filter((t) => t.brandId === brand.brandId);
+// Hide the secondary English name when it only repeats the display name
+const showEn = brand.brandNameEn && String(brand.brandNameEn).toLowerCase() !== String(brand.brandName).toLowerCase();
 
 const rankNum = brand.order;
 let rankBadgeText = `#${brand.orderCode || String(brand.order).padStart(2, '0')}`;
@@ -35,7 +44,7 @@ if (rankNum === 1) {
       <span class={`brand-order ${rankClass}`}>{rankBadgeText}</span>
       <h3 class="brand-name">
         <a href={brand.url}>{brand.brandName}</a>
-        <span class="brand-en">{brand.brandNameEn}</span>
+        {showEn && <span class="brand-en">{brand.brandNameEn}</span>}
       </h3>
     </div>
     <div class="status-wrap">
@@ -126,13 +135,35 @@ if (rankNum === 1) {
   <!-- Row 8: Supported devices and protocols -->
   <div class="card-row-meta">
     <div class="meta-item">
-      <span class="meta-name">线路节点：</span>
-      <span class="meta-val">{(h.routeMentions || []).concat(h.regionMentions || []).slice(0, 4).join(' · ') || '常规节点'}</span>
+      <span class="meta-name">线路资料：</span>
+      <span class={`line-status ${routeStatus === '已核实' ? 'ls-verified' : routeStatus === '品牌公开资料' ? 'ls-public' : 'ls-pending'}`}>{routeStatus}</span>
     </div>
     <div class="meta-item">
-      <span class="meta-name">协议：</span>
-      <span class="meta-val">{(h.protocolMentions || []).join(' / ') || '通用代理协议'}</span>
+      <span class="meta-name">线路类型：</span>
+      <span class="meta-val">{routeTypes.length > 0 ? `${routeTypes.join(' / ')}（公开资料所列，未独立核实）` : '暂无可归属的线路说明'}</span>
     </div>
+    <div class="meta-item">
+      <span class="meta-name">覆盖地区：</span>
+      <span class="meta-val">{(h.regionMentions || []).join(' · ') || '以官网为准'}</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-name">支持协议：</span>
+      <span class="meta-val">{(h.protocolMentions || []).join(' / ') || '以实际订阅配置为准'}</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-name">核实时间：</span>
+      <span class="meta-val">{h.routeVerifiedDate || '暂无独立核实记录'}</span>
+    </div>
+    {brandTests.length > 0 && (
+      <div class="meta-item meta-item-wide">
+        <span class="meta-name">节点测试档案：</span>
+        <span class="meta-val">
+          {brandTests.map((t: any) => (
+            <a href={`/speed-tests/${t.slug}/`}>{t.date ? `${t.date} ` : ''}{t.timeLabel} 延迟记录（{t.stats.nodes} 节点）</a>
+          ))}
+        </span>
+      </div>
+    )}
   </div>
 
   {brand.brandId === 'lingdongyun' && (
@@ -412,9 +443,9 @@ if (rankNum === 1) {
     line-height: 1.5;
   }
   .card-row-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.25rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem 1.25rem;
     padding: 0.6rem 0;
     border-top: 1px solid var(--border);
     font-size: 0.82rem;
@@ -422,6 +453,39 @@ if (rankNum === 1) {
   .meta-item {
     display: flex;
     gap: 0.3rem;
+    min-width: 0;
+  }
+  .meta-item-wide {
+    grid-column: 1 / -1;
+  }
+  .meta-name {
+    flex: none;
+  }
+  .line-status {
+    font-weight: 600;
+    padding: 0 0.45rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    line-height: 1.6;
+  }
+  .ls-verified {
+    background: #e8f5e9;
+    color: var(--success);
+    border-color: #c8e6c9;
+  }
+  .ls-public {
+    background: var(--accent-light);
+    color: var(--primary-dark);
+  }
+  .ls-pending {
+    background: #fff8e1;
+    color: var(--warning);
+    border-color: #ffe082;
+  }
+  @media (max-width: 560px) {
+    .card-row-meta {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
   .meta-name {
     color: var(--text-muted);

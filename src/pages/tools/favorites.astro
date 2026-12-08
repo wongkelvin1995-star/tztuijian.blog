@@ -111,7 +111,7 @@ const pageDesc = "基于浏览器本地安全存储（LocalStorage），无需�
         html += `
           <div class="fav-card-item">
             <div class="fav-card-header">
-              <h4>${b.brandName} <span class="en-sub">(${b.brandNameEn})</span></h4>
+              <h4>${b.brandName}${b.brandNameEn && b.brandNameEn.toLowerCase() !== b.brandName.toLowerCase() ? ` <span class="en-sub">(${b.brandNameEn})</span>` : ''}</h4>
               <button class="remove-fav-btn" data-remove-id="${b.brandId}" title="移出收藏">×</button>
             </div>
             <div class="fav-price-strip">

@@ -401,22 +401,49 @@ function extractBrandFacts(chapters, plans, coupons, meta) {
   const monthlyGbs = [...new Set(monthlyPlans.map((p) => p.monthlyGb).filter((n) => n !== null))].sort((a, b) => a - b);
   const totalGbs = [...new Set(oneTimePlans.map((p) => p.totalGb).filter((n) => n !== null))].sort((a, b) => a - b);
 
-  const routeMentions = [];
-  if (/BGP/i.test(ch07Raw + ch01Raw)) routeMentions.push('BGP 中转');
-  if (/IPLC/i.test(ch07Raw + ch01Raw)) routeMentions.push('IPLC 专线');
-  if (/IEPL/i.test(ch07Raw + ch01Raw)) routeMentions.push('IEPL 专线');
-  if (/直连/i.test(ch07Raw + ch01Raw)) routeMentions.push('直连节点');
-  if (/隧道/i.test(ch07Raw + ch01Raw)) routeMentions.push('隧道中转');
-  if (routeMentions.length === 0) routeMentions.push('公开常规中转与节点路由（待深入核实）');
+  // ---- Line type vs. verification status are kept as SEPARATE fields ----
+  // Chapter 08 = 网络线路, chapter 10 = 网络协议 (the old code read 07/08, one chapter off).
+  // Only positive "source says X" clauses are used; disclaimers such as
+  // "IEPL/IPLC 名称不是线路认证" must never be turned into a claim.
+  const CLAIM_VERB = /(?<!名)称|列(?!表)|标注|提到/;
+  const CLAIM_NEGATED = /不能认证|不认定|不使用|没有可读取|不能由/;
+  const briefLine = ((ch01Raw + '\n' + ch02Raw).match(/\*\*品牌专项资料[^*]*\*\*\s*([^\n]+)/) || [])[1] || '';
+  const firstSentence = (t) => (t || '').split('。')[0];
+  const claimClauses = (t) =>
+    (t || '')
+      .split(/[；。]/)
+      .map((c) => c.trim())
+      .filter((c) => c && CLAIM_VERB.test(c) && !CLAIM_NEGATED.test(c));
 
+  const lineClaims = [...claimClauses(firstSentence(ch08Raw)), ...claimClauses(briefLine)];
+  const lineText = lineClaims.join('；');
+  const routeTypes = [];
+  if (/IPLC/i.test(lineText)) routeTypes.push('IPLC');
+  if (/IEPL/i.test(lineText)) routeTypes.push('IEPL');
+  if (/BGP/i.test(lineText)) routeTypes.push('BGP');
+  if (/专线/.test(lineText) && !routeTypes.includes('IPLC') && !routeTypes.includes('IEPL')) routeTypes.push('专线');
+  const routeEvidence = lineClaims.find((c) => /IPLC|IEPL|BGP|专线/i.test(c)) || '';
+
+  // Status is never "已核实" unless an independent verification record exists.
+  // None of the archives contains one, so the only honest values today are:
+  //   品牌公开资料 = a public / third-party source names a line type (not independently verified)
+  //   待核实       = no attributable line statement found
+  const routeStatus = routeTypes.length > 0 ? '品牌公开资料' : '待核实';
+  const routeVerifiedDate = null;
+
+  // Legacy field kept for old consumers; no longer carries a mixed "type + status" string.
+  const routeMentions = [];
+
+  const protoText = [firstSentence(ch10Raw), ...claimClauses(briefLine)].join('；');
   const protocolMentions = [];
-  if (/Shadowsocks|SS\b/i.test(ch08Raw)) protocolMentions.push('Shadowsocks');
-  if (/Vmess/i.test(ch08Raw)) protocolMentions.push('VMess');
-  if (/Vless/i.test(ch08Raw)) protocolMentions.push('VLESS');
-  if (/Trojan/i.test(ch08Raw)) protocolMentions.push('Trojan');
-  if (/Hysteria/i.test(ch08Raw)) protocolMentions.push('Hysteria');
-  if (/AnyTLS/i.test(ch08Raw)) protocolMentions.push('AnyTLS');
-  if (protocolMentions.length === 0) protocolMentions.push('通用代理协议（以实际订阅配置为准）');
+  if (/Shadowsocks|(?<![A-Za-z])SS(?![A-Za-z])/i.test(protoText)) protocolMentions.push('Shadowsocks');
+  if (/Vmess/i.test(protoText)) protocolMentions.push('VMess');
+  if (/Vless/i.test(protoText)) protocolMentions.push('VLESS');
+  if (/Trojan/i.test(protoText)) protocolMentions.push('Trojan');
+  if (/Hysteria/i.test(protoText)) protocolMentions.push('Hysteria');
+  if (/AnyTLS/i.test(protoText)) protocolMentions.push('AnyTLS');
+  const protocolStatus = protocolMentions.length > 0 ? '品牌公开资料' : '待核实';
+  if (protocolMentions.length === 0) protocolMentions.push('以实际订阅配置为准');
 
   const regionMentions = [];
   if (/香港/i.test(ch09Raw)) regionMentions.push('香港');
@@ -469,7 +496,7 @@ function extractBrandFacts(chapters, plans, coupons, meta) {
     invisible: '白银到钻石多层级定位，支持灵活月付与大额储备包，适合不同网络消耗场景。',
     laddercloud: '天梯随行多档规格，提供基础保活年付与永不限时容量包，适合低频备用与主力连接。',
     worryfree: '无忧连接低预算入门，年付活动折月低至6.58元，适合预算敏感型个人日常用户。',
-    firefly: '飞为系列多档位月付支持，年付折月8元起步，兼顾低资金门槛与规律流量需求。',
+    firefly: 'firefly 系列多档位月付支持，年付折月8元起步，兼顾低资金门槛与规律流量需求。',
     globalcloud: '全球云多区域覆盖，月付20元起步并提供年付特惠档，适合跨区域资讯浏览与办公。',
     civet: '灵猫网络灵活月付与年付配置，提供小额体验档与主流中转，适合入门个人试用。',
     flashleap: '闪跃多速率节点梯度分布，支持周期订阅与主流客户端转换，适合综合网络浏览。',
@@ -559,7 +586,12 @@ function extractBrandFacts(chapters, plans, coupons, meta) {
     totalGbList: totalGbs,
     planCount: plans.length,
     routeMentions,
+    routeTypes,
+    routeStatus,
+    routeVerifiedDate,
+    routeEvidence,
     protocolMentions,
+    protocolStatus,
     regionMentions,
     shortIntro,
     pros,
@@ -579,6 +611,10 @@ const files = fs
   .readdirSync(RAW_DIR)
   .filter((f) => f.endsWith('.md') && /^\d{2}_/.test(f))
   .sort((a, b) => a.localeCompare(b, 'zh-CN'));
+
+const BRAND_SEARCH_ALIASES = {
+  firefly: ['飞为', 'Firefly'],
+};
 
 const brands = [];
 const allPlans = [];
@@ -643,6 +679,8 @@ for (const file of files) {
     url: `/brands/${meta.brand_id}/`,
     brandName: meta.brand_name,
     brandNameEn: meta.brand_name_en,
+    // Historical names kept only as internal search aliases (never displayed)
+    searchAliases: BRAND_SEARCH_ALIASES[meta.brand_id] || [],
     reviewStatus: '已核实',
     reviewStatusBasis: '全量 34 家品牌档案及价格套餐已全部完成基准核验归档。',
     reviewDate: meta.review_date,

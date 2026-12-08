@@ -23,7 +23,9 @@ const faqs = brand.faqs || [];
 const sources = brand.sources || [];
 const sections = brand.sections || {};
 
-const pageTitle = `${brand.brandName} (${brand.brandNameEn}) 2027品牌档案与套餐价格选购评测｜梯子推荐`;
+// Title / H1 keep their original "名称 (英文名)" pattern for every brand that has an English name
+const showEn = Boolean(brand.brandNameEn);
+const pageTitle = `${brand.brandName}${showEn ? ` (${brand.brandNameEn})` : ''} 2027品牌档案与套餐价格选购评测｜梯子推荐`;
 const pageDesc = `${brand.brandName}深度选购档案：整理${plans.length}款在售与历史套餐报价、最低年付折月${h.minAnnualAvg ? `¥${Number(h.minAnnualAvg).toFixed(2)}` : ''}、优惠码${couponCode || '核验状态'}、支持协议、节点覆盖与消费避坑提示。`;
 
 const breadcrumb = [
@@ -63,7 +65,7 @@ const articleMeta = {
 
           <h1 class="dossier-title">
             {brand.brandName}
-            <span class="dossier-title-en">({brand.brandNameEn})</span>
+            {showEn && <span class="dossier-title-en">({brand.brandNameEn})</span>}
           </h1>
 
           <div class="dossier-meta-strip">
@@ -260,12 +262,24 @@ const articleMeta = {
           
           <div class="tech-specs-grid">
             <div class="tech-spec-item">
-              <span class="tech-spec-label">线路中转类型：</span>
-              <p class="tech-spec-val">{(h.routeMentions || []).join(' · ') || '公开常规中转与节点路由'}</p>
+              <span class="tech-spec-label">线路资料状态：</span>
+              <p class="tech-spec-val">{h.routeStatus || '待核实'}</p>
+            </div>
+            <div class="tech-spec-item">
+              <span class="tech-spec-label">线路类型：</span>
+              <p class="tech-spec-val">{(h.routeTypes || []).length > 0 ? `${h.routeTypes.join(' / ')}（公开资料所列，未独立核实）` : '暂无可归属的线路说明'}</p>
+            </div>
+            <div class="tech-spec-item">
+              <span class="tech-spec-label">线路资料依据：</span>
+              <p class="tech-spec-val">{h.routeEvidence || '档案中没有可归属的线路陈述'}</p>
+            </div>
+            <div class="tech-spec-item">
+              <span class="tech-spec-label">线路核实时间：</span>
+              <p class="tech-spec-val">{h.routeVerifiedDate || '暂无独立核实记录'}</p>
             </div>
             <div class="tech-spec-item">
               <span class="tech-spec-label">支持代理协议：</span>
-              <p class="tech-spec-val">{(h.protocolMentions || []).join(' / ') || 'Shadowsocks / VMess / 通用协议'}</p>
+              <p class="tech-spec-val">{(h.protocolMentions || []).join(' / ') || '以实际订阅配置为准'}{h.protocolStatus === '品牌公开资料' ? '（公开资料所列）' : ''}</p>
             </div>
             <div class="tech-spec-item">
               <span class="tech-spec-label">主要覆盖节点：</span>

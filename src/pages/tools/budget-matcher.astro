@@ -218,7 +218,7 @@ const pageDesc = "输入你的月预算上限、期望付款周期和最低流�
               <div class="item-brand-wrap">
                 ${getRankBadge(p.order, p.orderCode) ? `<span class="item-rank">${getRankBadge(p.order, p.orderCode)}</span>` : ''}
                 <span class="item-brand">${p.brandName}</span>
-                ${p.brandNameEn ? `<span class="item-brand-en">${p.brandNameEn}</span>` : ''}
+                ${p.brandNameEn && p.brandNameEn.toLowerCase() !== String(p.brandName).toLowerCase() ? `<span class="item-brand-en">${p.brandNameEn}</span>` : ''}
               </div>
               <span class="badge badge-soft">${p.cycle}</span>
             </div>

@@ -48,7 +48,7 @@ const pageDesc = "梯子推荐品牌档案大全：完整收录34家网络代理
 
         <div class="brands-cards-container" id="brandsContainer">
           {brandsData.map((brand) => (
-            <div class="brand-item-wrapper" data-brand-text={`${brand.brandName} ${brand.brandNameEn} ${(brand.highlights?.protocolMentions || []).join(' ')} ${(brand.highlights?.routeMentions || []).join(' ')}`}>
+            <div class="brand-item-wrapper" data-brand-text={`${brand.brandName} ${brand.brandNameEn} ${(brand.highlights?.protocolMentions || []).join(' ')} ${(brand.highlights?.routeTypes || []).join(' ')} ${(brand.searchAliases || []).join(' ')}`}>
               <BrandCard brand={brand} />
             </div>
           ))}

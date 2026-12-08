@@ -42,7 +42,7 @@
     "Songti SC",
     "SimSun",
     "宋体",
-    var(--font-body);
+    serif;
 
   --font-mono:
     "Cascadia Code",
@@ -368,7 +368,7 @@ html, body {
   }
 
   /* Tap targets: 40px minimum */
-  .pill-btn, .copy-coupon-btn, .almanac-btn, .filter-btn {
+  .pill-btn, .copy-coupon-btn, .almanac-btn, .filter-btn, .reset-all-btn {
     min-height: 40px !important;
   }
   .fav-btn {
