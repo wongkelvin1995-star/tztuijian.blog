@@ -19,6 +19,8 @@ interface Props {
   extraSchema?: any[];
   /** Absolute or root-relative image used for og:image / twitter:image */
   ogImage?: string;
+  /** Keep the page out of search indexes (used by the 404 page) */
+  noindex?: boolean;
 }
 
 const {
@@ -29,6 +31,7 @@ const {
   breadcrumb = [],
   extraSchema = [],
   ogImage,
+  noindex = false,
 } = Astro.props;
 
 const siteUrl = 'https://tztuijian.blog';
@@ -105,6 +108,7 @@ if (articleMeta) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={canonicalUrl} />
 
     <!-- Open Graph / Bing SEO -->

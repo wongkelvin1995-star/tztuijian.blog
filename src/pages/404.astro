@@ -1,0 +1,158 @@
+---
+import Layout from '../layouts/Layout.astro';
+import brandsData from '../data/brands.json';
+
+// Served by the host with a real 404 status for any URL that does not exist.
+// Without this file the host falls back to the homepage with status 200 (a "soft 404").
+const topBrands = (brandsData as any[]).slice(0, 12);
+
+const sections = [
+  { url: '/', title: '首页与套餐价格搜索', desc: '按预算、周期、流量筛选全部公开套餐' },
+  { url: '/ranking/', title: '年度榜单', desc: '本站编辑推荐顺位与评选说明' },
+  { url: '/brands/', title: '品牌大全', desc: `${brandsData.length} 家品牌完整档案` },
+  { url: '/speed-tests/', title: '真实测速研究档案', desc: '按时间段整理的节点延迟记录' },
+  { url: '/budget/', title: '按预算选购', desc: '10 元以下到 50 元以上' },
+  { url: '/compare/', title: '套餐比较', desc: '月付、年付、流量与按量付费' },
+  { url: '/buying-guide/', title: '使用指南', desc: '选购长文与避坑提醒' },
+  { url: '/deals/', title: '优惠资讯', desc: '公开优惠码整理' },
+  { url: '/tools/', title: '选购工具', desc: '预算匹配、流量估算与计算器' },
+];
+---
+
+<Layout
+  title="页面不存在（404）｜梯子推荐 2027"
+  description="你访问的页面不存在或已移动。可以回到首页使用套餐价格搜索，或从年度榜单、品牌大全、测速研究档案继续浏览。"
+  canonical="https://tztuijian.blog/404/"
+  noindex={true}
+>
+  <div class="almanac-container nf-wrap">
+    <section class="almanac-card nf-card">
+      <span class="badge badge-secondary">404 · PAGE NOT FOUND</span>
+      <h1 class="nf-title">这个页面不存在</h1>
+      <p class="nf-lead">
+        你访问的地址可能输入有误，或者页面已经移动、下线。下面是本站的主要栏目，可以从这里继续找。
+      </p>
+      <div class="nf-actions">
+        <a href="/" class="almanac-btn almanac-btn-primary">回到首页</a>
+        <a href="/#price-search-section" class="almanac-btn almanac-btn-secondary">搜索套餐价格</a>
+        <a href="/brands/" class="almanac-btn almanac-btn-outline">查看全部品牌</a>
+      </div>
+    </section>
+
+    <section class="almanac-card">
+      <h2 class="nf-h2">主要栏目</h2>
+      <ul class="nf-grid">
+        {sections.map((s) => (
+          <li>
+            <a href={s.url} class="nf-link">
+              <strong>{s.title}</strong>
+              <span>{s.desc}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="almanac-card">
+      <h2 class="nf-h2">本站编辑推荐顺位 Top 12 品牌档案</h2>
+      <ul class="nf-brands">
+        {topBrands.map((b) => (
+          <li><a href={b.url}>{b.brandName}</a></li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .nf-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 960px;
+  }
+  .nf-card {
+    border-top: 4px solid var(--secondary);
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+  }
+  .nf-title {
+    font-size: 2.2rem;
+    margin: 1rem 0 0.75rem;
+  }
+  .nf-lead {
+    color: var(--text-secondary);
+    max-width: 620px;
+    margin: 0 auto 1.5rem;
+  }
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+  }
+  .nf-h2 {
+    font-size: 1.4rem;
+    margin-top: 0;
+  }
+  .nf-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .nf-grid li {
+    margin: 0;
+  }
+  .nf-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    height: 100%;
+    padding: 0.85rem 1rem;
+    text-decoration: none;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--primary-dark);
+  }
+  .nf-link:hover {
+    border-color: var(--accent);
+  }
+  .nf-link span {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+  .nf-brands {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .nf-brands li {
+    margin: 0;
+  }
+  .nf-brands a {
+    display: inline-block;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    background: var(--surface);
+  }
+  @media (max-width: 768px) {
+    .nf-title {
+      font-size: 1.7rem;
+    }
+    .nf-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .nf-actions .almanac-btn {
+      flex: 1 1 100%;
+    }
+  }
+</style>
